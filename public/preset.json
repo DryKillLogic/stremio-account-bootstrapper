@@ -31,7 +31,6 @@
       "torrentsdb",
       "meteor",
       "mediafusion",
-      "tpbplus",
       "webstreamrmbg",
       "sootiohttp",
       "hdhub",
@@ -419,23 +418,6 @@
       "aiostreams": {
         "transportUrl": "",
         "manifest": {}
-      },
-      "tpbplus": {
-        "transportUrl": "https://thepiratebay-plus.strem.fun/manifest.json",
-        "transportName": "",
-        "manifest": {
-          "id": "com.stremio.thepiratebay.plus",
-          "version": "1.4.0",
-          "name": "ThePirateBay+",
-          "description": "Search for movies, series and anime from ThePirateBay",
-          "catalogs": [],
-          "resources": ["stream"],
-          "types": ["movie", "series"],
-          "idPrefixes": ["tt"],
-          "background": "https://i.imgur.com/t8wVwcg.jpg",
-          "logo": "https://i.imgur.com/dPa2clS.png"
-        },
-        "flags": {}
       },
       "webstreamrmbg": {
         "transportUrl": "https://87d6a6ef6b58-webstreamrmbg.baby-beamup.club/%7B%22multi%22%3A%22on%22%2C%22mediaFlowProxyUrl%22%3A%22%22%2C%22mediaFlowProxyPassword%22%3A%22%22%7D/manifest.json",

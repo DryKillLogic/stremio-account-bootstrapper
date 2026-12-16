@@ -327,9 +327,6 @@ export async function buildPresetService(params: BuildPresetServiceParams) {
       errors.push(e instanceof Error ? e.message : String(e));
       delete presetConfig.stremthrustore;
     }
-
-    // Delete TPB+
-    delete presetConfig.tpbplus;
   } else {
     delete presetConfig.jackettio;
     delete presetConfig.sootio;
