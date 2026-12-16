@@ -1,11 +1,11 @@
 import _ from 'lodash';
-import type { AddonConfigContext, SquirrellyRenderer } from './types';
+import type { AddonConfigContext } from './types';
 import { debridServicesInfo } from '../../utils/debrid';
+import { renderTemplate } from '../../utils/template';
 
 export function configureTorrentio(
   presetConfig: any,
   context: AddonConfigContext,
-  Sqrl: SquirrellyRenderer,
   variantName: string = 'torrentio'
 ): { rebuilt?: any; shouldReplace: boolean } {
   if (!presetConfig[variantName]) return { shouldReplace: false };
@@ -13,7 +13,7 @@ export function configureTorrentio(
   const { debridEntries, no4k, cached, limit, size } = context;
 
   if (debridEntries.length === 0) {
-    presetConfig[variantName].transportUrl = Sqrl.render(
+    presetConfig[variantName].transportUrl = renderTemplate(
       presetConfig[variantName].transportUrl,
       {
         transportUrl: '',
@@ -36,7 +36,7 @@ export function configureTorrentio(
     const name = shouldClone ? `${variantName}_${debrid.service}` : variantName;
     const servicePair = `${debrid.service}=${debrid.key}`;
 
-    addon.transportUrl = Sqrl.render(baseTorrentio.transportUrl, {
+    addon.transportUrl = renderTemplate(baseTorrentio.transportUrl, {
       transportUrl: `|sort=qualitysize|debridoptions=${cached ? 'nodownloadlinks,' : ''}nocatalog|${servicePair}`,
       no4k: no4k ? '4k,' : '',
       limit,

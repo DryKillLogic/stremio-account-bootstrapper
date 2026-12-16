@@ -6,7 +6,6 @@ import type { Platform } from '../api/platformApi';
 import type {
   DebridEntry,
   AddonConfigContext,
-  SquirrellyRenderer,
   AdvancedOptions
 } from './addons';
 import {
@@ -30,8 +29,6 @@ import {
 } from './addons';
 import { translateCollections } from '../utils/collections';
 import { replaceAddonKey } from '../utils/addonConfig';
-
-declare const Sqrl: SquirrellyRenderer;
 
 export interface BuildPresetServiceParams {
   preset: string;
@@ -208,7 +205,7 @@ export async function buildPresetService(params: BuildPresetServiceParams) {
   };
 
   // Torrentio
-  const torrentioResult = configureTorrentio(presetConfig, context, Sqrl);
+  const torrentioResult = configureTorrentio(presetConfig, context);
   if (torrentioResult.shouldReplace && torrentioResult.rebuilt) {
     presetConfig = replaceAddonKey(
       presetConfig,
@@ -226,7 +223,7 @@ export async function buildPresetService(params: BuildPresetServiceParams) {
   }
 
   // Peerflix
-  const peerflixResult = configurePeerflix(presetConfig, context, Sqrl);
+  const peerflixResult = configurePeerflix(presetConfig, context);
   if (peerflixResult.shouldReplace && peerflixResult.rebuilt) {
     presetConfig = replaceAddonKey(
       presetConfig,
@@ -275,7 +272,6 @@ export async function buildPresetService(params: BuildPresetServiceParams) {
   const brazucaTorrentsResult = configureTorrentio(
     presetConfig,
     context,
-    Sqrl,
     'brazucatorrents'
   );
   if (brazucaTorrentsResult.shouldReplace && brazucaTorrentsResult.rebuilt) {

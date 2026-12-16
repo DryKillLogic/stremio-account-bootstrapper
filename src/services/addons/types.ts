@@ -25,7 +25,3 @@ export interface AdvancedOptions {
   rpdbKey?: string;
   tmdbKey?: string;
 }
-
-export interface SquirrellyRenderer {
-  render(template?: string | undefined, data?: unknown): string;
-}
