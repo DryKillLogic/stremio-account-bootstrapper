@@ -192,6 +192,7 @@ export async function buildPresetService(params: BuildPresetServiceParams) {
     debridServiceName,
     preset,
     password,
+    advanced,
     easynewsEntry
   };
 

@@ -133,7 +133,9 @@ function summarize(result: Awaited<ReturnType<typeof build>>) {
         ]),
         services: t.config.services,
         size: t.config.size,
-        excludeUncached: t.config.excludeUncached
+        excludeUncached: t.config.excludeUncached,
+        tmdbApiKey: t.config.tmdbApiKey,
+        titleMatching: t.config.titleMatching
       })),
       stremthru: calls.stremthru
     }
