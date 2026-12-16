@@ -1,0 +1,144 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`createUser sends the expected request 1`] = `
+[
+  {
+    "authorization": null,
+    "body": {
+      "email": "me@example.com",
+      "password": "pw",
+    },
+    "contentType": "application/json",
+    "method": "POST",
+    "path": "/auth/v1/signup",
+    "query": "",
+  },
+]
+`;
+
+exports[`getAddonCollection sends the expected request 1`] = `
+[
+  {
+    "authorization": "Bearer token",
+    "body": undefined,
+    "contentType": null,
+    "method": "GET",
+    "path": "/rest/v1/addons",
+    "query": "?select=*&profile_id=eq.2&order=sort_order",
+  },
+]
+`;
+
+exports[`loginUser sends the expected request 1`] = `
+[
+  {
+    "authorization": null,
+    "body": {
+      "authKey": null,
+      "email": "me@example.com",
+      "password": "pw",
+    },
+    "contentType": "application/json",
+    "method": "POST",
+    "path": "/auth/v1/token",
+    "query": "?grant_type=password",
+  },
+]
+`;
+
+exports[`setAddonCollection sends the expected request 1`] = `
+[
+  {
+    "authorization": "Bearer token",
+    "body": {
+      "p_addons": [
+        {
+          "enabled": true,
+          "name": "A",
+          "sort_order": 0,
+          "url": "https://a.example/manifest.json",
+        },
+        {
+          "enabled": false,
+          "name": "B",
+          "sort_order": 1,
+          "url": "https://b.example/manifest.json",
+        },
+      ],
+      "p_profile_id": 2,
+    },
+    "contentType": "application/json",
+    "method": "POST",
+    "path": "/rest/v1/rpc/sync_push_addons",
+    "query": "",
+  },
+]
+`;
+
+exports[`syncCollections sends the expected request 1`] = `
+[
+  {
+    "authorization": "Bearer token",
+    "body": {
+      "p_collections_json": [
+        {
+          "id": 1,
+        },
+      ],
+      "p_profile_id": 2,
+    },
+    "contentType": "application/json",
+    "method": "POST",
+    "path": "/rest/v1/rpc/sync_push_collections",
+    "query": "",
+  },
+]
+`;
+
+exports[`syncPullProfileSettings sends the expected request 1`] = `
+[
+  {
+    "authorization": "Bearer token",
+    "body": {
+      "p_platform": "mobile",
+      "p_profile_id": 2,
+    },
+    "contentType": "application/json",
+    "method": "POST",
+    "path": "/rest/v1/rpc/sync_pull_profile_settings_blob",
+    "query": "",
+  },
+]
+`;
+
+exports[`syncPullProfiles sends the expected request 1`] = `
+[
+  {
+    "authorization": "Bearer token",
+    "body": {},
+    "contentType": "application/json",
+    "method": "POST",
+    "path": "/rest/v1/rpc/sync_pull_profiles",
+    "query": "",
+  },
+]
+`;
+
+exports[`syncPushProfileSettings sends the expected request 1`] = `
+[
+  {
+    "authorization": "Bearer token",
+    "body": {
+      "p_platform": "mobile",
+      "p_profile_id": 2,
+      "p_settings_json": {
+        "version": 3,
+      },
+    },
+    "contentType": "application/json",
+    "method": "POST",
+    "path": "/rest/v1/rpc/sync_push_profile_settings_blob",
+    "query": "",
+  },
+]
+`;
