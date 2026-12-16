@@ -10,6 +10,11 @@ import {
   getLatinobridManifestUrl,
   getLatinobridName
 } from './latinobrid';
+import {
+  getCastellanobridDebridEntry,
+  getCastellanobridManifestUrl,
+  getCastellanobridName
+} from './castellanobrid';
 import { merge } from 'lodash';
 import { applyTemplateConditionals } from '../../utils/templateConditionals';
 
@@ -38,6 +43,7 @@ function addLanguageSpecificAddons(
   };
 
   const latinobridConfig = getLatinobridConfig(debridEntries);
+  const castellanobridConfig = getCastellanobridConfig(debridEntries);
 
   const languageAddons: Record<string, any[]> = {
     'es-MX': [
@@ -46,6 +52,7 @@ function addLanguageSpecificAddons(
     ],
     'es-ES': [
       { ...cometaConfig },
+      ...(castellanobridConfig ? [castellanobridConfig] : []),
       ...(isDebridUser
         ? [
             {
@@ -142,6 +149,25 @@ function getLatinobridConfig(debridEntries: DebridEntry[]): any | null {
     options: {
       name: getLatinobridName(debrid),
       manifestUrl: getLatinobridManifestUrl(debrid),
+      timeout: 7000,
+      mediaTypes: [],
+      libraryAddon: false,
+      resultPassthrough: false
+    }
+  };
+}
+
+function getCastellanobridConfig(debridEntries: DebridEntry[]): any | null {
+  const debrid = getCastellanobridDebridEntry(debridEntries);
+  if (!debrid) return null;
+
+  return {
+    type: 'custom',
+    instanceId: 'cb1',
+    enabled: true,
+    options: {
+      name: getCastellanobridName(debrid),
+      manifestUrl: getCastellanobridManifestUrl(debrid),
       timeout: 7000,
       mediaTypes: [],
       libraryAddon: false,

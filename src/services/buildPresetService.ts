@@ -23,7 +23,8 @@ import {
   configureAioStreams,
   configureHdHub,
   configureEasynews,
-  configureLatinobrid
+  configureLatinobrid,
+  configureCastellanobrid
 } from './addons';
 import { configureMeteor } from './addons/meteor.ts';
 import { translateCollections } from '../utils/collections';
@@ -81,7 +82,7 @@ export async function buildPresetService(params: BuildPresetServiceParams) {
 
   // Region-specific addons
   const languageAddons: Record<string, string[]> = {
-    'es-ES': ['cometa', 'peerflix'],
+    'es-ES': ['cometa', 'castellanobrid', 'peerflix'],
     'es-MX': ['cometa', 'latinobrid'],
     'pt-BR': ['brazucatorrents']
   };
@@ -241,6 +242,9 @@ export async function buildPresetService(params: BuildPresetServiceParams) {
 
   // Latinobrid
   configureLatinobrid(presetConfig, context);
+
+  // Castellanobrid
+  configureCastellanobrid(presetConfig, context);
 
   // TorrentsDB
   configureTorrentsDB(presetConfig, context);
