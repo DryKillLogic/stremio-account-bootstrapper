@@ -65,7 +65,8 @@ scripts/update-locales.cjs     # locale sync helper
 1. `buildPresetService` fetches `/preset.json`. `presets[<preset>]` lists addon keys;
    `languages[<lang>]` holds each addon's `transportUrl` and `manifest`, deep-merged
    over `languages.en` for non-English languages.
-2. Region addons are appended per language (`es-ES`, `es-MX`, `pt-BR`), except for the
+2. Region addons (`REGION_ADDONS` in `services/addons/regions.ts`, also read by the
+   AIOStreams configurator) are appended per language (`es-ES`, `es-MX`, `pt-BR`), except for the
    `allinone`, `factory`, `http_only` and `no_streams` presets. Easynews is appended when
    credentials are given (not on `allinone`). Nuvio drops `cinemeta` and `streailer`.
 3. Custom manifest URLs and extras are merged in.

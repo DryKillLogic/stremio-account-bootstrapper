@@ -14,3 +14,4 @@ export { configureAioStreams } from './aiostreams';
 export { configureHdHub } from './hdhub';
 export { configureEasynews } from './easynews';
 export { configureBrid, LATINOBRID, CASTELLANOBRID } from './brid';
+export { REGION_ADDONS } from './regions';

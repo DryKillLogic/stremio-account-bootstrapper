@@ -189,6 +189,19 @@ describe('buildPresetService', () => {
     }
   );
 
+  describe.each(['standard', 'allinone'])('preset %s region addons', (preset) => {
+    it.each(
+      ['es-ES', 'es-MX', 'pt-BR'].flatMap((language) =>
+        ['none', 'realdebrid'].map((debrid) => [language, debrid])
+      )
+    )('%s with %s', async (language, debrid) => {
+      const debridEntries = DEBRID[debrid];
+      expect(
+        summarize(await build({ preset, language, debridEntries }))
+      ).toMatchSnapshot();
+    });
+  });
+
   it.each(['standard', 'allinone'])('%s in kids mode', async (preset) => {
     expect(
       summarize(await build({ preset, options: ['kids'] }))

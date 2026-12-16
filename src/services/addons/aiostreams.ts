@@ -15,82 +15,67 @@ import {
 } from './brid';
 import { merge } from 'lodash';
 import { applyTemplateConditionals } from '../../utils/templateConditionals';
+import { REGION_ADDONS } from './regions';
 
+/** Appends the region's addons (REGION_ADDONS) that apply to this user to AIOStreams' presets. */
 function addLanguageSpecificAddons(
   presets: any[],
   language: string,
   isDebridUser: boolean,
   debridEntries: DebridEntry[]
 ): void {
-  const cometaConfig = {
-    type: 'comet',
-    instanceId: 'c25',
-    enabled: true,
-    options: {
-      name: 'Cometa',
-      timeout: 5000,
-      resources: ['stream'],
-      url: 'https://cometa.stremx.net',
-      includeP2P: !isDebridUser,
-      removeTrash: false,
-      scrapeDebridAccountTorrents: false,
-      useMultipleInstances: false,
-      mediaTypes: []
-    },
-    category: isDebridUser ? 'Debrid' : 'P2P'
-  };
-
-  const latinobridConfig = getBridConfig(LATINOBRID, '966', debridEntries);
-  const castellanobridConfig = getBridConfig(
-    CASTELLANOBRID,
-    'cb1',
-    debridEntries
-  );
-
-  const languageAddons: Record<string, any[]> = {
-    'es-MX': [
-      { ...cometaConfig },
-      ...(latinobridConfig ? [latinobridConfig] : [])
-    ],
-    'es-ES': [
-      { ...cometaConfig },
-      ...(castellanobridConfig ? [castellanobridConfig] : []),
-      ...(isDebridUser
-        ? [
-            {
-              type: 'peerflix',
-              instanceId: 'c7e',
-              enabled: true,
-              options: {
-                name: 'Peerflix',
-                timeout: 5000,
-                resources: ['stream'],
-                mediaTypes: [],
-                useMultipleInstances: false,
-                showTorrentLinks: false
-              },
-              category: 'Debrid'
-            }
-          ]
-        : [])
-    ],
-    'pt-BR': [
-      {
-        type: 'brazuca-torrents',
-        instanceId: '0cc',
+  const category = isDebridUser ? 'Debrid' : 'P2P';
+  const regionAddons: Record<string, () => any> = {
+    cometa: () => ({
+      type: 'comet',
+      instanceId: 'c25',
+      enabled: true,
+      options: {
+        name: 'Cometa',
+        timeout: 5000,
+        resources: ['stream'],
+        url: 'https://cometa.stremx.net',
+        includeP2P: !isDebridUser,
+        removeTrash: false,
+        scrapeDebridAccountTorrents: false,
+        useMultipleInstances: false,
+        mediaTypes: []
+      },
+      category
+    }),
+    latinobrid: () => getBridConfig(LATINOBRID, '966', debridEntries),
+    castellanobrid: () => getBridConfig(CASTELLANOBRID, 'cb1', debridEntries),
+    peerflix: () =>
+      isDebridUser && {
+        type: 'peerflix',
+        instanceId: 'c7e',
         enabled: true,
         options: {
-          name: 'Brazuca Torrents',
+          name: 'Peerflix',
           timeout: 5000,
-          resources: ['stream']
+          resources: ['stream'],
+          mediaTypes: [],
+          useMultipleInstances: false,
+          showTorrentLinks: false
         },
-        category: isDebridUser ? 'Debrid' : 'P2P'
-      }
-    ]
+        category: 'Debrid'
+      },
+    brazucatorrents: () => ({
+      type: 'brazuca-torrents',
+      instanceId: '0cc',
+      enabled: true,
+      options: {
+        name: 'Brazuca Torrents',
+        timeout: 5000,
+        resources: ['stream']
+      },
+      category
+    })
   };
 
-  if (languageAddons[language]) {
-    presets.push(...languageAddons[language]);
+  for (const key of REGION_ADDONS[language] ?? []) {
+    const preset = regionAddons[key]?.();
+    if (preset) presets.push(preset);
   }
 }
 

@@ -3661,6 +3661,654 @@ exports[`buildPresetService > preset allinone > language pt-PT with TorBox 1`] =
 }
 `;
 
+exports[`buildPresetService > preset allinone region addons > es-ES with none 1`] = `
+{
+  "addons": [
+    {
+      "key": "cinemeta",
+      "name": "Cinemeta",
+      "url": "https://v3-cinemeta.strem.io/manifest.json",
+    },
+    {
+      "key": "aiometadata",
+      "name": "AIOMetadata",
+      "url": "https://aiometadata.test/manifest.json",
+    },
+    {
+      "key": "aiostreams",
+      "name": "AIOStreams",
+      "url": "https://aiostreams.test/manifest.json",
+    },
+    {
+      "key": "streailer",
+      "name": "Streailer",
+      "url": "https://streailer.elfhosted.com/%7B%22language%22%3A%22es-ES%22%2C%22externalLink%22%3Afalse%2C%22showRecap%22%3Atrue%2C%22onlyRecaps%22%3Afalse%7D/manifest.json",
+    },
+    {
+      "key": "subsense",
+      "name": "SubSense",
+      "url": "https://subsense.nepiraw.com/hd7uwglr-%7B%22languages%22%3A%5B%22es%22%5D%2C%22maxSubtitles%22%3A10%7D/manifest.json",
+    },
+    {
+      "key": "opensubtitlespro",
+      "name": "opensubtitles PRO",
+      "url": "https://opensubtitlesv3-pro.dexter21767.com/eyJsYW5ncyI6WyJzcGFuaXNoLWV1Il0sInNvdXJjZSI6ImFsbCIsImFpVHJhbnNsYXRlZCI6dHJ1ZSwiYXV0b0FkanVzdG1lbnQiOnRydWV9/manifest.json",
+    },
+  ],
+  "collections": [
+    "Ver ahora",
+    "Géneros",
+    "Décadas",
+    "Temático",
+    "Internacional",
+  ],
+  "debridServiceName": "",
+  "errors": [],
+  "sent": {
+    "aiometadata": [
+      {
+        "ageRating": "None",
+        "apiKeys": {
+          "fanart": "",
+          "gemini": "",
+          "mdblist": "",
+          "rpdb": "",
+          "tmdb": "",
+          "topPoster": "",
+          "tvdb": "",
+        },
+        "catalogs": 154,
+        "language": "es-ES",
+      },
+    ],
+    "aiostreams": [
+      {
+        "excludeUncached": undefined,
+        "presets": [
+          [
+            "mediafusion",
+            "mf",
+            true,
+            undefined,
+            undefined,
+            undefined,
+          ],
+          [
+            "comet",
+            "c25",
+            true,
+            "Cometa",
+            "https://cometa.stremx.net",
+            undefined,
+          ],
+          [
+            "webstreamr",
+            "48e",
+            true,
+            "WebStreamrMBG",
+            "https://87d6a6ef6b58-webstreamrmbg.baby-beamup.club",
+            [
+              "multi",
+              "en",
+              "es",
+            ],
+          ],
+        ],
+        "services": [],
+        "size": undefined,
+      },
+    ],
+    "mediafusion": [],
+    "stremthru": [],
+  },
+}
+`;
+
+exports[`buildPresetService > preset allinone region addons > es-ES with realdebrid 1`] = `
+{
+  "addons": [
+    {
+      "key": "cinemeta",
+      "name": "Cinemeta",
+      "url": "https://v3-cinemeta.strem.io/manifest.json",
+    },
+    {
+      "key": "aiometadata",
+      "name": "AIOMetadata",
+      "url": "https://aiometadata.test/manifest.json",
+    },
+    {
+      "key": "aiostreams",
+      "name": "AIOStreams | RD",
+      "url": "https://aiostreams.test/manifest.json",
+    },
+    {
+      "key": "streailer",
+      "name": "Streailer",
+      "url": "https://streailer.elfhosted.com/%7B%22language%22%3A%22es-ES%22%2C%22externalLink%22%3Afalse%2C%22showRecap%22%3Atrue%2C%22onlyRecaps%22%3Afalse%7D/manifest.json",
+    },
+    {
+      "key": "subsense",
+      "name": "SubSense",
+      "url": "https://subsense.nepiraw.com/hd7uwglr-%7B%22languages%22%3A%5B%22es%22%5D%2C%22maxSubtitles%22%3A10%7D/manifest.json",
+    },
+    {
+      "key": "opensubtitlespro",
+      "name": "opensubtitles PRO",
+      "url": "https://opensubtitlesv3-pro.dexter21767.com/eyJsYW5ncyI6WyJzcGFuaXNoLWV1Il0sInNvdXJjZSI6ImFsbCIsImFpVHJhbnNsYXRlZCI6dHJ1ZSwiYXV0b0FkanVzdG1lbnQiOnRydWV9/manifest.json",
+    },
+  ],
+  "collections": [
+    "Ver ahora",
+    "Géneros",
+    "Décadas",
+    "Temático",
+    "Internacional",
+  ],
+  "debridServiceName": "RD",
+  "errors": [],
+  "sent": {
+    "aiometadata": [
+      {
+        "ageRating": "None",
+        "apiKeys": {
+          "fanart": "",
+          "gemini": "",
+          "mdblist": "",
+          "rpdb": "",
+          "tmdb": "",
+          "topPoster": "",
+          "tvdb": "",
+        },
+        "catalogs": 154,
+        "language": "es-ES",
+      },
+    ],
+    "aiostreams": [
+      {
+        "excludeUncached": undefined,
+        "presets": [
+          [
+            "mediafusion",
+            "mf",
+            true,
+            undefined,
+            undefined,
+            undefined,
+          ],
+          [
+            "comet",
+            "c25",
+            true,
+            "Cometa",
+            "https://cometa.stremx.net",
+            undefined,
+          ],
+          [
+            "peerflix",
+            "c7e",
+            true,
+            "Peerflix",
+            undefined,
+            undefined,
+          ],
+          [
+            "webstreamr",
+            "48e",
+            true,
+            "WebStreamrMBG",
+            "https://87d6a6ef6b58-webstreamrmbg.baby-beamup.club",
+            [
+              "multi",
+              "en",
+              "es",
+            ],
+          ],
+        ],
+        "services": [
+          {
+            "credentials": {
+              "apiKey": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            },
+            "enabled": true,
+            "id": "realdebrid",
+          },
+        ],
+        "size": undefined,
+      },
+    ],
+    "mediafusion": [],
+    "stremthru": [],
+  },
+}
+`;
+
+exports[`buildPresetService > preset allinone region addons > es-MX with none 1`] = `
+{
+  "addons": [
+    {
+      "key": "cinemeta",
+      "name": "Cinemeta",
+      "url": "https://v3-cinemeta.strem.io/manifest.json",
+    },
+    {
+      "key": "aiometadata",
+      "name": "AIOMetadata",
+      "url": "https://aiometadata.test/manifest.json",
+    },
+    {
+      "key": "aiostreams",
+      "name": "AIOStreams",
+      "url": "https://aiostreams.test/manifest.json",
+    },
+    {
+      "key": "streailer",
+      "name": "Streailer",
+      "url": "https://streailer.elfhosted.com/%7B%22language%22%3A%22es-MX%22%2C%22externalLink%22%3Afalse%2C%22showRecap%22%3Atrue%2C%22onlyRecaps%22%3Afalse%7D/manifest.json",
+    },
+    {
+      "key": "subsense",
+      "name": "SubSense",
+      "url": "https://subsense.nepiraw.com/hd7uwglr-%7B%22languages%22%3A%5B%22es%22%5D%2C%22maxSubtitles%22%3A10%7D/manifest.json",
+    },
+    {
+      "key": "opensubtitlespro",
+      "name": "opensubtitles PRO",
+      "url": "https://opensubtitlesv3-pro.dexter21767.com/eyJsYW5ncyI6WyJzcGFuaXNoLWxhIl0sInNvdXJjZSI6ImFsbCIsImFpVHJhbnNsYXRlZCI6dHJ1ZSwiYXV0b0FkanVzdG1lbnQiOnRydWV9/manifest.json",
+    },
+  ],
+  "collections": [
+    "Ver ahora",
+    "Géneros",
+    "Décadas",
+    "Temático",
+    "Internacional",
+  ],
+  "debridServiceName": "",
+  "errors": [],
+  "sent": {
+    "aiometadata": [
+      {
+        "ageRating": "None",
+        "apiKeys": {
+          "fanart": "",
+          "gemini": "",
+          "mdblist": "",
+          "rpdb": "",
+          "tmdb": "",
+          "topPoster": "",
+          "tvdb": "",
+        },
+        "catalogs": 154,
+        "language": "es-MX",
+      },
+    ],
+    "aiostreams": [
+      {
+        "excludeUncached": undefined,
+        "presets": [
+          [
+            "mediafusion",
+            "mf",
+            true,
+            undefined,
+            undefined,
+            undefined,
+          ],
+          [
+            "comet",
+            "c25",
+            true,
+            "Cometa",
+            "https://cometa.stremx.net",
+            undefined,
+          ],
+          [
+            "webstreamr",
+            "48e",
+            true,
+            "WebStreamrMBG",
+            "https://87d6a6ef6b58-webstreamrmbg.baby-beamup.club",
+            [
+              "multi",
+              "en",
+              "mx",
+            ],
+          ],
+        ],
+        "services": [],
+        "size": undefined,
+      },
+    ],
+    "mediafusion": [],
+    "stremthru": [],
+  },
+}
+`;
+
+exports[`buildPresetService > preset allinone region addons > es-MX with realdebrid 1`] = `
+{
+  "addons": [
+    {
+      "key": "cinemeta",
+      "name": "Cinemeta",
+      "url": "https://v3-cinemeta.strem.io/manifest.json",
+    },
+    {
+      "key": "aiometadata",
+      "name": "AIOMetadata",
+      "url": "https://aiometadata.test/manifest.json",
+    },
+    {
+      "key": "aiostreams",
+      "name": "AIOStreams | RD",
+      "url": "https://aiostreams.test/manifest.json",
+    },
+    {
+      "key": "streailer",
+      "name": "Streailer",
+      "url": "https://streailer.elfhosted.com/%7B%22language%22%3A%22es-MX%22%2C%22externalLink%22%3Afalse%2C%22showRecap%22%3Atrue%2C%22onlyRecaps%22%3Afalse%7D/manifest.json",
+    },
+    {
+      "key": "subsense",
+      "name": "SubSense",
+      "url": "https://subsense.nepiraw.com/hd7uwglr-%7B%22languages%22%3A%5B%22es%22%5D%2C%22maxSubtitles%22%3A10%7D/manifest.json",
+    },
+    {
+      "key": "opensubtitlespro",
+      "name": "opensubtitles PRO",
+      "url": "https://opensubtitlesv3-pro.dexter21767.com/eyJsYW5ncyI6WyJzcGFuaXNoLWxhIl0sInNvdXJjZSI6ImFsbCIsImFpVHJhbnNsYXRlZCI6dHJ1ZSwiYXV0b0FkanVzdG1lbnQiOnRydWV9/manifest.json",
+    },
+  ],
+  "collections": [
+    "Ver ahora",
+    "Géneros",
+    "Décadas",
+    "Temático",
+    "Internacional",
+  ],
+  "debridServiceName": "RD",
+  "errors": [],
+  "sent": {
+    "aiometadata": [
+      {
+        "ageRating": "None",
+        "apiKeys": {
+          "fanart": "",
+          "gemini": "",
+          "mdblist": "",
+          "rpdb": "",
+          "tmdb": "",
+          "topPoster": "",
+          "tvdb": "",
+        },
+        "catalogs": 154,
+        "language": "es-MX",
+      },
+    ],
+    "aiostreams": [
+      {
+        "excludeUncached": undefined,
+        "presets": [
+          [
+            "mediafusion",
+            "mf",
+            true,
+            undefined,
+            undefined,
+            undefined,
+          ],
+          [
+            "comet",
+            "c25",
+            true,
+            "Cometa",
+            "https://cometa.stremx.net",
+            undefined,
+          ],
+          [
+            "webstreamr",
+            "48e",
+            true,
+            "WebStreamrMBG",
+            "https://87d6a6ef6b58-webstreamrmbg.baby-beamup.club",
+            [
+              "multi",
+              "en",
+              "mx",
+            ],
+          ],
+        ],
+        "services": [
+          {
+            "credentials": {
+              "apiKey": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            },
+            "enabled": true,
+            "id": "realdebrid",
+          },
+        ],
+        "size": undefined,
+      },
+    ],
+    "mediafusion": [],
+    "stremthru": [],
+  },
+}
+`;
+
+exports[`buildPresetService > preset allinone region addons > pt-BR with none 1`] = `
+{
+  "addons": [
+    {
+      "key": "cinemeta",
+      "name": "Cinemeta",
+      "url": "https://v3-cinemeta.strem.io/manifest.json",
+    },
+    {
+      "key": "aiometadata",
+      "name": "AIOMetadata",
+      "url": "https://aiometadata.test/manifest.json",
+    },
+    {
+      "key": "aiostreams",
+      "name": "AIOStreams",
+      "url": "https://aiostreams.test/manifest.json",
+    },
+    {
+      "key": "streailer",
+      "name": "Streailer",
+      "url": "https://streailer.elfhosted.com/%7B%22language%22%3A%22pt-PT%22%2C%22externalLink%22%3Afalse%2C%22showRecap%22%3Atrue%2C%22onlyRecaps%22%3Afalse%7D/manifest.json",
+    },
+    {
+      "key": "subsense",
+      "name": "SubSense",
+      "url": "https://subsense.nepiraw.com/hd7uwglr-%7B%22languages%22%3A%5B%22pt%22%5D%2C%22maxSubtitles%22%3A10%7D/manifest.json",
+    },
+    {
+      "key": "opensubtitlespro",
+      "name": "opensubtitles PRO",
+      "url": "https://opensubtitlesv3-pro.dexter21767.com/eyJsYW5ncyI6WyJwb3J0dWd1ZXNlLWJyIl0sInNvdXJjZSI6ImFsbCIsImFpVHJhbnNsYXRlZCI6dHJ1ZSwiYXV0b0FkanVzdG1lbnQiOnRydWV9/manifest.json",
+    },
+  ],
+  "collections": [
+    "Assistir agora",
+    "Gêneros",
+    "Décadas",
+    "Temático",
+    "Internacional",
+  ],
+  "debridServiceName": "",
+  "errors": [],
+  "sent": {
+    "aiometadata": [
+      {
+        "ageRating": "None",
+        "apiKeys": {
+          "fanart": "",
+          "gemini": "",
+          "mdblist": "",
+          "rpdb": "",
+          "tmdb": "",
+          "topPoster": "",
+          "tvdb": "",
+        },
+        "catalogs": 154,
+        "language": "pt-BR",
+      },
+    ],
+    "aiostreams": [
+      {
+        "excludeUncached": undefined,
+        "presets": [
+          [
+            "mediafusion",
+            "mf",
+            true,
+            undefined,
+            undefined,
+            undefined,
+          ],
+          [
+            "brazuca-torrents",
+            "0cc",
+            true,
+            "Brazuca Torrents",
+            undefined,
+            undefined,
+          ],
+          [
+            "webstreamr",
+            "48e",
+            true,
+            "WebStreamrMBG",
+            "https://87d6a6ef6b58-webstreamrmbg.baby-beamup.club",
+            [
+              "multi",
+              "en",
+            ],
+          ],
+        ],
+        "services": [],
+        "size": undefined,
+      },
+    ],
+    "mediafusion": [],
+    "stremthru": [],
+  },
+}
+`;
+
+exports[`buildPresetService > preset allinone region addons > pt-BR with realdebrid 1`] = `
+{
+  "addons": [
+    {
+      "key": "cinemeta",
+      "name": "Cinemeta",
+      "url": "https://v3-cinemeta.strem.io/manifest.json",
+    },
+    {
+      "key": "aiometadata",
+      "name": "AIOMetadata",
+      "url": "https://aiometadata.test/manifest.json",
+    },
+    {
+      "key": "aiostreams",
+      "name": "AIOStreams | RD",
+      "url": "https://aiostreams.test/manifest.json",
+    },
+    {
+      "key": "streailer",
+      "name": "Streailer",
+      "url": "https://streailer.elfhosted.com/%7B%22language%22%3A%22pt-PT%22%2C%22externalLink%22%3Afalse%2C%22showRecap%22%3Atrue%2C%22onlyRecaps%22%3Afalse%7D/manifest.json",
+    },
+    {
+      "key": "subsense",
+      "name": "SubSense",
+      "url": "https://subsense.nepiraw.com/hd7uwglr-%7B%22languages%22%3A%5B%22pt%22%5D%2C%22maxSubtitles%22%3A10%7D/manifest.json",
+    },
+    {
+      "key": "opensubtitlespro",
+      "name": "opensubtitles PRO",
+      "url": "https://opensubtitlesv3-pro.dexter21767.com/eyJsYW5ncyI6WyJwb3J0dWd1ZXNlLWJyIl0sInNvdXJjZSI6ImFsbCIsImFpVHJhbnNsYXRlZCI6dHJ1ZSwiYXV0b0FkanVzdG1lbnQiOnRydWV9/manifest.json",
+    },
+  ],
+  "collections": [
+    "Assistir agora",
+    "Gêneros",
+    "Décadas",
+    "Temático",
+    "Internacional",
+  ],
+  "debridServiceName": "RD",
+  "errors": [],
+  "sent": {
+    "aiometadata": [
+      {
+        "ageRating": "None",
+        "apiKeys": {
+          "fanart": "",
+          "gemini": "",
+          "mdblist": "",
+          "rpdb": "",
+          "tmdb": "",
+          "topPoster": "",
+          "tvdb": "",
+        },
+        "catalogs": 154,
+        "language": "pt-BR",
+      },
+    ],
+    "aiostreams": [
+      {
+        "excludeUncached": undefined,
+        "presets": [
+          [
+            "mediafusion",
+            "mf",
+            true,
+            undefined,
+            undefined,
+            undefined,
+          ],
+          [
+            "brazuca-torrents",
+            "0cc",
+            true,
+            "Brazuca Torrents",
+            undefined,
+            undefined,
+          ],
+          [
+            "webstreamr",
+            "48e",
+            true,
+            "WebStreamrMBG",
+            "https://87d6a6ef6b58-webstreamrmbg.baby-beamup.club",
+            [
+              "multi",
+              "en",
+            ],
+          ],
+        ],
+        "services": [
+          {
+            "credentials": {
+              "apiKey": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+            },
+            "enabled": true,
+            "id": "realdebrid",
+          },
+        ],
+        "size": undefined,
+      },
+    ],
+    "mediafusion": [],
+    "stremthru": [],
+  },
+}
+`;
+
 exports[`buildPresetService > preset factory > English with none 1`] = `
 {
   "addons": [
@@ -10649,6 +11297,538 @@ exports[`buildPresetService > preset standard > language pt-PT with TorBox 1`] =
         },
         "catalogs": 154,
         "language": "pt-PT",
+      },
+    ],
+    "aiostreams": [],
+    "mediafusion": [],
+    "stremthru": [],
+  },
+}
+`;
+
+exports[`buildPresetService > preset standard region addons > es-ES with none 1`] = `
+{
+  "addons": [
+    {
+      "key": "cinemeta",
+      "name": "Cinemeta",
+      "url": "https://v3-cinemeta.strem.io/manifest.json",
+    },
+    {
+      "key": "aiometadata",
+      "name": "AIOMetadata",
+      "url": "https://aiometadata.test/manifest.json",
+    },
+    {
+      "key": "torrentio",
+      "name": "Torrentio",
+      "url": "https://torrentio.strem.fun/providers=yts,eztv,rarbg,1337x,thepiratebay,kickasstorrents,torrentgalaxy,magnetdl,horriblesubs,nyaasi,tokyotosho,anidex,nekobt,mejortorrent,wolfmax4k|language=spanish|qualityfilter=threed,scr,cam,unknown|limit=10/manifest.json",
+    },
+    {
+      "key": "comet",
+      "name": "Comet",
+      "url": "https://comet.feels.legal/eyJtYXhSZXN1bHRzUGVyUmVzb2x1dGlvbiI6MTAsIm1heFNpemUiOjAsImNhY2hlZE9ubHkiOmZhbHNlLCJyZW1vdmVUcmFzaCI6dHJ1ZSwicmVzdWx0Rm9ybWF0IjpbImFsbCJdLCJkZWJyaWRTZXJ2aWNlIjoidG9ycmVudCIsImRlYnJpZEFwaUtleSI6IiIsImRlYnJpZFN0cmVhbVByb3h5UGFzc3dvcmQiOiIiLCJsYW5ndWFnZXMiOnsiZXhjbHVkZSI6W10sInByZWZlcnJlZCI6WyJlcyJdfSwicmVzb2x1dGlvbnMiOnsicjI0MHAiOmZhbHNlLCJyMzYwcCI6ZmFsc2UsInVua25vd24iOmZhbHNlLCJyMjE2MHAiOnRydWV9LCJvcHRpb25zIjp7InJlbW92ZV9yYW5rc191bmRlciI6LTEwMDAwMDAwMDAwLCJhbGxvd19lbmdsaXNoX2luX2xhbmd1YWdlcyI6ZmFsc2UsInJlbW92ZV91bmtub3duX2xhbmd1YWdlcyI6ZmFsc2V9LCJkZWJyaWRTZXJ2aWNlcyI6W10sImVuYWJsZVRvcnJlbnQiOnRydWV9/manifest.json",
+    },
+    {
+      "key": "meteor",
+      "name": "Meteor",
+      "url": "https://meteorfortheweebs.midnightignite.me/eyJjYWNoZWRPbmx5IjpmYWxzZSwicmVtb3ZlVHJhc2giOnRydWUsInJlbW92ZVNhbXBsZXMiOnRydWUsInJlbW92ZUFkdWx0Ijp0cnVlLCJleGNsdWRlM0QiOnRydWUsImVuYWJsZVNlYURleCI6dHJ1ZSwibWluU2VlZGVycyI6MCwibWF4UmVzdWx0cyI6MCwibWF4UmVzdWx0c1BlclJlcyI6MTAsIm1heFNpemUiOjAsInJlc29sdXRpb25zIjpbIjRrIiwiMTA4MHAiLCI3MjBwIiwiNDgwcCJdLCJsYW5ndWFnZXMiOnsicHJlZmVycmVkIjpbImVuIiwibXVsdGkiXSwicmVxdWlyZWQiOltdLCJleGNsdWRlIjpbXX0sInJlc3VsdEZvcm1hdCI6WyJ0aXRsZSIsInF1YWxpdHkiLCJzaXplIiwiYXVkaW8iXSwic29ydE9yZGVyIjpbInBhY2siLCJjYWNoZWQiLCJzZWFkZXgiLCJyZXNvbHV0aW9uIiwic2l6ZSIsInF1YWxpdHkiLCJzZWVkZXJzIiwibGFuZ3VhZ2UiXSwiZGVicmlkQXBpS2V5IjoiIiwiZGVicmlkU2VydmljZSI6InRvcnJlbnQifQ==/manifest.json",
+    },
+    {
+      "key": "webstreamrmbg",
+      "name": "WebStreamrMBG",
+      "url": "https://87d6a6ef6b58-webstreamrmbg.baby-beamup.club/%7B%22multi%22%3A%22on%22%2C%22es%22%3A%22on%22%2C%22mediaFlowProxyUrl%22%3A%22%22%2C%22mediaFlowProxyPassword%22%3A%22%22%7D/manifest.json",
+    },
+    {
+      "key": "streailer",
+      "name": "Streailer",
+      "url": "https://streailer.elfhosted.com/%7B%22language%22%3A%22es-ES%22%2C%22externalLink%22%3Afalse%2C%22showRecap%22%3Atrue%2C%22onlyRecaps%22%3Afalse%7D/manifest.json",
+    },
+    {
+      "key": "subsense",
+      "name": "SubSense",
+      "url": "https://subsense.nepiraw.com/hd7uwglr-%7B%22languages%22%3A%5B%22es%22%5D%2C%22maxSubtitles%22%3A10%7D/manifest.json",
+    },
+    {
+      "key": "opensubtitlespro",
+      "name": "opensubtitles PRO",
+      "url": "https://opensubtitlesv3-pro.dexter21767.com/eyJsYW5ncyI6WyJzcGFuaXNoLWV1Il0sInNvdXJjZSI6ImFsbCIsImFpVHJhbnNsYXRlZCI6dHJ1ZSwiYXV0b0FkanVzdG1lbnQiOnRydWV9/manifest.json",
+    },
+    {
+      "key": "cometa",
+      "name": "Cometa",
+      "url": "https://cometa.stremx.net/eyJtYXhSZXN1bHRzUGVyUmVzb2x1dGlvbiI6MTAsIm1heFNpemUiOjAsImNhY2hlZE9ubHkiOmZhbHNlLCJyZW1vdmVUcmFzaCI6dHJ1ZSwicmVzdWx0Rm9ybWF0IjpbImFsbCJdLCJkZWJyaWRTZXJ2aWNlIjoidG9ycmVudCIsImRlYnJpZEFwaUtleSI6IiIsImRlYnJpZFN0cmVhbVByb3h5UGFzc3dvcmQiOiIiLCJsYW5ndWFnZXMiOnsiZXhjbHVkZSI6W10sInByZWZlcnJlZCI6WyJlcyJdfSwicmVzb2x1dGlvbnMiOnsicjI0MHAiOmZhbHNlLCJyMzYwcCI6ZmFsc2UsInVua25vd24iOmZhbHNlLCJyMjE2MHAiOnRydWV9LCJvcHRpb25zIjp7InJlbW92ZV9yYW5rc191bmRlciI6LTEwMDAwMDAwMDAwLCJhbGxvd19lbmdsaXNoX2luX2xhbmd1YWdlcyI6ZmFsc2UsInJlbW92ZV91bmtub3duX2xhbmd1YWdlcyI6ZmFsc2V9LCJkZWJyaWRTZXJ2aWNlcyI6W10sImVuYWJsZVRvcnJlbnQiOnRydWV9/manifest.json",
+    },
+    {
+      "key": "peerflix",
+      "name": "Peerflix",
+      "url": "https://addon.peerflix.mov/language=es,en%7Cqualityfilter=threed,unknown,screener,vhs,sd%7Csort=quality-desc,language-desc,seed-desc/manifest.json",
+    },
+  ],
+  "collections": [
+    "Ver ahora",
+    "Géneros",
+    "Décadas",
+    "Temático",
+    "Internacional",
+  ],
+  "debridServiceName": "",
+  "errors": [],
+  "sent": {
+    "aiometadata": [
+      {
+        "ageRating": "None",
+        "apiKeys": {
+          "fanart": "",
+          "gemini": "",
+          "mdblist": "",
+          "rpdb": "",
+          "tmdb": "",
+          "topPoster": "",
+          "tvdb": "",
+        },
+        "catalogs": 154,
+        "language": "es-ES",
+      },
+    ],
+    "aiostreams": [],
+    "mediafusion": [],
+    "stremthru": [],
+  },
+}
+`;
+
+exports[`buildPresetService > preset standard region addons > es-ES with realdebrid 1`] = `
+{
+  "addons": [
+    {
+      "key": "cinemeta",
+      "name": "Cinemeta",
+      "url": "https://v3-cinemeta.strem.io/manifest.json",
+    },
+    {
+      "key": "aiometadata",
+      "name": "AIOMetadata",
+      "url": "https://aiometadata.test/manifest.json",
+    },
+    {
+      "key": "torrentio",
+      "name": "Torrentio | RD",
+      "url": "https://torrentio.strem.fun/providers=yts,eztv,rarbg,1337x,thepiratebay,kickasstorrents,torrentgalaxy,magnetdl,horriblesubs,nyaasi,tokyotosho,anidex,nekobt,mejortorrent,wolfmax4k|language=spanish|qualityfilter=threed,scr,cam,unknown|limit=10|sort=qualitysize|debridoptions=nocatalog|realdebrid=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/manifest.json",
+    },
+    {
+      "key": "comet",
+      "name": "Comet | RD",
+      "url": "https://comet.feels.legal/eyJtYXhSZXN1bHRzUGVyUmVzb2x1dGlvbiI6MTAsIm1heFNpemUiOjAsImNhY2hlZE9ubHkiOmZhbHNlLCJyZW1vdmVUcmFzaCI6dHJ1ZSwicmVzdWx0Rm9ybWF0IjpbImFsbCJdLCJkZWJyaWRTZXJ2aWNlIjoidG9ycmVudCIsImRlYnJpZEFwaUtleSI6IiIsImRlYnJpZFN0cmVhbVByb3h5UGFzc3dvcmQiOiIiLCJsYW5ndWFnZXMiOnsiZXhjbHVkZSI6W10sInByZWZlcnJlZCI6WyJlcyJdfSwicmVzb2x1dGlvbnMiOnsicjI0MHAiOmZhbHNlLCJyMzYwcCI6ZmFsc2UsInVua25vd24iOmZhbHNlLCJyMjE2MHAiOnRydWV9LCJvcHRpb25zIjp7InJlbW92ZV9yYW5rc191bmRlciI6LTEwMDAwMDAwMDAwLCJhbGxvd19lbmdsaXNoX2luX2xhbmd1YWdlcyI6ZmFsc2UsInJlbW92ZV91bmtub3duX2xhbmd1YWdlcyI6ZmFsc2V9LCJkZWJyaWRTZXJ2aWNlcyI6W3sic2VydmljZSI6InJlYWxkZWJyaWQiLCJhcGlLZXkiOiJBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBIn1dLCJlbmFibGVUb3JyZW50IjpmYWxzZX0=/manifest.json",
+    },
+    {
+      "key": "meteor",
+      "name": "Meteor | RD",
+      "url": "https://meteorfortheweebs.midnightignite.me/eyJjYWNoZWRPbmx5IjpmYWxzZSwicmVtb3ZlVHJhc2giOnRydWUsInJlbW92ZVNhbXBsZXMiOnRydWUsInJlbW92ZUFkdWx0Ijp0cnVlLCJleGNsdWRlM0QiOnRydWUsImVuYWJsZVNlYURleCI6dHJ1ZSwibWluU2VlZGVycyI6MCwibWF4UmVzdWx0cyI6MCwibWF4UmVzdWx0c1BlclJlcyI6MTAsIm1heFNpemUiOjAsInJlc29sdXRpb25zIjpbIjRrIiwiMTA4MHAiLCI3MjBwIiwiNDgwcCJdLCJsYW5ndWFnZXMiOnsicHJlZmVycmVkIjpbImVuIiwibXVsdGkiXSwicmVxdWlyZWQiOltdLCJleGNsdWRlIjpbXX0sInJlc3VsdEZvcm1hdCI6WyJ0aXRsZSIsInF1YWxpdHkiLCJzaXplIiwiYXVkaW8iXSwic29ydE9yZGVyIjpbInBhY2siLCJjYWNoZWQiLCJzZWFkZXgiLCJyZXNvbHV0aW9uIiwic2l6ZSIsInF1YWxpdHkiLCJzZWVkZXJzIiwibGFuZ3VhZ2UiXSwiZGVicmlkQXBpS2V5IjoiQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQSIsImRlYnJpZFNlcnZpY2UiOiJyZWFsZGVicmlkIn0=/manifest.json",
+    },
+    {
+      "key": "webstreamrmbg",
+      "name": "WebStreamrMBG",
+      "url": "https://87d6a6ef6b58-webstreamrmbg.baby-beamup.club/%7B%22multi%22%3A%22on%22%2C%22es%22%3A%22on%22%2C%22mediaFlowProxyUrl%22%3A%22%22%2C%22mediaFlowProxyPassword%22%3A%22%22%7D/manifest.json",
+    },
+    {
+      "key": "streailer",
+      "name": "Streailer",
+      "url": "https://streailer.elfhosted.com/%7B%22language%22%3A%22es-ES%22%2C%22externalLink%22%3Afalse%2C%22showRecap%22%3Atrue%2C%22onlyRecaps%22%3Afalse%7D/manifest.json",
+    },
+    {
+      "key": "subsense",
+      "name": "SubSense",
+      "url": "https://subsense.nepiraw.com/hd7uwglr-%7B%22languages%22%3A%5B%22es%22%5D%2C%22maxSubtitles%22%3A10%7D/manifest.json",
+    },
+    {
+      "key": "opensubtitlespro",
+      "name": "opensubtitles PRO",
+      "url": "https://opensubtitlesv3-pro.dexter21767.com/eyJsYW5ncyI6WyJzcGFuaXNoLWV1Il0sInNvdXJjZSI6ImFsbCIsImFpVHJhbnNsYXRlZCI6dHJ1ZSwiYXV0b0FkanVzdG1lbnQiOnRydWV9/manifest.json",
+    },
+    {
+      "key": "cometa",
+      "name": "Cometa | RD",
+      "url": "https://cometa.stremx.net/eyJtYXhSZXN1bHRzUGVyUmVzb2x1dGlvbiI6MTAsIm1heFNpemUiOjAsImNhY2hlZE9ubHkiOmZhbHNlLCJyZW1vdmVUcmFzaCI6dHJ1ZSwicmVzdWx0Rm9ybWF0IjpbImFsbCJdLCJkZWJyaWRTZXJ2aWNlIjoidG9ycmVudCIsImRlYnJpZEFwaUtleSI6IiIsImRlYnJpZFN0cmVhbVByb3h5UGFzc3dvcmQiOiIiLCJsYW5ndWFnZXMiOnsiZXhjbHVkZSI6W10sInByZWZlcnJlZCI6WyJlcyJdfSwicmVzb2x1dGlvbnMiOnsicjI0MHAiOmZhbHNlLCJyMzYwcCI6ZmFsc2UsInVua25vd24iOmZhbHNlLCJyMjE2MHAiOnRydWV9LCJvcHRpb25zIjp7InJlbW92ZV9yYW5rc191bmRlciI6LTEwMDAwMDAwMDAwLCJhbGxvd19lbmdsaXNoX2luX2xhbmd1YWdlcyI6ZmFsc2UsInJlbW92ZV91bmtub3duX2xhbmd1YWdlcyI6ZmFsc2V9LCJkZWJyaWRTZXJ2aWNlcyI6W3sic2VydmljZSI6InJlYWxkZWJyaWQiLCJhcGlLZXkiOiJBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBIn1dLCJlbmFibGVUb3JyZW50IjpmYWxzZX0=/manifest.json",
+    },
+    {
+      "key": "peerflix",
+      "name": "Peerflix | RD",
+      "url": "https://addon.peerflix.mov/language=es,en%7Cqualityfilter=threed,unknown,screener,vhs,sd%7Cdebridoptions=nocatalog%7Crealdebrid=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA%7Csort=quality-desc,language-desc,size-desc/manifest.json",
+    },
+  ],
+  "collections": [
+    "Ver ahora",
+    "Géneros",
+    "Décadas",
+    "Temático",
+    "Internacional",
+  ],
+  "debridServiceName": "RD",
+  "errors": [],
+  "sent": {
+    "aiometadata": [
+      {
+        "ageRating": "None",
+        "apiKeys": {
+          "fanart": "",
+          "gemini": "",
+          "mdblist": "",
+          "rpdb": "",
+          "tmdb": "",
+          "topPoster": "",
+          "tvdb": "",
+        },
+        "catalogs": 154,
+        "language": "es-ES",
+      },
+    ],
+    "aiostreams": [],
+    "mediafusion": [],
+    "stremthru": [],
+  },
+}
+`;
+
+exports[`buildPresetService > preset standard region addons > es-MX with none 1`] = `
+{
+  "addons": [
+    {
+      "key": "cinemeta",
+      "name": "Cinemeta",
+      "url": "https://v3-cinemeta.strem.io/manifest.json",
+    },
+    {
+      "key": "aiometadata",
+      "name": "AIOMetadata",
+      "url": "https://aiometadata.test/manifest.json",
+    },
+    {
+      "key": "torrentio",
+      "name": "Torrentio",
+      "url": "https://torrentio.strem.fun/providers=yts,eztv,rarbg,1337x,thepiratebay,kickasstorrents,torrentgalaxy,magnetdl,horriblesubs,nyaasi,tokyotosho,anidex,nekobt,cinecalidad|language=latino|qualityfilter=threed,scr,cam,unknown|limit=10/manifest.json",
+    },
+    {
+      "key": "comet",
+      "name": "Comet",
+      "url": "https://comet.feels.legal/eyJtYXhSZXN1bHRzUGVyUmVzb2x1dGlvbiI6MTAsIm1heFNpemUiOjAsImNhY2hlZE9ubHkiOmZhbHNlLCJyZW1vdmVUcmFzaCI6dHJ1ZSwicmVzdWx0Rm9ybWF0IjpbImFsbCJdLCJkZWJyaWRTZXJ2aWNlIjoidG9ycmVudCIsImRlYnJpZEFwaUtleSI6IiIsImRlYnJpZFN0cmVhbVByb3h5UGFzc3dvcmQiOiIiLCJsYW5ndWFnZXMiOnsiZXhjbHVkZSI6W10sInByZWZlcnJlZCI6WyJsYSJdfSwicmVzb2x1dGlvbnMiOnsicjI0MHAiOmZhbHNlLCJyMzYwcCI6ZmFsc2UsInVua25vd24iOmZhbHNlLCJyMjE2MHAiOnRydWV9LCJvcHRpb25zIjp7InJlbW92ZV9yYW5rc191bmRlciI6LTEwMDAwMDAwMDAwLCJhbGxvd19lbmdsaXNoX2luX2xhbmd1YWdlcyI6ZmFsc2UsInJlbW92ZV91bmtub3duX2xhbmd1YWdlcyI6ZmFsc2V9LCJkZWJyaWRTZXJ2aWNlcyI6W10sImVuYWJsZVRvcnJlbnQiOnRydWV9/manifest.json",
+    },
+    {
+      "key": "meteor",
+      "name": "Meteor",
+      "url": "https://meteorfortheweebs.midnightignite.me/eyJjYWNoZWRPbmx5IjpmYWxzZSwicmVtb3ZlVHJhc2giOnRydWUsInJlbW92ZVNhbXBsZXMiOnRydWUsInJlbW92ZUFkdWx0Ijp0cnVlLCJleGNsdWRlM0QiOnRydWUsImVuYWJsZVNlYURleCI6dHJ1ZSwibWluU2VlZGVycyI6MCwibWF4UmVzdWx0cyI6MCwibWF4UmVzdWx0c1BlclJlcyI6MTAsIm1heFNpemUiOjAsInJlc29sdXRpb25zIjpbIjRrIiwiMTA4MHAiLCI3MjBwIiwiNDgwcCJdLCJsYW5ndWFnZXMiOnsicHJlZmVycmVkIjpbImVuIiwibXVsdGkiXSwicmVxdWlyZWQiOltdLCJleGNsdWRlIjpbXX0sInJlc3VsdEZvcm1hdCI6WyJ0aXRsZSIsInF1YWxpdHkiLCJzaXplIiwiYXVkaW8iXSwic29ydE9yZGVyIjpbInBhY2siLCJjYWNoZWQiLCJzZWFkZXgiLCJyZXNvbHV0aW9uIiwic2l6ZSIsInF1YWxpdHkiLCJzZWVkZXJzIiwibGFuZ3VhZ2UiXSwiZGVicmlkQXBpS2V5IjoiIiwiZGVicmlkU2VydmljZSI6InRvcnJlbnQifQ==/manifest.json",
+    },
+    {
+      "key": "webstreamrmbg",
+      "name": "WebStreamrMBG",
+      "url": "https://87d6a6ef6b58-webstreamrmbg.baby-beamup.club/%7B%22multi%22%3A%22on%22%2C%22mx%22%3A%22on%22%2C%22mediaFlowProxyUrl%22%3A%22%22%2C%22mediaFlowProxyPassword%22%3A%22%22%7D/manifest.json",
+    },
+    {
+      "key": "streailer",
+      "name": "Streailer",
+      "url": "https://streailer.elfhosted.com/%7B%22language%22%3A%22es-MX%22%2C%22externalLink%22%3Afalse%2C%22showRecap%22%3Atrue%2C%22onlyRecaps%22%3Afalse%7D/manifest.json",
+    },
+    {
+      "key": "subsense",
+      "name": "SubSense",
+      "url": "https://subsense.nepiraw.com/hd7uwglr-%7B%22languages%22%3A%5B%22es%22%5D%2C%22maxSubtitles%22%3A10%7D/manifest.json",
+    },
+    {
+      "key": "opensubtitlespro",
+      "name": "opensubtitles PRO",
+      "url": "https://opensubtitlesv3-pro.dexter21767.com/eyJsYW5ncyI6WyJzcGFuaXNoLWxhIl0sInNvdXJjZSI6ImFsbCIsImFpVHJhbnNsYXRlZCI6dHJ1ZSwiYXV0b0FkanVzdG1lbnQiOnRydWV9/manifest.json",
+    },
+    {
+      "key": "cometa",
+      "name": "Cometa",
+      "url": "https://cometa.stremx.net/eyJtYXhSZXN1bHRzUGVyUmVzb2x1dGlvbiI6MTAsIm1heFNpemUiOjAsImNhY2hlZE9ubHkiOmZhbHNlLCJyZW1vdmVUcmFzaCI6dHJ1ZSwicmVzdWx0Rm9ybWF0IjpbImFsbCJdLCJkZWJyaWRTZXJ2aWNlIjoidG9ycmVudCIsImRlYnJpZEFwaUtleSI6IiIsImRlYnJpZFN0cmVhbVByb3h5UGFzc3dvcmQiOiIiLCJsYW5ndWFnZXMiOnsiZXhjbHVkZSI6W10sInByZWZlcnJlZCI6WyJsYSJdfSwicmVzb2x1dGlvbnMiOnsicjI0MHAiOmZhbHNlLCJyMzYwcCI6ZmFsc2UsInVua25vd24iOmZhbHNlLCJyMjE2MHAiOnRydWV9LCJvcHRpb25zIjp7InJlbW92ZV9yYW5rc191bmRlciI6LTEwMDAwMDAwMDAwLCJhbGxvd19lbmdsaXNoX2luX2xhbmd1YWdlcyI6ZmFsc2UsInJlbW92ZV91bmtub3duX2xhbmd1YWdlcyI6ZmFsc2V9LCJkZWJyaWRTZXJ2aWNlcyI6W10sImVuYWJsZVRvcnJlbnQiOnRydWV9/manifest.json",
+    },
+  ],
+  "collections": [
+    "Ver ahora",
+    "Géneros",
+    "Décadas",
+    "Temático",
+    "Internacional",
+  ],
+  "debridServiceName": "",
+  "errors": [],
+  "sent": {
+    "aiometadata": [
+      {
+        "ageRating": "None",
+        "apiKeys": {
+          "fanart": "",
+          "gemini": "",
+          "mdblist": "",
+          "rpdb": "",
+          "tmdb": "",
+          "topPoster": "",
+          "tvdb": "",
+        },
+        "catalogs": 154,
+        "language": "es-MX",
+      },
+    ],
+    "aiostreams": [],
+    "mediafusion": [],
+    "stremthru": [],
+  },
+}
+`;
+
+exports[`buildPresetService > preset standard region addons > es-MX with realdebrid 1`] = `
+{
+  "addons": [
+    {
+      "key": "cinemeta",
+      "name": "Cinemeta",
+      "url": "https://v3-cinemeta.strem.io/manifest.json",
+    },
+    {
+      "key": "aiometadata",
+      "name": "AIOMetadata",
+      "url": "https://aiometadata.test/manifest.json",
+    },
+    {
+      "key": "torrentio",
+      "name": "Torrentio | RD",
+      "url": "https://torrentio.strem.fun/providers=yts,eztv,rarbg,1337x,thepiratebay,kickasstorrents,torrentgalaxy,magnetdl,horriblesubs,nyaasi,tokyotosho,anidex,nekobt,cinecalidad|language=latino|qualityfilter=threed,scr,cam,unknown|limit=10|sort=qualitysize|debridoptions=nocatalog|realdebrid=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/manifest.json",
+    },
+    {
+      "key": "comet",
+      "name": "Comet | RD",
+      "url": "https://comet.feels.legal/eyJtYXhSZXN1bHRzUGVyUmVzb2x1dGlvbiI6MTAsIm1heFNpemUiOjAsImNhY2hlZE9ubHkiOmZhbHNlLCJyZW1vdmVUcmFzaCI6dHJ1ZSwicmVzdWx0Rm9ybWF0IjpbImFsbCJdLCJkZWJyaWRTZXJ2aWNlIjoidG9ycmVudCIsImRlYnJpZEFwaUtleSI6IiIsImRlYnJpZFN0cmVhbVByb3h5UGFzc3dvcmQiOiIiLCJsYW5ndWFnZXMiOnsiZXhjbHVkZSI6W10sInByZWZlcnJlZCI6WyJsYSJdfSwicmVzb2x1dGlvbnMiOnsicjI0MHAiOmZhbHNlLCJyMzYwcCI6ZmFsc2UsInVua25vd24iOmZhbHNlLCJyMjE2MHAiOnRydWV9LCJvcHRpb25zIjp7InJlbW92ZV9yYW5rc191bmRlciI6LTEwMDAwMDAwMDAwLCJhbGxvd19lbmdsaXNoX2luX2xhbmd1YWdlcyI6ZmFsc2UsInJlbW92ZV91bmtub3duX2xhbmd1YWdlcyI6ZmFsc2V9LCJkZWJyaWRTZXJ2aWNlcyI6W3sic2VydmljZSI6InJlYWxkZWJyaWQiLCJhcGlLZXkiOiJBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBIn1dLCJlbmFibGVUb3JyZW50IjpmYWxzZX0=/manifest.json",
+    },
+    {
+      "key": "meteor",
+      "name": "Meteor | RD",
+      "url": "https://meteorfortheweebs.midnightignite.me/eyJjYWNoZWRPbmx5IjpmYWxzZSwicmVtb3ZlVHJhc2giOnRydWUsInJlbW92ZVNhbXBsZXMiOnRydWUsInJlbW92ZUFkdWx0Ijp0cnVlLCJleGNsdWRlM0QiOnRydWUsImVuYWJsZVNlYURleCI6dHJ1ZSwibWluU2VlZGVycyI6MCwibWF4UmVzdWx0cyI6MCwibWF4UmVzdWx0c1BlclJlcyI6MTAsIm1heFNpemUiOjAsInJlc29sdXRpb25zIjpbIjRrIiwiMTA4MHAiLCI3MjBwIiwiNDgwcCJdLCJsYW5ndWFnZXMiOnsicHJlZmVycmVkIjpbImVuIiwibXVsdGkiXSwicmVxdWlyZWQiOltdLCJleGNsdWRlIjpbXX0sInJlc3VsdEZvcm1hdCI6WyJ0aXRsZSIsInF1YWxpdHkiLCJzaXplIiwiYXVkaW8iXSwic29ydE9yZGVyIjpbInBhY2siLCJjYWNoZWQiLCJzZWFkZXgiLCJyZXNvbHV0aW9uIiwic2l6ZSIsInF1YWxpdHkiLCJzZWVkZXJzIiwibGFuZ3VhZ2UiXSwiZGVicmlkQXBpS2V5IjoiQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQSIsImRlYnJpZFNlcnZpY2UiOiJyZWFsZGVicmlkIn0=/manifest.json",
+    },
+    {
+      "key": "webstreamrmbg",
+      "name": "WebStreamrMBG",
+      "url": "https://87d6a6ef6b58-webstreamrmbg.baby-beamup.club/%7B%22multi%22%3A%22on%22%2C%22mx%22%3A%22on%22%2C%22mediaFlowProxyUrl%22%3A%22%22%2C%22mediaFlowProxyPassword%22%3A%22%22%7D/manifest.json",
+    },
+    {
+      "key": "streailer",
+      "name": "Streailer",
+      "url": "https://streailer.elfhosted.com/%7B%22language%22%3A%22es-MX%22%2C%22externalLink%22%3Afalse%2C%22showRecap%22%3Atrue%2C%22onlyRecaps%22%3Afalse%7D/manifest.json",
+    },
+    {
+      "key": "subsense",
+      "name": "SubSense",
+      "url": "https://subsense.nepiraw.com/hd7uwglr-%7B%22languages%22%3A%5B%22es%22%5D%2C%22maxSubtitles%22%3A10%7D/manifest.json",
+    },
+    {
+      "key": "opensubtitlespro",
+      "name": "opensubtitles PRO",
+      "url": "https://opensubtitlesv3-pro.dexter21767.com/eyJsYW5ncyI6WyJzcGFuaXNoLWxhIl0sInNvdXJjZSI6ImFsbCIsImFpVHJhbnNsYXRlZCI6dHJ1ZSwiYXV0b0FkanVzdG1lbnQiOnRydWV9/manifest.json",
+    },
+    {
+      "key": "cometa",
+      "name": "Cometa | RD",
+      "url": "https://cometa.stremx.net/eyJtYXhSZXN1bHRzUGVyUmVzb2x1dGlvbiI6MTAsIm1heFNpemUiOjAsImNhY2hlZE9ubHkiOmZhbHNlLCJyZW1vdmVUcmFzaCI6dHJ1ZSwicmVzdWx0Rm9ybWF0IjpbImFsbCJdLCJkZWJyaWRTZXJ2aWNlIjoidG9ycmVudCIsImRlYnJpZEFwaUtleSI6IiIsImRlYnJpZFN0cmVhbVByb3h5UGFzc3dvcmQiOiIiLCJsYW5ndWFnZXMiOnsiZXhjbHVkZSI6W10sInByZWZlcnJlZCI6WyJsYSJdfSwicmVzb2x1dGlvbnMiOnsicjI0MHAiOmZhbHNlLCJyMzYwcCI6ZmFsc2UsInVua25vd24iOmZhbHNlLCJyMjE2MHAiOnRydWV9LCJvcHRpb25zIjp7InJlbW92ZV9yYW5rc191bmRlciI6LTEwMDAwMDAwMDAwLCJhbGxvd19lbmdsaXNoX2luX2xhbmd1YWdlcyI6ZmFsc2UsInJlbW92ZV91bmtub3duX2xhbmd1YWdlcyI6ZmFsc2V9LCJkZWJyaWRTZXJ2aWNlcyI6W3sic2VydmljZSI6InJlYWxkZWJyaWQiLCJhcGlLZXkiOiJBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBIn1dLCJlbmFibGVUb3JyZW50IjpmYWxzZX0=/manifest.json",
+    },
+  ],
+  "collections": [
+    "Ver ahora",
+    "Géneros",
+    "Décadas",
+    "Temático",
+    "Internacional",
+  ],
+  "debridServiceName": "RD",
+  "errors": [],
+  "sent": {
+    "aiometadata": [
+      {
+        "ageRating": "None",
+        "apiKeys": {
+          "fanart": "",
+          "gemini": "",
+          "mdblist": "",
+          "rpdb": "",
+          "tmdb": "",
+          "topPoster": "",
+          "tvdb": "",
+        },
+        "catalogs": 154,
+        "language": "es-MX",
+      },
+    ],
+    "aiostreams": [],
+    "mediafusion": [],
+    "stremthru": [],
+  },
+}
+`;
+
+exports[`buildPresetService > preset standard region addons > pt-BR with none 1`] = `
+{
+  "addons": [
+    {
+      "key": "cinemeta",
+      "name": "Cinemeta",
+      "url": "https://v3-cinemeta.strem.io/manifest.json",
+    },
+    {
+      "key": "aiometadata",
+      "name": "AIOMetadata",
+      "url": "https://aiometadata.test/manifest.json",
+    },
+    {
+      "key": "torrentio",
+      "name": "Torrentio",
+      "url": "https://torrentio.strem.fun/providers=yts,eztv,rarbg,1337x,thepiratebay,kickasstorrents,torrentgalaxy,magnetdl,horriblesubs,nyaasi,tokyotosho,anidex,nekobt,comando,bludv,micoleaodublado|language=portuguese|qualityfilter=threed,scr,cam,unknown|limit=10/manifest.json",
+    },
+    {
+      "key": "comet",
+      "name": "Comet",
+      "url": "https://comet.feels.legal/eyJtYXhSZXN1bHRzUGVyUmVzb2x1dGlvbiI6MTAsIm1heFNpemUiOjAsImNhY2hlZE9ubHkiOmZhbHNlLCJyZW1vdmVUcmFzaCI6dHJ1ZSwicmVzdWx0Rm9ybWF0IjpbImFsbCJdLCJkZWJyaWRTZXJ2aWNlIjoidG9ycmVudCIsImRlYnJpZEFwaUtleSI6IiIsImRlYnJpZFN0cmVhbVByb3h5UGFzc3dvcmQiOiIiLCJsYW5ndWFnZXMiOnsiZXhjbHVkZSI6W10sInByZWZlcnJlZCI6WyJwdCJdfSwicmVzb2x1dGlvbnMiOnsicjI0MHAiOmZhbHNlLCJyMzYwcCI6ZmFsc2UsInVua25vd24iOmZhbHNlLCJyMjE2MHAiOnRydWV9LCJvcHRpb25zIjp7InJlbW92ZV9yYW5rc191bmRlciI6LTEwMDAwMDAwMDAwLCJhbGxvd19lbmdsaXNoX2luX2xhbmd1YWdlcyI6ZmFsc2UsInJlbW92ZV91bmtub3duX2xhbmd1YWdlcyI6ZmFsc2V9LCJkZWJyaWRTZXJ2aWNlcyI6W10sImVuYWJsZVRvcnJlbnQiOnRydWV9/manifest.json",
+    },
+    {
+      "key": "meteor",
+      "name": "Meteor",
+      "url": "https://meteorfortheweebs.midnightignite.me/eyJjYWNoZWRPbmx5IjpmYWxzZSwicmVtb3ZlVHJhc2giOnRydWUsInJlbW92ZVNhbXBsZXMiOnRydWUsInJlbW92ZUFkdWx0Ijp0cnVlLCJleGNsdWRlM0QiOnRydWUsImVuYWJsZVNlYURleCI6dHJ1ZSwibWluU2VlZGVycyI6MCwibWF4UmVzdWx0cyI6MCwibWF4UmVzdWx0c1BlclJlcyI6MTAsIm1heFNpemUiOjAsInJlc29sdXRpb25zIjpbIjRrIiwiMTA4MHAiLCI3MjBwIiwiNDgwcCJdLCJsYW5ndWFnZXMiOnsicHJlZmVycmVkIjpbImVuIiwibXVsdGkiXSwicmVxdWlyZWQiOltdLCJleGNsdWRlIjpbXX0sInJlc3VsdEZvcm1hdCI6WyJ0aXRsZSIsInF1YWxpdHkiLCJzaXplIiwiYXVkaW8iXSwic29ydE9yZGVyIjpbInBhY2siLCJjYWNoZWQiLCJzZWFkZXgiLCJyZXNvbHV0aW9uIiwic2l6ZSIsInF1YWxpdHkiLCJzZWVkZXJzIiwibGFuZ3VhZ2UiXSwiZGVicmlkQXBpS2V5IjoiIiwiZGVicmlkU2VydmljZSI6InRvcnJlbnQifQ==/manifest.json",
+    },
+    {
+      "key": "webstreamrmbg",
+      "name": "WebStreamrMBG",
+      "url": "https://87d6a6ef6b58-webstreamrmbg.baby-beamup.club/%7B%22multi%22%3A%22on%22%2C%22mediaFlowProxyUrl%22%3A%22%22%2C%22mediaFlowProxyPassword%22%3A%22%22%7D/manifest.json",
+    },
+    {
+      "key": "streailer",
+      "name": "Streailer",
+      "url": "https://streailer.elfhosted.com/%7B%22language%22%3A%22pt-PT%22%2C%22externalLink%22%3Afalse%2C%22showRecap%22%3Atrue%2C%22onlyRecaps%22%3Afalse%7D/manifest.json",
+    },
+    {
+      "key": "subsense",
+      "name": "SubSense",
+      "url": "https://subsense.nepiraw.com/hd7uwglr-%7B%22languages%22%3A%5B%22pt%22%5D%2C%22maxSubtitles%22%3A10%7D/manifest.json",
+    },
+    {
+      "key": "opensubtitlespro",
+      "name": "opensubtitles PRO",
+      "url": "https://opensubtitlesv3-pro.dexter21767.com/eyJsYW5ncyI6WyJwb3J0dWd1ZXNlLWJyIl0sInNvdXJjZSI6ImFsbCIsImFpVHJhbnNsYXRlZCI6dHJ1ZSwiYXV0b0FkanVzdG1lbnQiOnRydWV9/manifest.json",
+    },
+    {
+      "key": "brazucatorrents",
+      "name": "Brazuca Torrents",
+      "url": "https://94c8cb9f702d-brazuca-torrents.baby-beamup.club/qualityfilter=scr,cam,unknown,threed,|limit=10/manifest.json",
+    },
+  ],
+  "collections": [
+    "Assistir agora",
+    "Gêneros",
+    "Décadas",
+    "Temático",
+    "Internacional",
+  ],
+  "debridServiceName": "",
+  "errors": [],
+  "sent": {
+    "aiometadata": [
+      {
+        "ageRating": "None",
+        "apiKeys": {
+          "fanart": "",
+          "gemini": "",
+          "mdblist": "",
+          "rpdb": "",
+          "tmdb": "",
+          "topPoster": "",
+          "tvdb": "",
+        },
+        "catalogs": 154,
+        "language": "pt-BR",
+      },
+    ],
+    "aiostreams": [],
+    "mediafusion": [],
+    "stremthru": [],
+  },
+}
+`;
+
+exports[`buildPresetService > preset standard region addons > pt-BR with realdebrid 1`] = `
+{
+  "addons": [
+    {
+      "key": "cinemeta",
+      "name": "Cinemeta",
+      "url": "https://v3-cinemeta.strem.io/manifest.json",
+    },
+    {
+      "key": "aiometadata",
+      "name": "AIOMetadata",
+      "url": "https://aiometadata.test/manifest.json",
+    },
+    {
+      "key": "torrentio",
+      "name": "Torrentio | RD",
+      "url": "https://torrentio.strem.fun/providers=yts,eztv,rarbg,1337x,thepiratebay,kickasstorrents,torrentgalaxy,magnetdl,horriblesubs,nyaasi,tokyotosho,anidex,nekobt,comando,bludv,micoleaodublado|language=portuguese|qualityfilter=threed,scr,cam,unknown|limit=10|sort=qualitysize|debridoptions=nocatalog|realdebrid=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/manifest.json",
+    },
+    {
+      "key": "comet",
+      "name": "Comet | RD",
+      "url": "https://comet.feels.legal/eyJtYXhSZXN1bHRzUGVyUmVzb2x1dGlvbiI6MTAsIm1heFNpemUiOjAsImNhY2hlZE9ubHkiOmZhbHNlLCJyZW1vdmVUcmFzaCI6dHJ1ZSwicmVzdWx0Rm9ybWF0IjpbImFsbCJdLCJkZWJyaWRTZXJ2aWNlIjoidG9ycmVudCIsImRlYnJpZEFwaUtleSI6IiIsImRlYnJpZFN0cmVhbVByb3h5UGFzc3dvcmQiOiIiLCJsYW5ndWFnZXMiOnsiZXhjbHVkZSI6W10sInByZWZlcnJlZCI6WyJwdCJdfSwicmVzb2x1dGlvbnMiOnsicjI0MHAiOmZhbHNlLCJyMzYwcCI6ZmFsc2UsInVua25vd24iOmZhbHNlLCJyMjE2MHAiOnRydWV9LCJvcHRpb25zIjp7InJlbW92ZV9yYW5rc191bmRlciI6LTEwMDAwMDAwMDAwLCJhbGxvd19lbmdsaXNoX2luX2xhbmd1YWdlcyI6ZmFsc2UsInJlbW92ZV91bmtub3duX2xhbmd1YWdlcyI6ZmFsc2V9LCJkZWJyaWRTZXJ2aWNlcyI6W3sic2VydmljZSI6InJlYWxkZWJyaWQiLCJhcGlLZXkiOiJBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBIn1dLCJlbmFibGVUb3JyZW50IjpmYWxzZX0=/manifest.json",
+    },
+    {
+      "key": "meteor",
+      "name": "Meteor | RD",
+      "url": "https://meteorfortheweebs.midnightignite.me/eyJjYWNoZWRPbmx5IjpmYWxzZSwicmVtb3ZlVHJhc2giOnRydWUsInJlbW92ZVNhbXBsZXMiOnRydWUsInJlbW92ZUFkdWx0Ijp0cnVlLCJleGNsdWRlM0QiOnRydWUsImVuYWJsZVNlYURleCI6dHJ1ZSwibWluU2VlZGVycyI6MCwibWF4UmVzdWx0cyI6MCwibWF4UmVzdWx0c1BlclJlcyI6MTAsIm1heFNpemUiOjAsInJlc29sdXRpb25zIjpbIjRrIiwiMTA4MHAiLCI3MjBwIiwiNDgwcCJdLCJsYW5ndWFnZXMiOnsicHJlZmVycmVkIjpbImVuIiwibXVsdGkiXSwicmVxdWlyZWQiOltdLCJleGNsdWRlIjpbXX0sInJlc3VsdEZvcm1hdCI6WyJ0aXRsZSIsInF1YWxpdHkiLCJzaXplIiwiYXVkaW8iXSwic29ydE9yZGVyIjpbInBhY2siLCJjYWNoZWQiLCJzZWFkZXgiLCJyZXNvbHV0aW9uIiwic2l6ZSIsInF1YWxpdHkiLCJzZWVkZXJzIiwibGFuZ3VhZ2UiXSwiZGVicmlkQXBpS2V5IjoiQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQSIsImRlYnJpZFNlcnZpY2UiOiJyZWFsZGVicmlkIn0=/manifest.json",
+    },
+    {
+      "key": "webstreamrmbg",
+      "name": "WebStreamrMBG",
+      "url": "https://87d6a6ef6b58-webstreamrmbg.baby-beamup.club/%7B%22multi%22%3A%22on%22%2C%22mediaFlowProxyUrl%22%3A%22%22%2C%22mediaFlowProxyPassword%22%3A%22%22%7D/manifest.json",
+    },
+    {
+      "key": "streailer",
+      "name": "Streailer",
+      "url": "https://streailer.elfhosted.com/%7B%22language%22%3A%22pt-PT%22%2C%22externalLink%22%3Afalse%2C%22showRecap%22%3Atrue%2C%22onlyRecaps%22%3Afalse%7D/manifest.json",
+    },
+    {
+      "key": "subsense",
+      "name": "SubSense",
+      "url": "https://subsense.nepiraw.com/hd7uwglr-%7B%22languages%22%3A%5B%22pt%22%5D%2C%22maxSubtitles%22%3A10%7D/manifest.json",
+    },
+    {
+      "key": "opensubtitlespro",
+      "name": "opensubtitles PRO",
+      "url": "https://opensubtitlesv3-pro.dexter21767.com/eyJsYW5ncyI6WyJwb3J0dWd1ZXNlLWJyIl0sInNvdXJjZSI6ImFsbCIsImFpVHJhbnNsYXRlZCI6dHJ1ZSwiYXV0b0FkanVzdG1lbnQiOnRydWV9/manifest.json",
+    },
+    {
+      "key": "brazucatorrents",
+      "name": "Brazuca Torrents | RD",
+      "url": "https://94c8cb9f702d-brazuca-torrents.baby-beamup.club/qualityfilter=scr,cam,unknown,threed,|limit=10|sort=qualitysize|debridoptions=nocatalog|realdebrid=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/manifest.json",
+    },
+  ],
+  "collections": [
+    "Assistir agora",
+    "Gêneros",
+    "Décadas",
+    "Temático",
+    "Internacional",
+  ],
+  "debridServiceName": "RD",
+  "errors": [],
+  "sent": {
+    "aiometadata": [
+      {
+        "ageRating": "None",
+        "apiKeys": {
+          "fanart": "",
+          "gemini": "",
+          "mdblist": "",
+          "rpdb": "",
+          "tmdb": "",
+          "topPoster": "",
+          "tvdb": "",
+        },
+        "catalogs": 154,
+        "language": "pt-BR",
       },
     ],
     "aiostreams": [],

@@ -25,7 +25,8 @@ import {
   configureBrid,
   LATINOBRID,
   CASTELLANOBRID,
-  configureMeteor
+  configureMeteor,
+  REGION_ADDONS
 } from './addons';
 import { translateCollections } from '../utils/collections';
 
@@ -78,22 +79,13 @@ export async function buildPresetService(params: BuildPresetServiceParams) {
       : _.merge({}, data.languages.en, data.languages[language]);
 
   // Region-specific addons
-  const languageAddons: Record<string, string[]> = {
-    'es-ES': ['cometa', 'castellanobrid', 'peerflix'],
-    'es-MX': ['cometa', 'latinobrid'],
-    'pt-BR': ['brazucatorrents']
-  };
-
   if (
     preset !== 'allinone' &&
     preset !== 'factory' &&
     preset !== 'http_only' &&
     preset !== 'no_streams'
   ) {
-    const addons = languageAddons[language];
-    if (addons) {
-      presetKeys = [...presetKeys, ...addons];
-    }
+    presetKeys = [...presetKeys, ...(REGION_ADDONS[language] ?? [])];
   }
 
   // Easynews addon
