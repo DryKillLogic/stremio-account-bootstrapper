@@ -9,24 +9,49 @@ interface Env {
   ASSETS: AssetFetcher;
 }
 
+/** The Nuvio endpoints the app calls; anything else is refused. */
+const ALLOWED_NUVIO_ROUTES: Record<string, string[]> = {
+  GET: ['/rest/v1/addons'],
+  POST: [
+    '/auth/v1/token',
+    '/auth/v1/signup',
+    '/rest/v1/rpc/sync_push_addons',
+    '/rest/v1/rpc/sync_push_collections',
+    '/rest/v1/rpc/sync_pull_profiles',
+    '/rest/v1/rpc/sync_pull_profile_settings_blob',
+    '/rest/v1/rpc/sync_push_profile_settings_blob'
+  ]
+};
+
+/** Request headers passed on to Nuvio; the API key is added by the Worker. */
+const FORWARDED_HEADERS = ['accept', 'authorization', 'content-type'];
+
+const jsonError = (status: number, message: string): Response =>
+  new Response(JSON.stringify({ error: { message } }), {
+    status,
+    headers: { 'Content-Type': 'application/json' }
+  });
+
 const proxyNuvioRequest = async (
   request: Request,
   env: Env,
   url: URL
 ): Promise<Response> => {
   if (!env.NUVIO_API_KEY) {
-    return new Response(
-      JSON.stringify({ error: { message: 'Missing NUVIO_API_KEY' } }),
-      {
-        status: 500,
-        headers: { 'Content-Type': 'application/json' }
-      }
-    );
+    return jsonError(500, 'Missing NUVIO_API_KEY');
   }
 
   const upstreamPath = url.pathname.slice(NUVIO_PROXY_PREFIX.length) || '/';
+  if (!ALLOWED_NUVIO_ROUTES[request.method]?.includes(upstreamPath)) {
+    return jsonError(404, 'Not found');
+  }
+
   const upstreamUrl = `${NUVIO_BASE_URL}${upstreamPath}${url.search}`;
-  const headers = new Headers(request.headers);
+  const headers = new Headers();
+  for (const name of FORWARDED_HEADERS) {
+    const value = request.headers.get(name);
+    if (value) headers.set(name, value);
+  }
   headers.set('apikey', env.NUVIO_API_KEY);
 
   const upstreamResponse = await fetch(upstreamUrl, {
@@ -38,9 +63,12 @@ const proxyNuvioRequest = async (
         : request.body
   });
 
+  const responseHeaders = new Headers(upstreamResponse.headers);
+  responseHeaders.delete('set-cookie');
+
   return new Response(upstreamResponse.body, {
     status: upstreamResponse.status,
-    headers: upstreamResponse.headers
+    headers: responseHeaders
   });
 };
 
