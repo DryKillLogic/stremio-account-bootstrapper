@@ -20,13 +20,20 @@ pnpm install
 pnpm run dev       # Vite dev server
 pnpm run build     # vue-tsc -b type check, then vite build into dist/
 pnpm run preview   # serve the built dist/
+pnpm test          # Vitest: preset snapshots, utilities, the Worker
 pnpm run deploy    # build + wrangler deploy (Cloudflare Workers)
 pnpm exec prettier --write <files>   # format (there is no "format" script, despite the README)
 node scripts/update-locales.cjs [--dry-run]   # copy en.json key changes into the other locales
 ```
 
-There are no tests and no ESLint config. `pnpm run build` is the check: it must pass
-(strict TypeScript, `noUnusedLocals`, `noUnusedParameters`) before a change is done.
+A change is done when `pnpm test` and `pnpm run build` (strict TypeScript,
+`noUnusedLocals`, `noUnusedParameters`) both pass. There is no ESLint config.
+
+`src/services/buildPresetService.test.ts` snapshots what every preset × language ×
+debrid combination produces (each addon's key, URL and name, and what is sent to
+AIOMetadata, MediaFusion, AIOStreams and StremThru, all mocked). A refactor must leave
+the snapshots unchanged; when a change is meant to alter the output, review the
+snapshot diff and update it with `pnpm test -u`.
 
 ## Layout
 
@@ -63,8 +70,8 @@ scripts/update-locales.cjs     # locale sync helper
    credentials are given (not on `allinone`). Nuvio drops `cinemeta` and `streailer`.
 3. Custom manifest URLs and extras are merged in.
 4. Each addon's `configureX(presetConfig, context, …)` in `services/addons/` fills in
-   its transport URL (often a Squirrelly template, `Sqrl`, loaded from unpkg in
-   `index.html`) from an `AddonConfigContext`: language, `no4k`, `cached`, limit, max
+   its transport URL (often a `{{it.name}}` template filled by `utils/template.ts`)
+   from an `AddonConfigContext`: language, `no4k`, `cached`, limit, max
    size, validated debrid entries. With two or more debrid services, some addons are
    cloned once per service (`{ rebuilt, shouldReplace: true }`, applied with
    `replaceAddonKey` so the addon order is kept).
