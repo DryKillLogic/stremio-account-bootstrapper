@@ -1,0 +1,110 @@
+# AGENTS.md
+
+## Overview
+
+**Stremio Account Bootstrapper** is a Vue 3 single-page app that replaces a user's
+Stremio or Nuvio addon collection with a preset: a chosen set of addons, each
+configured for the user's language, debrid services and options. On Nuvio it also
+syncs collections and profile settings. Running it wipes the account's existing addons.
+
+There is no backend of our own. The browser calls the Stremio, Nuvio and addon APIs
+directly. The only server code is `src/worker.ts`, a Cloudflare Worker that serves the
+built `dist/` and proxies `/api/nuvio/*` to Nuvio with the `NUVIO_API_KEY` secret added.
+
+## Commands
+
+The package manager is pnpm.
+
+```sh
+pnpm install
+pnpm run dev       # Vite dev server
+pnpm run build     # vue-tsc -b type check, then vite build into dist/
+pnpm run preview   # serve the built dist/
+pnpm run deploy    # build + wrangler deploy (Cloudflare Workers)
+pnpm exec prettier --write <files>   # format (there is no "format" script, despite the README)
+node scripts/update-locales.cjs [--dry-run]   # copy en.json key changes into the other locales
+```
+
+There are no tests and no ESLint config. `pnpm run build` is the check: it must pass
+(strict TypeScript, `noUnusedLocals`, `noUnusedParameters`) before a change is done.
+
+## Layout
+
+```
+src/
+├── main.ts                    # app bootstrap: i18n (language from localStorage or the browser), Vercel analytics
+├── App.vue                    # page shell; holds the selected platform and the auth key per platform
+├── worker.ts                  # Cloudflare Worker: static assets, SPA fallback, /api/nuvio proxy
+├── components/                # UI. Configuration.vue (largest) runs the build and load services
+├── services/
+│   ├── buildPresetService.ts  # builds the addon list from public/preset.json and the user's choices
+│   ├── loadPresetService.ts   # writes the addons to the account (and Nuvio collections/settings)
+│   ├── nuvioSyncService.ts    # Nuvio collections and profile settings sync
+│   └── addons/                # one configureX() per addon that needs per-user configuration
+├── api/                       # HTTP clients: stremioApi, nuvioApi, platformApi (one interface for both
+│                              #   platforms, normalized responses), aiostreams, aiometadata, mediafusion, stremthru
+├── utils/                     # http (fetch with timeout, error extraction, CORS proxy URL), debrid
+│                              #   (service list, API-key patterns), collections, transportUrl, templateConditionals…
+├── config/nuvio.ts            # Nuvio base URL and proxy prefix
+└── locales/                   # en, es, fr, it, de, pt, nl JSON messages (vue-i18n)
+public/
+└── preset.json                # THE preset data: presets, per-language addon definitions, extras,
+                               #   MediaFusion/AIOMetadata config, Nuvio collections
+scripts/update-locales.cjs     # locale sync helper
+```
+
+## How a preset is built
+
+1. `buildPresetService` fetches `/preset.json`. `presets[<preset>]` lists addon keys;
+   `languages[<lang>]` holds each addon's `transportUrl` and `manifest`, deep-merged
+   over `languages.en` for non-English languages.
+2. Region addons are appended per language (`es-ES`, `es-MX`, `pt-BR`), except for the
+   `allinone`, `factory`, `http_only` and `no_streams` presets. Easynews is appended when
+   credentials are given (not on `allinone`). Nuvio drops `cinemeta` and `streailer`.
+3. Custom manifest URLs and extras are merged in.
+4. Each addon's `configureX(presetConfig, context, …)` in `services/addons/` fills in
+   its transport URL (often a Squirrelly template, `Sqrl`, loaded from unpkg in
+   `index.html`) from an `AddonConfigContext`: language, `no4k`, `cached`, limit, max
+   size, validated debrid entries. With two or more debrid services, some addons are
+   cloned once per service (`{ rebuilt, shouldReplace: true }`, applied with
+   `replaceAddonKey` so the addon order is kept).
+5. A failure in one addon is collected in `errors` and that addon is removed; the build
+   only throws when no addon is left.
+6. `loadPresetService` sends the list through `platformApi.setAddonCollection`.
+
+## Adding or changing an addon
+
+- Add its definition under `languages.en` (and any language that differs) in
+  `public/preset.json`, and its key to the presets that should include it.
+- If it needs per-user configuration, add `src/services/addons/<name>.ts` exporting
+  `configure<Name>`, export it from `services/addons/index.ts`, and call it in
+  `buildPresetService.ts`. Follow the existing ones (`torrentio.ts`, `comet.ts`).
+- Debrid-only addons are removed when no valid debrid key is given; check the end of
+  `buildPresetService.ts` when adding one.
+- Debrid services and their key formats live in `src/utils/debrid.ts`.
+
+## Conventions
+
+- TypeScript and Vue SFCs. Prettier: single quotes, semicolons, no trailing commas,
+  80 columns (`.prettierrc`).
+- All user-facing text goes through vue-i18n. Add keys to `src/locales/en.json`, run
+  `node scripts/update-locales.cjs` to copy them into the other locales, then translate
+  them there. Keep every locale's keys in step.
+- HTTP goes through `src/utils/http.ts` (`getRequest` / `postRequest`): 15 s timeout and
+  readable error messages. Requests to APIs without CORS go through `PROXY_BASE_URL`.
+- Never log or persist users' auth keys, debrid keys or passwords beyond what the
+  existing flows already do.
+- Secrets: the Worker reads `NUVIO_API_KEY`; in dev (`import.meta.env.DEV`) the app calls
+  Nuvio directly with `VITE_NUVIO_API_KEY` from `.env.local`. Never commit either.
+- `src/utils/templateConditionals.ts` is copied from AIOStreams (see its header); keep it
+  in step with upstream rather than editing its logic.
+
+## Commits and releases
+
+- Conventional Commits, enforced by commitlint in the husky `commit-msg` hook
+  (`feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`,
+  `revert`).
+- Releases use `standard-version` (`pnpm run release`), which bumps `package.json`,
+  writes `CHANGELOG.md` and commits `chore(release): X.Y.Z`. Do not edit `CHANGELOG.md`
+  by hand.
+- The app version shown in the UI comes from `package.json` via `__APP_VERSION__`.
