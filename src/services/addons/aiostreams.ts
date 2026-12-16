@@ -6,15 +6,13 @@ import type { AddonConfigContext, DebridEntry } from './types';
 import { getLanguageName } from '../../utils/language';
 import { convertToBytes } from '../../utils/sizeConverters';
 import {
-  getLatinobridDebridEntry,
-  getLatinobridManifestUrl,
-  getLatinobridName
-} from './latinobrid';
-import {
-  getCastellanobridDebridEntry,
-  getCastellanobridManifestUrl,
-  getCastellanobridName
-} from './castellanobrid';
+  CASTELLANOBRID,
+  LATINOBRID,
+  getBridDebridEntry,
+  getBridManifestUrl,
+  getBridName,
+  type BridAddon
+} from './brid';
 import { merge } from 'lodash';
 import { applyTemplateConditionals } from '../../utils/templateConditionals';
 
@@ -42,8 +40,12 @@ function addLanguageSpecificAddons(
     category: isDebridUser ? 'Debrid' : 'P2P'
   };
 
-  const latinobridConfig = getLatinobridConfig(debridEntries);
-  const castellanobridConfig = getCastellanobridConfig(debridEntries);
+  const latinobridConfig = getBridConfig(LATINOBRID, '966', debridEntries);
+  const castellanobridConfig = getBridConfig(
+    CASTELLANOBRID,
+    'cb1',
+    debridEntries
+  );
 
   const languageAddons: Record<string, any[]> = {
     'es-MX': [
@@ -138,36 +140,21 @@ function getEasynewsConfig(): any {
   };
 }
 
-function getLatinobridConfig(debridEntries: DebridEntry[]): any | null {
-  const debrid = getLatinobridDebridEntry(debridEntries);
+function getBridConfig(
+  addon: BridAddon,
+  instanceId: string,
+  debridEntries: DebridEntry[]
+): any | null {
+  const debrid = getBridDebridEntry(debridEntries);
   if (!debrid) return null;
 
   return {
     type: 'custom',
-    instanceId: '966',
+    instanceId,
     enabled: true,
     options: {
-      name: getLatinobridName(debrid),
-      manifestUrl: getLatinobridManifestUrl(debrid),
-      timeout: 7000,
-      mediaTypes: [],
-      libraryAddon: false,
-      resultPassthrough: false
-    }
-  };
-}
-
-function getCastellanobridConfig(debridEntries: DebridEntry[]): any | null {
-  const debrid = getCastellanobridDebridEntry(debridEntries);
-  if (!debrid) return null;
-
-  return {
-    type: 'custom',
-    instanceId: 'cb1',
-    enabled: true,
-    options: {
-      name: getCastellanobridName(debrid),
-      manifestUrl: getCastellanobridManifestUrl(debrid),
+      name: getBridName(addon, debrid),
+      manifestUrl: getBridManifestUrl(addon, debrid),
       timeout: 7000,
       mediaTypes: [],
       libraryAddon: false,

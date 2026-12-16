@@ -23,8 +23,9 @@ import {
   configureAioStreams,
   configureHdHub,
   configureEasynews,
-  configureLatinobrid,
-  configureCastellanobrid,
+  configureBrid,
+  LATINOBRID,
+  CASTELLANOBRID,
   configureMeteor
 } from './addons';
 import { translateCollections } from '../utils/collections';
@@ -241,10 +242,10 @@ export async function buildPresetService(params: BuildPresetServiceParams) {
   configureComet(presetConfig, context, 'cometa');
 
   // Latinobrid
-  configureLatinobrid(presetConfig, context);
+  configureBrid(LATINOBRID, presetConfig, context);
 
   // Castellanobrid
-  configureCastellanobrid(presetConfig, context);
+  configureBrid(CASTELLANOBRID, presetConfig, context);
 
   // TorrentsDB
   configureTorrentsDB(presetConfig, context);
