@@ -7,7 +7,10 @@ import type {
   DebridEntry,
   AddonConfigContext,
   AdvancedOptions,
-  Configure
+  AddonManifest,
+  Configure,
+  PresetConfig,
+  PresetFile
 } from './addons';
 import {
   configureAioMetadata,
@@ -92,21 +95,23 @@ export async function buildPresetService(params: BuildPresetServiceParams) {
 
   const errors: string[] = [];
 
-  const data: any = await getRequest('/preset.json');
+  const data = (await getRequest('/preset.json')) as PresetFile | undefined;
   if (!data) throw new Error('Failed to fetch presets');
 
-  let presetConfig: any = {};
   const no4k = options.includes('no4k');
   const cached = options.includes('cached');
   const kids = options.includes('kids');
   const limit = preset === 'minimal' ? 5 : 10;
   const size = maxSize ? maxSize : '';
   let presetKeys = data.presets[preset];
+  if (!presetKeys) throw new Error(`Unknown preset: ${preset}`);
 
-  const presetData =
+  // Every language is merged over `en`, so each entry is complete.
+  const presetData = (
     language === 'en'
-      ? data.languages[language]
-      : _.merge({}, data.languages.en, data.languages[language]);
+      ? data.languages.en
+      : _.merge({}, data.languages.en, data.languages[language])
+  ) as PresetConfig;
 
   // Region-specific addons
   if (
@@ -135,7 +140,7 @@ export async function buildPresetService(params: BuildPresetServiceParams) {
   }
 
   // Preset config
-  presetConfig = _.pick(presetData, presetKeys);
+  const presetConfig: PresetConfig = _.pick(presetData, presetKeys);
 
   // Custom addons
   if (customAddons.length > 0) {
@@ -151,7 +156,7 @@ export async function buildPresetService(params: BuildPresetServiceParams) {
           );
           continue;
         }
-        const addonData: any = await getRequest(addon);
+        const addonData = (await getRequest(addon)) as AddonManifest | undefined;
         if (addonData) {
           presetConfig[`customAddon${idx}`] = {
             transportUrl: addon,
@@ -226,7 +231,7 @@ export async function buildPresetService(params: BuildPresetServiceParams) {
     }
   }
 
-  const selectedAddons = Object.keys(presetConfig).map((k) => presetConfig[k]);
+  const selectedAddons = Object.values(presetConfig);
 
   if (selectedAddons.length === 0 && errors.length > 0) {
     throw new Error(errors.join('\n'));

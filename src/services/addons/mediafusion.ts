@@ -2,7 +2,7 @@ import _ from 'lodash';
 import { getAddonConfig as getMediaFusionConfig } from '../../api/mediafusionApi';
 import { convertToBytes } from '../../utils/sizeConverters';
 import { debridServicesInfo } from '../../utils/debrid';
-import type { AddonConfigContext, DebridEntry } from './types';
+import type { AddonConfigContext, DebridEntry, PresetConfig } from './types';
 import { getLanguageName } from '../../utils/language';
 
 function buildStreamingProvider(
@@ -28,7 +28,7 @@ function buildStreamingProvider(
 }
 
 export async function configureMediaFusion(
-  presetConfig: any,
+  presetConfig: PresetConfig,
   context: AddonConfigContext
 ): Promise<void> {
   if (!presetConfig.mediafusion) return;

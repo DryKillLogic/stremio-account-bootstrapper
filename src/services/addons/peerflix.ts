@@ -1,16 +1,16 @@
-import type { AddonConfigContext } from './types';
+import type { AddonConfigContext, PresetConfig, AddonEntry } from './types';
 import { configurePerService } from './perService';
 import { renderTemplate } from '../../utils/template';
 
 /** Fills Peerflix's URL template: no service, or one copy per debrid service. */
 export async function configurePeerflix(
-  presetConfig: any,
+  presetConfig: PresetConfig,
   context: AddonConfigContext
 ): Promise<void> {
   if (!presetConfig.peerflix) return;
 
   const { debridEntries, no4k, cached } = context;
-  const render = (addon: any, transportUrl: string, sort: string) => {
+  const render = (addon: AddonEntry, transportUrl: string, sort: string) => {
     addon.transportUrl = renderTemplate(addon.transportUrl, {
       transportUrl,
       no4k: no4k ? ',remux4k,4k,micro4k' : '',

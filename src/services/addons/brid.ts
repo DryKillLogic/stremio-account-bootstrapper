@@ -1,6 +1,6 @@
 import { debridServicesInfo } from '../../utils/debrid';
 import { encodeDataFromTransportUrl } from '../../utils/transportUrl';
-import type { AddonConfigContext, DebridEntry } from './types';
+import type { AddonConfigContext, DebridEntry, PresetConfig } from './types';
 
 /** A Latinobrid-family addon: same server and config, one per Spanish pool. */
 export interface BridAddon {
@@ -49,7 +49,7 @@ export function getBridManifestUrl(
 
 export function configureBrid(
   addon: BridAddon,
-  presetConfig: any,
+  presetConfig: PresetConfig,
   context: AddonConfigContext
 ): void {
   const entry = presetConfig[addon.key];

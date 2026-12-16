@@ -1,11 +1,11 @@
 import _ from 'lodash';
 import { updateAddonTransportUrl } from '../../utils/transportUrl';
-import type { AddonConfigContext } from './types';
+import type { AddonConfigContext, PresetConfig, AddonEntry } from './types';
 import { configurePerService } from './perService';
 
 /** Configures Meteor's encoded settings: no service, or one copy per debrid service. */
 export async function configureMeteor(
-  presetConfig: any,
+  presetConfig: PresetConfig,
   context: AddonConfigContext
 ): Promise<void> {
   if (!presetConfig.meteor) return;
@@ -41,7 +41,7 @@ export async function configureMeteor(
     return clonedData;
   };
 
-  const configure = (addon: any, debridService: string, debridApiKey: string) =>
+  const configure = (addon: AddonEntry, debridService: string, debridApiKey: string) =>
     updateAddonTransportUrl(addon, (data: any) => {
       const clonedData = prepareConfig(data);
       clonedData.debridApiKey = debridApiKey;

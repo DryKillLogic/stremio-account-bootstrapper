@@ -1,11 +1,11 @@
 import _ from 'lodash';
 import { updateAddonTransportUrl } from '../../utils/transportUrl';
-import type { AddonConfigContext } from './types';
+import type { AddonConfigContext, PresetConfig } from './types';
 import { configurePerService } from './perService';
 
 /** Configures Jackettio once per debrid service, and removes it when there is none. */
 export async function configureJackettio(
-  presetConfig: any,
+  presetConfig: PresetConfig,
   context: AddonConfigContext
 ): Promise<void> {
   if (!presetConfig.jackettio) return;

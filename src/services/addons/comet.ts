@@ -1,9 +1,9 @@
 import { updateTransportUrl } from '../../utils/transportUrl';
 import { convertToBytes } from '../../utils/sizeConverters';
-import type { AddonConfigContext } from './types';
+import type { AddonConfigContext, PresetConfig } from './types';
 
 export function configureComet(
-  presetConfig: any,
+  presetConfig: PresetConfig,
   context: AddonConfigContext,
   variantName: string = 'comet'
 ): void {

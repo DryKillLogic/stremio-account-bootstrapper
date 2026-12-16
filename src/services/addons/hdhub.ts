@@ -1,9 +1,9 @@
 import { updateTransportUrl } from '../../utils/transportUrl';
-import type { AddonConfigContext } from './types';
+import type { AddonConfigContext, PresetConfig } from './types';
 import { debridServicesInfo, isTorbox } from '../../utils/debrid';
 
 export function configureHdHub(
-  presetConfig: any,
+  presetConfig: PresetConfig,
   context: AddonConfigContext
 ): void {
   if (!presetConfig.hdhub) return;

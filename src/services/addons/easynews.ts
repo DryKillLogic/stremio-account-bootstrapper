@@ -1,4 +1,4 @@
-import type { AddonConfigContext } from './types';
+import type { AddonConfigContext, PresetConfig } from './types';
 
 const EASYNEWS_BASE = 'https://en.pantelx.com';
 const DEFAULT_QUALITIES = '4k,1080p,720p,480p';
@@ -50,7 +50,7 @@ function buildEasynewsManifestUrl(
 }
 
 export function configureEasynews(
-  presetConfig: any,
+  presetConfig: PresetConfig,
   context: AddonConfigContext
 ): void {
   const { easynewsEntry } = context;

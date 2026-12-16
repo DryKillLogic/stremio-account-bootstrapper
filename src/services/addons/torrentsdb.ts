@@ -1,9 +1,9 @@
 import { updateTransportUrl } from '../../utils/transportUrl';
 import { convertToMegabytes } from '../../utils/sizeConverters';
-import type { AddonConfigContext } from './types';
+import type { AddonConfigContext, PresetConfig } from './types';
 
 export function configureTorrentsDB(
-  presetConfig: any,
+  presetConfig: PresetConfig,
   context: AddonConfigContext
 ): void {
   if (!presetConfig.torrentsdb) return;

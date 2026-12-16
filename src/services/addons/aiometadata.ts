@@ -1,6 +1,6 @@
 import { getAddonConfig as getAioMetadataConfig } from '../../api/aioMetadataApi';
 import { LOCALE_MESSAGES } from '../../locales';
-import type { AddonConfigContext } from './types';
+import type { AddonConfigContext, PresetConfig } from './types';
 
 function generateCatalogI18nKey(catalog: any): string {
   const source = catalog.source;
@@ -37,7 +37,7 @@ function translateCatalogName(catalogs: any[], language: string): any[] {
 
 /** Requests an AIOMetadata install for the language, kids mode, keys and platform. */
 export async function configureAioMetadata(
-  presetConfig: any,
+  presetConfig: PresetConfig,
   context: AddonConfigContext
 ): Promise<void> {
   if (!presetConfig.aiometadata) return;

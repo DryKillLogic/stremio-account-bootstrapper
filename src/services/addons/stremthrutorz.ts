@@ -1,9 +1,9 @@
 import { updateTransportUrl } from '../../utils/transportUrl';
 import { debridServicesInfo } from '../../utils/debrid';
-import type { AddonConfigContext } from './types';
+import type { AddonConfigContext, PresetConfig } from './types';
 
 export function configureStremThruTorz(
-  presetConfig: any,
+  presetConfig: PresetConfig,
   context: AddonConfigContext
 ): void {
   if (!presetConfig.stremthrutorz) return;

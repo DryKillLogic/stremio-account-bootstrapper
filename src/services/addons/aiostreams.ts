@@ -2,7 +2,7 @@ import {
   getAddonConfig as getAioStreamsConfig,
   getTemplate
 } from '../../api/aioStreamsApi';
-import type { AddonConfigContext, DebridEntry } from './types';
+import type { AddonConfigContext, DebridEntry, PresetConfig } from './types';
 import { getLanguageName } from '../../utils/language';
 import { convertToBytes } from '../../utils/sizeConverters';
 import {
@@ -181,7 +181,7 @@ function processTemplate(
 }
 
 export async function configureAioStreams(
-  presetConfig: any,
+  presetConfig: PresetConfig,
   context: AddonConfigContext
 ): Promise<void> {
   if (!presetConfig.aiostreams) return;

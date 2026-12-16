@@ -1,4 +1,5 @@
 import { Buffer } from 'buffer';
+import type { AddonEntry, PresetConfig } from '../types/addon';
 
 interface TransportUrl {
   domain: string;
@@ -41,7 +42,7 @@ export const getUrlTransportUrl = (
   url.manifest;
 
 interface UpdateTransportUrlParams {
-  presetConfig: any;
+  presetConfig: PresetConfig;
   serviceKey: string;
   manifestNameSuffix?: string;
   updateData: (data: any) => any;
@@ -50,7 +51,7 @@ interface UpdateTransportUrlParams {
 
 /** Rewrites the settings encoded in an addon's transport URL, when it has one. */
 export const updateAddonTransportUrl = (
-  addon: any,
+  addon: AddonEntry | undefined,
   updateData: (data: any) => any,
   base64: boolean = true
 ) => {

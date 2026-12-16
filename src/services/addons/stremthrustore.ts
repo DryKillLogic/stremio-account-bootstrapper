@@ -1,6 +1,6 @@
 import { updateAddonTransportUrl } from '../../utils/transportUrl';
 import { getAddonConfig } from '../../api/stremthruApi';
-import type { AddonConfigContext } from './types';
+import type { AddonConfigContext, PresetConfig } from './types';
 import { configurePerService } from './perService';
 
 /**
@@ -8,7 +8,7 @@ import { configurePerService } from './perService';
  * returns. A copy StremThru fails for is left out; it throws when no copy is left.
  */
 export async function configureStremThruStore(
-  presetConfig: any,
+  presetConfig: PresetConfig,
   context: AddonConfigContext
 ): Promise<void> {
   if (!presetConfig.stremthrustore) return;

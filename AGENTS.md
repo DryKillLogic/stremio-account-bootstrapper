@@ -52,6 +52,7 @@ src/
 │                              #   platforms, normalized responses), aiostreams, aiometadata, mediafusion, stremthru
 ├── utils/                     # http (fetch with timeout, error extraction, CORS proxy URL), debrid
 │                              #   (service list, API-key patterns), collections, transportUrl, templateConditionals…
+├── types/addon.ts             # AddonEntry, AddonManifest, PresetConfig (preset.json's shape: services/addons/types.ts)
 ├── config/nuvio.ts            # Nuvio base URL and proxy prefix
 └── locales/                   # en, es, fr, it, de, pt, nl JSON messages (vue-i18n)
 public/

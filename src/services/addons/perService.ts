@@ -1,10 +1,10 @@
 import _ from 'lodash';
 import { debridServicesInfo } from '../../utils/debrid';
-import type { DebridEntry } from './types';
+import type { AddonEntry, DebridEntry, PresetConfig } from './types';
 
 /** What configures one addon for one debrid service; returning false leaves that copy out. */
 export type ConfigureForService = (
-  addon: any,
+  addon: AddonEntry,
   debrid: DebridEntry
 ) => boolean | void | Promise<boolean | void>;
 
@@ -15,7 +15,7 @@ export type ConfigureForService = (
  * place in the preset's order. With no service, or no such entry, nothing changes.
  */
 export async function configurePerService(
-  presetConfig: Record<string, any>,
+  presetConfig: PresetConfig,
   key: string,
   debridEntries: DebridEntry[],
   configure: ConfigureForService
@@ -23,7 +23,7 @@ export async function configurePerService(
   const base = presetConfig[key];
   if (!base || debridEntries.length === 0) return;
 
-  const configureOne = async (addon: any, debrid: DebridEntry) => {
+  const configureOne = async (addon: AddonEntry, debrid: DebridEntry) => {
     if (addon.manifest?.name) {
       addon.manifest.name += ` | ${debridServicesInfo[debrid.service]?.name || debrid.service}`;
     }
@@ -35,7 +35,7 @@ export async function configurePerService(
     return;
   }
 
-  const copies: Record<string, any> = {};
+  const copies: PresetConfig = {};
   for (const debrid of debridEntries) {
     const addon = _.cloneDeep(base);
     if (await configureOne(addon, debrid)) copies[`${key}_${debrid.service}`] = addon;
@@ -45,9 +45,9 @@ export async function configurePerService(
 
 /** Replaces the entry at key by the given entries, keeping the other keys' order. */
 function replaceEntry(
-  config: Record<string, any>,
+  config: PresetConfig,
   key: string,
-  entries: Record<string, any>
+  entries: PresetConfig
 ): void {
   const all = Object.entries(config);
   for (const [k] of all) delete config[k];
