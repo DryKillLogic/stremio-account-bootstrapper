@@ -24,9 +24,9 @@ import {
   configureHdHub,
   configureEasynews,
   configureLatinobrid,
-  configureCastellanobrid
+  configureCastellanobrid,
+  configureMeteor
 } from './addons';
-import { configureMeteor } from './addons/meteor.ts';
 import { translateCollections } from '../utils/collections';
 import { replaceAddonKey } from '../utils/addonConfig';
 

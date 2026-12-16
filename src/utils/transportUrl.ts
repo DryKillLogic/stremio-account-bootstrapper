@@ -6,7 +6,7 @@ interface TransportUrl {
   manifest: string;
 }
 
-export const decodeDataFromTransportUrl = (data: string): unknown =>
+const decodeDataFromTransportUrl = (data: string): unknown =>
   JSON.parse(Buffer.from(data, 'base64').toString('utf-8'));
 
 export const encodeDataFromTransportUrl = (data: unknown): string =>
