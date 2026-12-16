@@ -39,7 +39,7 @@ snapshot diff and update it with `pnpm test -u`.
 
 ```
 src/
-├── main.ts                    # app bootstrap: i18n (language from localStorage or the browser), Vercel analytics
+├── main.ts                    # app bootstrap: i18n (language from localStorage or the browser)
 ├── App.vue                    # page shell; holds the selected platform and the auth key per platform
 ├── worker.ts                  # Cloudflare Worker: static assets, SPA fallback, /api/nuvio proxy
 ├── components/                # UI. Configuration.vue (largest) runs the build and load services

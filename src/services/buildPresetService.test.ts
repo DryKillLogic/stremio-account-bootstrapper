@@ -197,18 +197,21 @@ describe('buildPresetService', () => {
     }
   );
 
-  describe.each(['standard', 'allinone'])('preset %s region addons', (preset) => {
-    it.each(
-      ['es-ES', 'es-MX', 'pt-BR'].flatMap((language) =>
-        ['none', 'realdebrid'].map((debrid) => [language, debrid])
-      )
-    )('%s with %s', async (language, debrid) => {
-      const debridEntries = DEBRID[debrid];
-      expect(
-        summarize(await build({ preset, language, debridEntries }))
-      ).toMatchSnapshot();
-    });
-  });
+  describe.each(['standard', 'allinone'])(
+    'preset %s region addons',
+    (preset) => {
+      it.each(
+        ['es-ES', 'es-MX', 'pt-BR'].flatMap((language) =>
+          ['none', 'realdebrid'].map((debrid) => [language, debrid])
+        )
+      )('%s with %s', async (language, debrid) => {
+        const debridEntries = DEBRID[debrid];
+        expect(
+          summarize(await build({ preset, language, debridEntries }))
+        ).toMatchSnapshot();
+      });
+    }
+  );
 
   it.each(['standard', 'allinone'])('%s in kids mode', async (preset) => {
     expect(
@@ -283,11 +286,17 @@ describe('buildPresetService', () => {
     it.each([
       ['no manifest', null],
       ['an error', new Error('StremThru is down')]
-    ])('one service and %s: the addon is dropped and reported', async (_, answer) => {
-      stremthruAnswers.push(answer);
-      const result = await build({ extras: ['stremthrustore'] });
-      expect({ keys: storeKeys(result), errors: result.errors }).toMatchSnapshot();
-    });
+    ])(
+      'one service and %s: the addon is dropped and reported',
+      async (_, answer) => {
+        stremthruAnswers.push(answer);
+        const result = await build({ extras: ['stremthrustore'] });
+        expect({
+          keys: storeKeys(result),
+          errors: result.errors
+        }).toMatchSnapshot();
+      }
+    );
 
     it('two services and one failure: only the working copy is kept', async () => {
       stremthruAnswers.push(new Error('StremThru is down'));
@@ -295,7 +304,10 @@ describe('buildPresetService', () => {
         extras: ['stremthrustore'],
         debridEntries: DEBRID['torbox+premiumize']
       });
-      expect({ keys: storeKeys(result), errors: result.errors }).toMatchSnapshot();
+      expect({
+        keys: storeKeys(result),
+        errors: result.errors
+      }).toMatchSnapshot();
     });
 
     it('two services and both failing: the addon is dropped and reported', async () => {
@@ -304,7 +316,10 @@ describe('buildPresetService', () => {
         extras: ['stremthrustore'],
         debridEntries: DEBRID['torbox+premiumize']
       });
-      expect({ keys: storeKeys(result), errors: result.errors }).toMatchSnapshot();
+      expect({
+        keys: storeKeys(result),
+        errors: result.errors
+      }).toMatchSnapshot();
     });
   });
 });
