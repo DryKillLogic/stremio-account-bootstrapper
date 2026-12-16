@@ -70,16 +70,20 @@ scripts/update-locales.cjs     # locale sync helper
    `allinone`, `factory`, `http_only` and `no_streams` presets. Easynews is appended when
    credentials are given (not on `allinone`). Nuvio drops `cinemeta` and `streailer`.
 3. Custom manifest URLs and extras are merged in.
-4. Each addon's `configureX(presetConfig, context, …)` in `services/addons/` fills in
-   its transport URL (often a `{{it.name}}` template filled by `utils/template.ts`)
-   from an `AddonConfigContext`: language, `no4k`, `cached`, limit, max
-   size, validated debrid entries. Addons that take one debrid service at a time
+4. `STEPS` in `buildPresetService.ts` runs each addon's configurator in order. Every
+   one has the `Configure` shape `(presetConfig, context)`, returns nothing and changes
+   its entry in place: it fills in the transport URL (often a `{{it.name}}` template
+   filled by `utils/template.ts`) from an `AddonConfigContext`: language, `no4k`,
+   `cached`, kids mode, limit, max size, validated debrid entries, advanced keys, the
+   platform and the whole `preset.json`. Addons that take one debrid service at a time
    (Torrentio, Brazuca Torrents, Peerflix, Meteor, Jackettio, StremThru Store) go
    through `configurePerService` (`services/addons/perService.ts`): one service is
    configured in place, two or more get one copy each, keyed `<key>_<service>`, in the
    addon's place in the order.
-5. A failure in one addon is collected in `errors` and that addon is removed; the build
-   only throws when no addon is left.
+5. A step with `removeOnFailure` (the addons that call a remote service: AIOMetadata,
+   MediaFusion, AIOStreams, StremThru Store) has its failure collected in `errors` and
+   its addon removed; any other failure fails the build. The build also throws when
+   no addon is left and there were errors.
 6. `loadPresetService` sends the list through `platformApi.setAddonCollection`.
 
 ## Adding or changing an addon
@@ -87,10 +91,11 @@ scripts/update-locales.cjs     # locale sync helper
 - Add its definition under `languages.en` (and any language that differs) in
   `public/preset.json`, and its key to the presets that should include it.
 - If it needs per-user configuration, add `src/services/addons/<name>.ts` exporting
-  `configure<Name>`, export it from `services/addons/index.ts`, and call it in
-  `buildPresetService.ts`. Follow the existing ones (`torrentio.ts`, `comet.ts`).
-- Debrid-only addons are removed when no valid debrid key is given; check the end of
-  `buildPresetService.ts` when adding one.
+  `configure<Name>` with the `Configure` shape, export it from
+  `services/addons/index.ts`, and add it to `STEPS` in `buildPresetService.ts`. Follow
+  the existing ones (`torrentio.ts`, `comet.ts`).
+- A debrid-only addon removes itself when there is no valid debrid key (see
+  `jackettio.ts`, `sootio.ts`).
 - Debrid services and their key formats live in `src/utils/debrid.ts`.
 
 ## Conventions

@@ -16,9 +16,13 @@ const calls = vi.hoisted(() => ({
 // error. When the list is empty it answers with a manifest.
 const stremthruAnswers = vi.hoisted(() => [] as (object | null | Error)[]);
 
+// The services set here fail on their next call.
+const failing = vi.hoisted(() => new Set<string>());
+
 vi.mock('../api/aioMetadataApi', () => ({
   getAddonConfig: async (payload: any) => {
     calls.aiometadata.push(payload);
+    if (failing.delete('aiometadata')) throw new Error('AIOMetadata is down');
     return {
       transportUrl: 'https://aiometadata.test/manifest.json',
       manifest: { id: 'aiometadata', name: 'from-server' }
@@ -29,6 +33,7 @@ vi.mock('../api/aioMetadataApi', () => ({
 vi.mock('../api/mediafusionApi', () => ({
   getAddonConfig: async (config: any) => {
     calls.mediafusion.push(config);
+    if (failing.delete('mediafusion')) throw new Error('MediaFusion is down');
     return 'https://mediafusion.test/encrypted/manifest.json';
   }
 }));
@@ -145,6 +150,7 @@ function summarize(result: Awaited<ReturnType<typeof build>>) {
 beforeEach(() => {
   for (const list of Object.values(calls)) list.length = 0;
   stremthruAnswers.length = 0;
+  failing.clear();
   vi.stubGlobal('fetch', async (url: string) => {
     if (url === '/preset.json') {
       return new Response(JSON.stringify(presetJson));
@@ -255,6 +261,18 @@ describe('buildPresetService', () => {
     expect(result.debridServiceName).toBe('');
     expect(Object.keys(result.presetConfig)).not.toContain('jackettio');
   });
+
+  it.each(['aiometadata', 'mediafusion'])(
+    'a failing %s is dropped and reported',
+    async (service) => {
+      failing.add(service);
+      const result = await build({ preset: 'full' });
+      expect({
+        kept: service in result.presetConfig,
+        errors: result.errors
+      }).toMatchSnapshot();
+    }
+  );
 
   describe('StremThru Store when StremThru fails', () => {
     const storeKeys = (result: Awaited<ReturnType<typeof build>>) =>

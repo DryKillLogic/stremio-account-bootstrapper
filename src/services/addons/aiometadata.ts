@@ -1,6 +1,6 @@
 import { getAddonConfig as getAioMetadataConfig } from '../../api/aioMetadataApi';
 import { LOCALE_MESSAGES } from '../../locales';
-import type { AdvancedOptions } from './types';
+import type { AddonConfigContext } from './types';
 
 function generateCatalogI18nKey(catalog: any): string {
   const source = catalog.source;
@@ -35,18 +35,15 @@ function translateCatalogName(catalogs: any[], language: string): any[] {
   return catalogs;
 }
 
+/** Requests an AIOMetadata install for the language, kids mode, keys and platform. */
 export async function configureAioMetadata(
   presetConfig: any,
-  data: any,
-  language: string,
-  kids: boolean,
-  password: string,
-  advanced?: AdvancedOptions,
-  platform?: string
+  context: AddonConfigContext
 ): Promise<void> {
   if (!presetConfig.aiometadata) return;
 
-  const aioMetadataConfig = data.aioMetadataConfig;
+  const { language, kids, password, advanced, platform, presetFile } = context;
+  const aioMetadataConfig = presetFile.aioMetadataConfig;
 
   // Set language
   aioMetadataConfig.config.language = language;
@@ -118,7 +115,7 @@ export async function configureAioMetadata(
   } catch (e) {
     delete presetConfig.aiometadata;
     throw new Error(
-      `Failed to configure AIOMetadata: ${e instanceof Error ? e.message : String(e)}`
+      `AIOMetadata: Failed to configure AIOMetadata: ${e instanceof Error ? e.message : String(e)}`
     );
   }
 }

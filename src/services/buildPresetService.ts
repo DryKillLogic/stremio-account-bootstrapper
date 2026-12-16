@@ -6,7 +6,8 @@ import type { Platform } from '../api/platformApi';
 import type {
   DebridEntry,
   AddonConfigContext,
-  AdvancedOptions
+  AdvancedOptions,
+  Configure
 } from './addons';
 import {
   configureAioMetadata,
@@ -29,6 +30,36 @@ import {
   REGION_ADDONS
 } from './addons';
 import { translateCollections } from '../utils/collections';
+
+interface Step {
+  configure: Configure;
+  /** When set, a failure removes this addon and is reported instead of failing the build. */
+  removeOnFailure?: string;
+}
+
+/** The addon configurators, in the order they run on every build. */
+const STEPS: Step[] = [
+  { configure: configureAioMetadata, removeOnFailure: 'aiometadata' },
+  { configure: configureTorrentio },
+  { configure: configureMediaFusion, removeOnFailure: 'mediafusion' },
+  { configure: configurePeerflix },
+  { configure: configureComet },
+  { configure: (p, c) => configureComet(p, c, 'cometa') },
+  { configure: (p, c) => configureBrid(LATINOBRID, p, c) },
+  { configure: (p, c) => configureBrid(CASTELLANOBRID, p, c) },
+  { configure: configureTorrentsDB },
+  { configure: configureStremThruTorz },
+  { configure: configureMeteor },
+  { configure: configureAioStreams, removeOnFailure: 'aiostreams' },
+  { configure: (p, c) => configureTorrentio(p, c, 'brazucatorrents') },
+  { configure: configureHdHub },
+  { configure: configureEasynews },
+  { configure: (p, c) => configureSootio(p, c, 'http') },
+  // Jackettio and Sootio remove themselves when there is no debrid service.
+  { configure: configureJackettio },
+  { configure: configureSootio },
+  { configure: configureStremThruStore, removeOnFailure: 'stremthrustore' }
+];
 
 export interface BuildPresetServiceParams {
   preset: string;
@@ -64,7 +95,6 @@ export async function buildPresetService(params: BuildPresetServiceParams) {
   const data: any = await getRequest('/preset.json');
   if (!data) throw new Error('Failed to fetch presets');
 
-  const mediaFusionConfig = data.mediafusionConfig;
   let presetConfig: any = {};
   const no4k = options.includes('no4k');
   const cached = options.includes('cached');
@@ -147,21 +177,6 @@ export async function buildPresetService(params: BuildPresetServiceParams) {
     });
   }
 
-  // Configure AIOMetadata
-  try {
-    await configureAioMetadata(
-      presetConfig,
-      data,
-      language,
-      kids,
-      password,
-      advanced,
-      platform
-    );
-  } catch (e) {
-    errors.push(`AIOMetadata: ${e instanceof Error ? e.message : String(e)}`);
-  }
-
   // Normalize and validate debrid services
   const validatedDebridEntries: DebridEntry[] = (debridEntries || []).filter(
     (debrid) => {
@@ -181,94 +196,34 @@ export async function buildPresetService(params: BuildPresetServiceParams) {
           .join(' + ')
       : '';
 
-  // Create context for addon configurations
   const context: AddonConfigContext = {
     language,
     no4k,
     cached,
+    kids,
     limit,
     size,
     debridEntries: validatedDebridEntries,
     debridServiceName,
     preset,
     password,
+    platform,
     advanced,
-    easynewsEntry
+    easynewsEntry,
+    presetFile: data
   };
 
-  // Torrentio
-  await configureTorrentio(presetConfig, context);
-
-  // MediaFusion
-  try {
-    await configureMediaFusion(presetConfig, mediaFusionConfig, context);
-  } catch (e) {
-    errors.push(e instanceof Error ? e.message : String(e));
-    delete presetConfig.mediafusion;
-  }
-
-  // Peerflix
-  await configurePeerflix(presetConfig, context);
-
-  // Comet
-  configureComet(presetConfig, context);
-
-  // Cometa
-  configureComet(presetConfig, context, 'cometa');
-
-  // Latinobrid
-  configureBrid(LATINOBRID, presetConfig, context);
-
-  // Castellanobrid
-  configureBrid(CASTELLANOBRID, presetConfig, context);
-
-  // TorrentsDB
-  configureTorrentsDB(presetConfig, context);
-
-  // StremThru Torz
-  configureStremThruTorz(presetConfig, context);
-
-  // Meteor
-  await configureMeteor(presetConfig, context);
-
-  // AIOStreams
-  try {
-    await configureAioStreams(presetConfig, context);
-  } catch (e) {
-    errors.push(e instanceof Error ? e.message : String(e));
-    delete presetConfig.aiostreams;
-  }
-
-  // Brazuca Torrents
-  await configureTorrentio(presetConfig, context, 'brazucatorrents');
-
-  // HdHub
-  configureHdHub(presetConfig, context);
-
-  // Easynews
-  configureEasynews(presetConfig, context);
-
-  // Sootio HTTP
-  configureSootio(presetConfig, context, 'http');
-
-  // Configure or remove debrid-only addons
-  if (validatedDebridEntries.length > 0) {
-    // Jackettio
-    await configureJackettio(presetConfig, context);
-
-    // Sootio
-    configureSootio(presetConfig, context);
-
-    // StremThru Store
+  for (const { configure, removeOnFailure } of STEPS) {
+    if (!removeOnFailure) {
+      await configure(presetConfig, context);
+      continue;
+    }
     try {
-      await configureStremThruStore(presetConfig, context);
+      await configure(presetConfig, context);
     } catch (e) {
       errors.push(e instanceof Error ? e.message : String(e));
-      delete presetConfig.stremthrustore;
+      delete presetConfig[removeOnFailure];
     }
-  } else {
-    delete presetConfig.jackettio;
-    delete presetConfig.sootio;
   }
 
   const selectedAddons = Object.keys(presetConfig).map((k) => presetConfig[k]);

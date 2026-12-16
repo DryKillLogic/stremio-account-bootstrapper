@@ -29,11 +29,11 @@ function buildStreamingProvider(
 
 export async function configureMediaFusion(
   presetConfig: any,
-  mediaFusionConfig: any,
   context: AddonConfigContext
 ): Promise<void> {
   if (!presetConfig.mediafusion) return;
 
+  const mediaFusionConfig = context.presetFile.mediafusionConfig;
   const { debridEntries, language, no4k, cached, size } = context;
 
   const prepareConfig = (config: any) => {

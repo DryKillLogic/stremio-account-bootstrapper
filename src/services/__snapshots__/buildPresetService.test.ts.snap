@@ -1549,6 +1549,24 @@ exports[`buildPresetService > StremThru Store when StremThru fails > two service
 }
 `;
 
+exports[`buildPresetService > a failing aiometadata is dropped and reported 1`] = `
+{
+  "errors": [
+    "AIOMetadata: Failed to configure AIOMetadata: AIOMetadata is down",
+  ],
+  "kept": false,
+}
+`;
+
+exports[`buildPresetService > a failing mediafusion is dropped and reported 1`] = `
+{
+  "errors": [
+    "MediaFusion is down",
+  ],
+  "kept": false,
+}
+`;
+
 exports[`buildPresetService > adds extras and custom addons, and reports a bad custom URL 1`] = `
 {
   "addons": [
