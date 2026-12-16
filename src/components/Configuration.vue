@@ -1,7 +1,6 @@
 <script setup>
 import { ref, computed, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { Buffer } from 'buffer';
 import draggable from 'vuedraggable';
 import AddonItem from './AddonItem.vue';
 import DynamicForm from './DynamicForm.vue';
@@ -40,28 +39,26 @@ const platformLabel = computed(() =>
   props.platform === 'nuvio' ? 'Nuvio' : 'Stremio'
 );
 
-let dragging = false;
-let addons = ref([]);
-let customAddons = ref(['']);
-let extras = ref([]);
-let options = ref([]);
-let maxSize = ref('');
-let isSyncButtonEnabled = ref(false);
-let isLoadingPreset = ref(false);
-let isSyncAddons = ref(false);
-let language = ref('en');
-let preset = ref('standard');
+const addons = ref([]);
+const customAddons = ref(['']);
+const extras = ref([]);
+const options = ref([]);
+const maxSize = ref('');
+const isSyncButtonEnabled = ref(false);
+const isLoadingPreset = ref(false);
+const isSyncAddons = ref(false);
+const language = ref('en');
+const preset = ref('standard');
 
-let debridEntries = ref([{ service: '', key: '' }]);
-let easynewsEntry = ref({ username: '', password: '' });
-let debridServiceName = '';
+const debridEntries = ref([{ service: '', key: '' }]);
+const easynewsEntry = ref({ username: '', password: '' });
 let collections = [];
-let nuvioProfiles = ref([]);
-let selectedNuvioProfileId = ref(1);
-let isLoadingNuvioProfiles = ref(false);
+const nuvioProfiles = ref([]);
+const selectedNuvioProfileId = ref(1);
+const isLoadingNuvioProfiles = ref(false);
 
-let isPasswordModalVisible = ref(false);
-let generatedPassword = ref(generatePassword());
+const isPasswordModalVisible = ref(false);
+const generatedPassword = ref(generatePassword());
 
 const MAX_CUSTOM_ADDONS = 10;
 const MAX_DEBRID_ENTRIES = 5;
@@ -118,13 +115,11 @@ const hasDebridSelected = computed(() =>
   debridEntries.value.some((e) => e.service)
 );
 
-let torrentioConfig = '';
-let peerflixConfig = '';
-let isEditModalVisible = ref(false);
-let currentManifest = ref({});
-let currentEditIdx = ref(null);
+const isEditModalVisible = ref(false);
+const currentManifest = ref({});
+const currentEditIdx = ref(null);
 
-let advancedOptions = ref({
+const advancedOptions = ref({
   rpdbKey: '',
   tmdbKey: ''
 });
@@ -145,10 +140,7 @@ async function loadUserAddons() {
     const {
       selectedAddons,
       presetConfig: builtPresetConfig,
-      debridServiceName: builtDebridServiceName,
       collections: builtCollections = [],
-      torrentioConfig: builtTorrentioConfig,
-      peerflixConfig: builtPeerflixConfig,
       errors: presetErrors = []
     } = await buildPresetService({
       preset: preset.value,
@@ -163,16 +155,12 @@ async function loadUserAddons() {
       },
       debridEntries: debridEntries.value,
       easynewsEntry: easynewsEntry.value,
-      isDebridApiKeyValid: isDebridApiKeyValid.value,
       password: generatedPassword.value,
       platform: props.platform
     });
 
     addons.value = selectedAddons;
-    debridServiceName = builtDebridServiceName;
     collections = builtCollections;
-    torrentioConfig = builtTorrentioConfig;
-    peerflixConfig = builtPeerflixConfig;
 
     if (presetErrors.length > 0) {
       addNotification(presetErrors.join('\n'), 'warning');
@@ -1096,8 +1084,6 @@ watch(
           item-key="transportUrl"
           class="space-y-2"
           ghost-class="opacity-50"
-          @start="dragging = true"
-          @end="dragging = false"
         >
           <template #item="{ element, index }">
             <AddonItem
