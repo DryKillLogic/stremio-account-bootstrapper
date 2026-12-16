@@ -22,6 +22,11 @@ const nuvioPostRequest = <T, U>(
 const nuvioGetRequest = <U>(url: string, opts: RequestInit = {}): Promise<U> =>
   getRequest<U>(url, withNuvioHeaders(opts));
 
+/** Request options that authenticate as the signed-in user. */
+const bearer = (authKey: string): RequestInit => ({
+  headers: { Authorization: `Bearer ${authKey}` }
+});
+
 const mapAddons = (addons: any[] = []) =>
   addons
     .map((addon, index) => ({
@@ -38,11 +43,7 @@ export const getAddonCollection = async (
 ): Promise<any> =>
   nuvioGetRequest(
     `${nuvioApiBase}/rest/v1/addons?select=*&profile_id=eq.${profileId}&order=sort_order`,
-    {
-      headers: {
-        Authorization: `Bearer ${authKey}`
-      }
-    }
+    bearer(authKey)
   );
 
 export const setAddonCollection = async (
@@ -56,11 +57,7 @@ export const setAddonCollection = async (
       p_profile_id: profileId,
       p_addons: mapAddons(addons)
     },
-    {
-      headers: {
-        Authorization: `Bearer ${authKey}`
-      }
-    }
+    bearer(authKey)
   );
 
 export const syncCollections = async (
@@ -74,22 +71,14 @@ export const syncCollections = async (
       p_profile_id: profileId,
       p_collections_json: collectionsJson
     },
-    {
-      headers: {
-        Authorization: `Bearer ${authKey}`
-      }
-    }
+    bearer(authKey)
   );
 
 export const syncPullProfiles = async (authKey: string): Promise<any> =>
   nuvioPostRequest(
     `${nuvioApiBase}/rest/v1/rpc/sync_pull_profiles`,
     {},
-    {
-      headers: {
-        Authorization: `Bearer ${authKey}`
-      }
-    }
+    bearer(authKey)
   );
 
 export const syncPullProfileSettings = async (
@@ -99,11 +88,7 @@ export const syncPullProfileSettings = async (
   nuvioPostRequest(
     `${nuvioApiBase}/rest/v1/rpc/sync_pull_profile_settings_blob`,
     { p_profile_id: profileId, p_platform: 'mobile' },
-    {
-      headers: {
-        Authorization: `Bearer ${authKey}`
-      }
-    }
+    bearer(authKey)
   );
 
 export const syncPushProfileSettings = async (
@@ -118,11 +103,7 @@ export const syncPushProfileSettings = async (
       p_settings_json: settingsJson,
       p_platform: 'mobile'
     },
-    {
-      headers: {
-        Authorization: `Bearer ${authKey}`
-      }
-    }
+    bearer(authKey)
   );
 
 export const loginUser = async (

@@ -1,9 +1,7 @@
-import { getRequest } from '../utils/http';
-
-const PROXY_URL = 'https://cloudflare-cors-anywhere.drykilllogic.workers.dev/?';
+import { getRequest, PROXY_BASE_URL } from '../utils/http';
 
 export const getAddonConfig = async (transportUrl: string): Promise<any> => {
-  const response = await getRequest(`${PROXY_URL}${transportUrl}`);
+  const response = await getRequest(`${PROXY_BASE_URL}${transportUrl}`);
 
   if (!response) {
     throw new Error(

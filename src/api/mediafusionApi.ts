@@ -8,7 +8,7 @@ type mediafusionResponse = {
   encrypted_str: string;
 };
 
-export const getAddonConfig = async (config: string): Promise<any> => {
+export const getAddonConfig = async (config: object): Promise<string> => {
   const response = (await postRequest(
     `${PROXY_BASE_URL}${API_BASE_URL}/encrypt-user-data`,
     config
