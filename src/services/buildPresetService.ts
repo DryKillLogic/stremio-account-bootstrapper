@@ -332,7 +332,6 @@ export async function buildPresetService(params: BuildPresetServiceParams) {
     delete presetConfig.sootio;
   }
 
-  console.log('PRESET CONFIG', presetConfig);
   const selectedAddons = Object.keys(presetConfig).map((k) => presetConfig[k]);
 
   if (selectedAddons.length === 0 && errors.length > 0) {

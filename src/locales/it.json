@@ -78,6 +78,7 @@
   "invalid_backup_file": "File di backup non valido",
   "failed_update_manifest": "Aggiornamento del manifest fallito",
   "failed_fetching_presets": "Recupero delle preimpostazioni fallito",
+  "failed_syncing_addons": "Sincronizzazione degli addon non riuscita",
   "sync_complete": "Sincronizzazione completata",
   "step2_select_language": "Passo 2: Seleziona lingua",
   "minimal": "Minimale",

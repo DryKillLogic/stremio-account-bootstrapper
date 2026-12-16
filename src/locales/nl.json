@@ -113,6 +113,7 @@
   "footer_source_code": "Broncode",
   "failed_update_manifest": "Bijwerken manifest mislukt",
   "failed_fetching_presets": "Ophalen van presets mislukt",
+  "failed_syncing_addons": "Synchroniseren van addons mislukt",
   "sync_complete": "Synchronisatie voltooid",
   "step5_custom_addons": "Stap 5: Aangepaste addons (optioneel)",
   "no_streams": "Geen streams",

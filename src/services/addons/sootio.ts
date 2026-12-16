@@ -7,9 +7,8 @@ export function configureSootio(
   context: AddonConfigContext,
   variantName?: string
 ): void {
-  if (!presetConfig.sootio || !presetConfig.sootiohttp) return;
-
   const serviceKey = variantName === 'http' ? 'sootiohttp' : 'sootio';
+  if (!presetConfig[serviceKey]) return;
 
   const { debridEntries, debridServiceName, size } = context;
 

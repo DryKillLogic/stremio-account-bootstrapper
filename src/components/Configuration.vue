@@ -34,6 +34,8 @@ const props = defineProps({
   }
 });
 
+const emit = defineEmits(['profile-change']);
+
 const platformLabel = computed(() =>
   props.platform === 'nuvio' ? 'Nuvio' : 'Stremio'
 );
@@ -50,7 +52,6 @@ let isSyncAddons = ref(false);
 let language = ref('en');
 let preset = ref('standard');
 
-let debridService = ref('');
 let debridEntries = ref([{ service: '', key: '' }]);
 let easynewsEntry = ref({ username: '', password: '' });
 let debridServiceName = '';
@@ -199,7 +200,7 @@ async function syncUserAddons() {
   console.log('Syncing addons...');
 
   try {
-    const data = await loadPresetService({
+    await loadPresetService({
       addons: addons.value,
       key,
       platform: props.platform,
@@ -214,11 +215,13 @@ async function syncUserAddons() {
         platform: props.platform,
         language: language.value,
         preset: preset.value,
-        debrid: debridService.value || ''
+        debrid: debridEntries.value
+          .map((entry) => entry.service)
+          .filter(Boolean)
+          .join(',')
       }
     });
     isPasswordModalVisible.value = preset.value !== 'factory';
-    console.log('Sync complete: ', data);
   } catch (error) {
     const errorMessage =
       error instanceof Error ? error.message : t('failed_syncing_addons');
@@ -281,7 +284,7 @@ function saveManifestEdit(updatedManifest) {
     addons.value[currentEditIdx.value].manifest = updatedManifest;
     closeEditModal();
   } catch (e) {
-    addNotification(t('failed_update_manifest', 'error'));
+    addNotification(t('failed_update_manifest'), 'error');
   }
 }
 
@@ -355,11 +358,17 @@ async function loadNuvioProfiles() {
   } catch (error) {
     console.error('Failed to load profiles', error);
     resetNuvioProfiles();
-    addNotification(t('profiles_load_failed'), 'error');
+    addNotification(t('profile_load_failed'), 'error');
   } finally {
     isLoadingNuvioProfiles.value = false;
   }
 }
+
+watch(
+  selectedNuvioProfileId,
+  (profileId) => emit('profile-change', profileId || 1),
+  { immediate: true }
+);
 
 watch(
   () => props.platform,
@@ -680,7 +689,7 @@ watch(
               v-model="language"
               class="radio radio-primary"
             />
-            <span class="label-text ml-2">🇱🇺 {{ $t('dutch') }}</span>
+            <span class="label-text ml-2">🇳🇱 {{ $t('dutch') }}</span>
           </label>
         </div>
       </fieldset>
@@ -1063,7 +1072,7 @@ watch(
           @click="loadUserAddons"
           :disabled="
             !props.authKey ||
-            (debridService ? !isDebridApiKeyValid : false) ||
+            (hasDebridSelected && !isDebridApiKeyValid) ||
             isLoadingPreset
           "
         >

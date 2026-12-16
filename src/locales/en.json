@@ -126,6 +126,7 @@
   "footer_source_code": "Source Code",
   "failed_update_manifest": "Failed to update manifest",
   "failed_fetching_presets": "Failed to fetch presets",
+  "failed_syncing_addons": "Failed to sync addons",
   "sync_complete": "Sync complete",
   "catalogs_tmdb_movie_trending_movies": "Trending Movies",
   "catalogs_tmdb_movie_latest_movies": "Latest Movies",

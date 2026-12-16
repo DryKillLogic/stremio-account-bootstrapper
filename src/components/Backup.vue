@@ -6,11 +6,15 @@ import { useI18n } from 'vue-i18n';
 import { addNotification } from '../composables/useNotifications';
 import { useAnalytics } from '../composables/useAnalytics';
 
-const { authKey, platform } = defineProps({
+const { authKey, platform, profileId } = defineProps({
   authKey: { type: String },
   platform: {
     type: String,
     default: 'stremio'
+  },
+  profileId: {
+    type: Number,
+    default: 1
   }
 });
 
@@ -25,7 +29,7 @@ function backupConfig() {
   loadingBackup.value = true;
   error.value = null;
 
-  getAddonCollection(platform, authKey)
+  getAddonCollection(platform, authKey, profileId)
     .then((data) => {
       const blob = new Blob([JSON.stringify(data, null, 2)], {
         type: 'application/json'
@@ -77,11 +81,10 @@ async function restoreConfigFile(event) {
       parsed?.result?.addons ?? (Array.isArray(parsed) ? parsed : null);
 
     if (!addonsPayload) {
-      addNotification(t('invalid_backup_file'), 'error');
       throw new Error(t('invalid_backup_file'));
     }
 
-    await setAddonCollection(platform, addonsPayload, authKey);
+    await setAddonCollection(platform, addonsPayload, authKey, profileId);
     addNotification(t('restore_successful'), 'success');
     track('restore_config_click', {
       title: `Restore config (${platform})`

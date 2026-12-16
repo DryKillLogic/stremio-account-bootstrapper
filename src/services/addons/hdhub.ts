@@ -1,6 +1,6 @@
 import { updateTransportUrl } from '../../utils/transportUrl';
 import type { AddonConfigContext } from './types';
-import { isTorbox } from '../../utils/debrid';
+import { debridServicesInfo, isTorbox } from '../../utils/debrid';
 
 export function configureHdHub(
   presetConfig: any,
@@ -8,14 +8,16 @@ export function configureHdHub(
 ): void {
   if (!presetConfig.hdhub) return;
 
-  const { debridEntries, debridServiceName, language, limit } = context;
+  const { debridEntries, language, limit } = context;
 
   const torboxEntry = isTorbox(debridEntries);
 
   updateTransportUrl({
     presetConfig,
     serviceKey: 'hdhub',
-    manifestNameSuffix: torboxEntry ? debridServiceName : undefined,
+    manifestNameSuffix: torboxEntry
+      ? debridServicesInfo.torbox.name
+      : undefined,
     updateData: (data: any) => ({
       ...data,
       torbox: torboxEntry ? torboxEntry.key : 'unset',

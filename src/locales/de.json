@@ -78,6 +78,7 @@
   "invalid_backup_file": "Ungültige Backup-Datei",
   "failed_update_manifest": "Manifest konnte nicht aktualisiert werden",
   "failed_fetching_presets": "Presets konnten nicht abgerufen werden",
+  "failed_syncing_addons": "Synchronisierung der Addons fehlgeschlagen",
   "sync_complete": "Synchronisierung abgeschlossen",
   "step2_select_language": "Schritt 2: Sprache auswählen",
   "minimal": "Minimal",

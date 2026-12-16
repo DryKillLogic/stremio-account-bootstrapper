@@ -21,6 +21,8 @@ const authKeysByPlatform = ref({
   nuvio: ''
 });
 
+const nuvioProfileId = ref(1);
+
 const authSourceByPlatform = ref({
   stremio: '',
   nuvio: ''
@@ -72,8 +74,13 @@ function setAuthKey(payload) {
       @platform-change="setPlatform"
       @auth-key="setAuthKey"
     />
-    <Backup :platform="selectedPlatform" :authKey="activeAuthKey" />
+    <Backup
+      :platform="selectedPlatform"
+      :authKey="activeAuthKey"
+      :profileId="nuvioProfileId"
+    />
     <Configuration
+      @profile-change="nuvioProfileId = $event"
       :platform="selectedPlatform"
       :authKey="activeAuthKey"
       :authSource="activeAuthSource"

@@ -78,6 +78,7 @@
   "invalid_backup_file": "Fichier de sauvegarde invalide",
   "failed_update_manifest": "Échec de la mise à jour du manifeste",
   "failed_fetching_presets": "Échec de la récupération des préréglages",
+  "failed_syncing_addons": "Échec de la synchronisation des addons",
   "sync_complete": "Synchronisation terminée",
   "step2_select_language": "Étape 2 : Sélectionner la langue",
   "minimal": "Minimal",

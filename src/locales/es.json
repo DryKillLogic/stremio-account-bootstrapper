@@ -78,6 +78,7 @@
   "invalid_backup_file": "Archivo de copia de seguridad inválido",
   "failed_update_manifest": "Error al actualizar el manifiesto",
   "failed_fetching_presets": "Error al obtener los presets",
+  "failed_syncing_addons": "No se pudieron sincronizar los addons",
   "sync_complete": "Sincronización completa",
   "step2_select_language": "Paso 2: Selecciona el idioma",
   "minimal": "Mínimo",

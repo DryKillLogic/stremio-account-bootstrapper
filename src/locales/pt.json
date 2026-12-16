@@ -78,6 +78,7 @@
   "invalid_backup_file": "Arquivo de backup inválido",
   "failed_update_manifest": "Falha ao atualizar o manifesto",
   "failed_fetching_presets": "Falha ao buscar presets",
+  "failed_syncing_addons": "Falha ao sincronizar os addons",
   "sync_complete": "Sincronização concluída",
   "step2_select_language": "Passo 2: Selecionar idioma",
   "minimal": "Minimal",
