@@ -7,14 +7,17 @@ import AddonsList from './AddonsList.vue';
 import Configuration from './Configuration.vue';
 
 // Server-renders a component to HTML, so a template refactor can be checked
-// against the markup it produced before. Tooltip ids are random per render.
+// against the markup it produced before. Tooltip ids are random per render,
+// and the fragment markers (<!--[-->, <!--]-->) exist only in server output.
 async function render(component: Component, props: Record<string, unknown>) {
   const app = createSSRApp({ render: () => h(component, props) });
   app.use(
     createI18n({ legacy: false, locale: 'en', messages: LOCALE_MESSAGES })
   );
   const html = await renderToString(app);
-  return html.replace(/popper_[a-z0-9_]+/g, 'popper_ID');
+  return html
+    .replace(/popper_[a-z0-9_]+/g, 'popper_ID')
+    .replace(/<!--[[\]]-->/g, '');
 }
 
 describe('rendered markup', () => {

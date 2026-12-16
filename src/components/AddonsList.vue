@@ -1,259 +1,49 @@
+<script setup lang="ts">
+/** The addons the presets can install, shown in the FAQ. */
+const addons = [
+  { logo: 'torrentio.png', name: 'Torrentio' },
+  { logo: 'comet.png', name: 'Comet' },
+  { logo: 'mediafusion.png', name: 'MediaFusion' },
+  { logo: 'jackettio.png', name: 'Jackettio' },
+  { logo: 'torrentsdb.png', name: 'TorrentsDB' },
+  { logo: 'stremthrutorz.png', name: 'StremThru Torz' },
+  { logo: 'sootio.png', name: 'Sootio' },
+  { logo: 'meteor.png', name: 'Meteor' },
+  { logo: 'aiostreams.png', name: 'AIOStreams' },
+  { logo: 'easynews.png', name: 'Easynews++' },
+  { logo: 'peerflix.png', name: 'Peerflix' },
+  { logo: 'cometa.png', name: 'Cometa' },
+  { logo: 'latinobrid.png', name: 'Latinobrid' },
+  { logo: 'castellanobrid.png', name: 'Castellanobrid' },
+  { logo: 'brazucatorrents.png', name: 'Brazuca Torrents' },
+  { logo: 'webstreamr.png', name: 'WebStreamrMBG' },
+  { logo: 'hdhub.png', name: 'HdHub' },
+  { logo: 'aiometadata.png', name: 'AIOMetadata' },
+  { logo: 'cinemeta.png', name: 'Cinemeta' },
+  { logo: 'streailer.png', name: 'Streailer' },
+  { logo: 'subsense.png', name: 'Subsense' },
+  { logo: 'opensubtitlespro.png', name: 'Opensubtitles Pro' },
+  { logo: 'localfiles.png', name: 'Local Files' },
+  { logo: 'kitsu.png', name: 'Anime Kitsu' },
+  { logo: 'stremthrustore.png', name: 'StremThru Store' }
+];
+</script>
+
 <template>
   <div
     class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-8 gap-4 mb-8"
   >
     <div
+      v-for="addon in addons"
+      :key="addon.logo"
       class="flex flex-col items-center p-4 hover:bg-base-200 rounded-lg transition-colors"
     >
       <div class="avatar">
         <div class="w-12 rounded">
-          <img src="/public/logos/torrentio.png" alt="Torrentio" />
+          <img :src="`/public/logos/${addon.logo}`" :alt="addon.name" />
         </div>
       </div>
-      <p class="text-sm mt-2 text-center">Torrentio</p>
-    </div>
-    <div
-      class="flex flex-col items-center p-4 hover:bg-base-200 rounded-lg transition-colors"
-    >
-      <div class="avatar">
-        <div class="w-12 rounded">
-          <img src="/public/logos/comet.png" alt="Comet" />
-        </div>
-      </div>
-      <p class="text-sm mt-2 text-center">Comet</p>
-    </div>
-    <div
-      class="flex flex-col items-center p-4 hover:bg-base-200 rounded-lg transition-colors"
-    >
-      <div class="avatar">
-        <div class="w-12 rounded">
-          <img src="/public/logos/mediafusion.png" alt="MediaFusion" />
-        </div>
-      </div>
-      <p class="text-sm mt-2 text-center">MediaFusion</p>
-    </div>
-    <div
-      class="flex flex-col items-center p-4 hover:bg-base-200 rounded-lg transition-colors"
-    >
-      <div class="avatar">
-        <div class="w-12 rounded">
-          <img src="/public/logos/jackettio.png" alt="Jackettio" />
-        </div>
-      </div>
-      <p class="text-sm mt-2 text-center">Jackettio</p>
-    </div>
-    <div
-      class="flex flex-col items-center p-4 hover:bg-base-200 rounded-lg transition-colors"
-    >
-      <div class="avatar">
-        <div class="w-12 rounded">
-          <img src="/public/logos/torrentsdb.png" alt="TorrentsDB" />
-        </div>
-      </div>
-      <p class="text-sm mt-2 text-center">TorrentsDB</p>
-    </div>
-    <div
-      class="flex flex-col items-center p-4 hover:bg-base-200 rounded-lg transition-colors"
-    >
-      <div class="avatar">
-        <div class="w-12 rounded">
-          <img src="/public/logos/stremthrutorz.png" alt="StremThru Torz" />
-        </div>
-      </div>
-      <p class="text-sm mt-2 text-center">StremThru Torz</p>
-    </div>
-    <div
-      class="flex flex-col items-center p-4 hover:bg-base-200 rounded-lg transition-colors"
-    >
-      <div class="avatar">
-        <div class="w-12 rounded">
-          <img src="/public/logos/sootio.png" alt="Sootio" />
-        </div>
-      </div>
-      <p class="text-sm mt-2 text-center">Sootio</p>
-    </div>
-    <div
-      class="flex flex-col items-center p-4 hover:bg-base-200 rounded-lg transition-colors"
-    >
-      <div class="avatar">
-        <div class="w-12 rounded">
-          <img src="/public/logos/meteor.png" alt="Meteor" />
-        </div>
-      </div>
-      <p class="text-sm mt-2 text-center">Meteor</p>
-    </div>
-    <div
-      class="flex flex-col items-center p-4 hover:bg-base-200 rounded-lg transition-colors"
-    >
-      <div class="avatar">
-        <div class="w-12 rounded">
-          <img src="/public/logos/aiostreams.png" alt="AIOStreams" />
-        </div>
-      </div>
-      <p class="text-sm mt-2 text-center">AIOStreams</p>
-    </div>
-    <div
-      class="flex flex-col items-center p-4 hover:bg-base-200 rounded-lg transition-colors"
-    >
-      <div class="avatar">
-        <div class="w-12 rounded">
-          <img src="/public/logos/easynews.png" alt="Easynews++" />
-        </div>
-      </div>
-      <p class="text-sm mt-2 text-center">Easynews++</p>
-    </div>
-    <div
-      class="flex flex-col items-center p-4 hover:bg-base-200 rounded-lg transition-colors"
-    >
-      <div class="avatar">
-        <div class="w-12 rounded">
-          <img src="/public/logos/peerflix.png" alt="Peerflix" />
-        </div>
-      </div>
-      <p class="text-sm mt-2 text-center">Peerflix</p>
-    </div>
-    <div
-      class="flex flex-col items-center p-4 hover:bg-base-200 rounded-lg transition-colors"
-    >
-      <div class="avatar">
-        <div class="w-12 rounded">
-          <img src="/public/logos/cometa.png" alt="Cometa" />
-        </div>
-      </div>
-      <p class="text-sm mt-2 text-center">Cometa</p>
-    </div>
-    <div
-      class="flex flex-col items-center p-4 hover:bg-base-200 rounded-lg transition-colors"
-    >
-      <div class="avatar">
-        <div class="w-12 rounded">
-          <img src="/public/logos/latinobrid.png" alt="Latinobrid" />
-        </div>
-      </div>
-      <p class="text-sm mt-2 text-center">Latinobrid</p>
-    </div>
-    <div
-      class="flex flex-col items-center p-4 hover:bg-base-200 rounded-lg transition-colors"
-    >
-      <div class="avatar">
-        <div class="w-12 rounded">
-          <img src="/public/logos/castellanobrid.png" alt="Castellanobrid" />
-        </div>
-      </div>
-      <p class="text-sm mt-2 text-center">Castellanobrid</p>
-    </div>
-    <div
-      class="flex flex-col items-center p-4 hover:bg-base-200 rounded-lg transition-colors"
-    >
-      <div class="avatar">
-        <div class="w-12 rounded">
-          <img src="/public/logos/brazucatorrents.png" alt="Brazuca Torrents" />
-        </div>
-      </div>
-      <p class="text-sm mt-2 text-center">Brazuca Torrents</p>
-    </div>
-    <div
-      class="flex flex-col items-center p-4 hover:bg-base-200 rounded-lg transition-colors"
-    >
-      <div class="avatar">
-        <div class="w-12 rounded">
-          <img src="/public/logos/webstreamr.png" alt="WebStreamrMBG" />
-        </div>
-      </div>
-      <p class="text-sm mt-2 text-center">WebStreamrMBG</p>
-    </div>
-    <div
-      class="flex flex-col items-center p-4 hover:bg-base-200 rounded-lg transition-colors"
-    >
-      <div class="avatar">
-        <div class="w-12 rounded">
-          <img src="/public/logos/hdhub.png" alt="HdHub" />
-        </div>
-      </div>
-      <p class="text-sm mt-2 text-center">HdHub</p>
-    </div>
-    <div
-      class="flex flex-col items-center p-4 hover:bg-base-200 rounded-lg transition-colors"
-    >
-      <div class="avatar">
-        <div class="w-12 rounded">
-          <img src="/public/logos/aiometadata.png" alt="AIOMetadata" />
-        </div>
-      </div>
-      <p class="text-sm mt-2 text-center">AIOMetadata</p>
-    </div>
-    <div
-      class="flex flex-col items-center p-4 hover:bg-base-200 rounded-lg transition-colors"
-    >
-      <div class="avatar">
-        <div class="w-12 rounded">
-          <img src="/public/logos/cinemeta.png" alt="Cinemeta" />
-        </div>
-      </div>
-      <p class="text-sm mt-2 text-center">Cinemeta</p>
-    </div>
-    <div
-      class="flex flex-col items-center p-4 hover:bg-base-200 rounded-lg transition-colors"
-    >
-      <div class="avatar">
-        <div class="w-12 rounded">
-          <img src="/public/logos/streailer.png" alt="Streailer" />
-        </div>
-      </div>
-      <p class="text-sm mt-2 text-center">Streailer</p>
-    </div>
-    <div
-      class="flex flex-col items-center p-4 hover:bg-base-200 rounded-lg transition-colors"
-    >
-      <div class="avatar">
-        <div class="w-12 rounded">
-          <img src="/public/logos/subsense.png" alt="Subsense" />
-        </div>
-      </div>
-      <p class="text-sm mt-2 text-center">Subsense</p>
-    </div>
-    <div
-      class="flex flex-col items-center p-4 hover:bg-base-200 rounded-lg transition-colors"
-    >
-      <div class="avatar">
-        <div class="w-12 rounded">
-          <img
-            src="/public/logos/opensubtitlespro.png"
-            alt="Opensubtitles Pro"
-          />
-        </div>
-      </div>
-      <p class="text-sm mt-2 text-center">Opensubtitles Pro</p>
-    </div>
-    <div
-      class="flex flex-col items-center p-4 hover:bg-base-200 rounded-lg transition-colors"
-    >
-      <div class="avatar">
-        <div class="w-12 rounded">
-          <img src="/public/logos/localfiles.png" alt="Local Files" />
-        </div>
-      </div>
-      <p class="text-sm mt-2 text-center">Local Files</p>
-    </div>
-    <div
-      class="flex flex-col items-center p-4 hover:bg-base-200 rounded-lg transition-colors"
-    >
-      <div class="avatar">
-        <div class="w-12 rounded">
-          <img src="/public/logos/kitsu.png" alt="Anime Kitsu" />
-        </div>
-      </div>
-      <p class="text-sm mt-2 text-center">Anime Kitsu</p>
-    </div>
-    <div
-      class="flex flex-col items-center p-4 hover:bg-base-200 rounded-lg transition-colors"
-    >
-      <div class="avatar">
-        <div class="w-12 rounded">
-          <img src="/public/logos/stremthrustore.png" alt="StremThru Store" />
-        </div>
-      </div>
-      <p class="text-sm mt-2 text-center">StremThru Store</p>
+      <p class="text-sm mt-2 text-center">{{ addon.name }}</p>
     </div>
   </div>
 </template>
