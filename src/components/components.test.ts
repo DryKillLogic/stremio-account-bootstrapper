@@ -7,13 +7,14 @@ import AddonsList from './AddonsList.vue';
 import Configuration from './Configuration.vue';
 
 // Server-renders a component to HTML, so a template refactor can be checked
-// against the markup it produced before.
+// against the markup it produced before. Tooltip ids are random per render.
 async function render(component: Component, props: Record<string, unknown>) {
   const app = createSSRApp({ render: () => h(component, props) });
   app.use(
     createI18n({ legacy: false, locale: 'en', messages: LOCALE_MESSAGES })
   );
-  return renderToString(app);
+  const html = await renderToString(app);
+  return html.replace(/popper_[a-z0-9_]+/g, 'popper_ID');
 }
 
 describe('rendered markup', () => {
