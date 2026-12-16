@@ -48,6 +48,21 @@ interface UpdateTransportUrlParams {
   base64?: boolean;
 }
 
+/** Rewrites the settings encoded in an addon's transport URL, when it has one. */
+export const updateAddonTransportUrl = (
+  addon: any,
+  updateData: (data: any) => any,
+  base64: boolean = true
+) => {
+  if (!addon?.transportUrl) return;
+  const transportUrl = getDataTransportUrl(addon.transportUrl, base64);
+  addon.transportUrl = getUrlTransportUrl(
+    transportUrl,
+    updateData(transportUrl.data),
+    base64
+  );
+};
+
 export const updateTransportUrl = ({
   presetConfig,
   serviceKey,
@@ -56,15 +71,8 @@ export const updateTransportUrl = ({
   base64 = true
 }: UpdateTransportUrlParams) => {
   const service = presetConfig[serviceKey];
-  if (service && service.transportUrl) {
-    const transportUrl = getDataTransportUrl(service.transportUrl, base64);
-    if (manifestNameSuffix && service.manifest && service.manifest.name) {
-      service.manifest.name += ` | ${manifestNameSuffix}`;
-    }
-    service.transportUrl = getUrlTransportUrl(
-      transportUrl,
-      updateData(transportUrl.data),
-      base64
-    );
+  if (service?.transportUrl && manifestNameSuffix && service.manifest?.name) {
+    service.manifest.name += ` | ${manifestNameSuffix}`;
   }
+  updateAddonTransportUrl(service, updateData, base64);
 };

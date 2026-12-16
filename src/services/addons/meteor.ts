@@ -1,13 +1,14 @@
 import _ from 'lodash';
-import { updateTransportUrl } from '../../utils/transportUrl';
-import { debridServicesInfo } from '../../utils/debrid';
+import { updateAddonTransportUrl } from '../../utils/transportUrl';
 import type { AddonConfigContext } from './types';
+import { configurePerService } from './perService';
 
-export function configureMeteor(
+/** Configures Meteor's encoded settings: no service, or one copy per debrid service. */
+export async function configureMeteor(
   presetConfig: any,
   context: AddonConfigContext
-): { rebuilt?: any; shouldReplace: boolean } {
-  if (!presetConfig.meteor) return { shouldReplace: false };
+): Promise<void> {
+  if (!presetConfig.meteor) return;
 
   const { debridEntries, cached, limit, size, no4k, language } = context;
 
@@ -40,72 +41,20 @@ export function configureMeteor(
     return clonedData;
   };
 
-  if (debridEntries.length === 0) {
-    updateTransportUrl({
-      presetConfig,
-      serviceKey: 'meteor',
-      manifestNameSuffix: '',
-      updateData: (data: any) => {
-        const clonedData = prepareConfig(data);
-        clonedData.debridApiKey = '';
-        clonedData.debridService = 'torrent';
-        return clonedData;
-      }
+  const configure = (addon: any, debridService: string, debridApiKey: string) =>
+    updateAddonTransportUrl(addon, (data: any) => {
+      const clonedData = prepareConfig(data);
+      clonedData.debridApiKey = debridApiKey;
+      clonedData.debridService = debridService;
+      return clonedData;
     });
-    return { shouldReplace: false };
+
+  if (debridEntries.length === 0) {
+    configure(presetConfig.meteor, 'torrent', '');
+    return;
   }
 
-  const shouldClone = debridEntries.length >= 2;
-  const baseMeteor = shouldClone
-    ? _.cloneDeep(presetConfig.meteor)
-    : presetConfig.meteor;
-  const rebuilt: any = {};
-
-  for (const debrid of debridEntries) {
-    const name = shouldClone ? `meteor_${debrid.service}` : 'meteor';
-
-    if (shouldClone) {
-      const entryManifest = _.cloneDeep(baseMeteor.manifest || {});
-      if (entryManifest?.name) {
-        entryManifest.name += ` | ${debridServicesInfo[debrid.service]?.name || debrid.service}`;
-      }
-
-      rebuilt[name] = {
-        ...baseMeteor,
-        manifest: entryManifest
-      };
-
-      updateTransportUrl({
-        presetConfig: rebuilt,
-        serviceKey: name,
-        manifestNameSuffix: '',
-        updateData: (data: any) => {
-          const clonedData = prepareConfig(data);
-          clonedData.debridApiKey = debrid.key;
-          clonedData.debridService = debrid.service;
-          return clonedData;
-        }
-      });
-    } else {
-      updateTransportUrl({
-        presetConfig,
-        serviceKey: 'meteor',
-        manifestNameSuffix: '',
-        updateData: (data: any) => {
-          const clonedData = prepareConfig(data);
-          clonedData.debridApiKey = debrid.key;
-          clonedData.debridService = debrid.service;
-          return clonedData;
-        }
-      });
-
-      if (presetConfig.meteor.manifest?.name) {
-        presetConfig.meteor.manifest.name += ` | ${debridServicesInfo[debrid.service]?.name || debrid.service}`;
-      }
-    }
-  }
-
-  return shouldClone
-    ? { rebuilt, shouldReplace: true }
-    : { shouldReplace: false };
+  await configurePerService(presetConfig, 'meteor', debridEntries, (addon, debrid) =>
+    configure(addon, debrid.service, debrid.key)
+  );
 }

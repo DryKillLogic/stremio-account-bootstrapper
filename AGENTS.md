@@ -72,9 +72,11 @@ scripts/update-locales.cjs     # locale sync helper
 4. Each addon's `configureX(presetConfig, context, …)` in `services/addons/` fills in
    its transport URL (often a `{{it.name}}` template filled by `utils/template.ts`)
    from an `AddonConfigContext`: language, `no4k`, `cached`, limit, max
-   size, validated debrid entries. With two or more debrid services, some addons are
-   cloned once per service (`{ rebuilt, shouldReplace: true }`, applied with
-   `replaceAddonKey` so the addon order is kept).
+   size, validated debrid entries. Addons that take one debrid service at a time
+   (Torrentio, Brazuca Torrents, Peerflix, Meteor, Jackettio, StremThru Store) go
+   through `configurePerService` (`services/addons/perService.ts`): one service is
+   configured in place, two or more get one copy each, keyed `<key>_<service>`, in the
+   addon's place in the order.
 5. A failure in one addon is collected in `errors` and that addon is removed; the build
    only throws when no addon is left.
 6. `loadPresetService` sends the list through `platformApi.setAddonCollection`.

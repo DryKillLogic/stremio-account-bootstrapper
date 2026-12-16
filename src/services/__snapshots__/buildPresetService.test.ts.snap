@@ -1513,6 +1513,42 @@ exports[`buildPresetService > Nuvio drops Cinemeta and Streailer and adds the TM
 }
 `;
 
+exports[`buildPresetService > StremThru Store when StremThru fails > one service and an error: the addon is dropped and reported 1`] = `
+{
+  "errors": [
+    "StremThru Store configuration failed for torbox: StremThru is down",
+  ],
+  "keys": [],
+}
+`;
+
+exports[`buildPresetService > StremThru Store when StremThru fails > one service and no manifest: the addon is dropped and reported 1`] = `
+{
+  "errors": [
+    "StremThru Store configuration failed for torbox: StremThru Store: No manifest data returned for torbox",
+  ],
+  "keys": [],
+}
+`;
+
+exports[`buildPresetService > StremThru Store when StremThru fails > two services and both failing: the addon is dropped and reported 1`] = `
+{
+  "errors": [
+    "StremThru Store: All configurations failed - No manifest data returned for torbox; premiumize: StremThru is down",
+  ],
+  "keys": [],
+}
+`;
+
+exports[`buildPresetService > StremThru Store when StremThru fails > two services and one failure: only the working copy is kept 1`] = `
+{
+  "errors": [],
+  "keys": [
+    "stremthrustore_premiumize",
+  ],
+}
+`;
+
 exports[`buildPresetService > adds extras and custom addons, and reports a bad custom URL 1`] = `
 {
   "addons": [

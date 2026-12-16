@@ -12,6 +12,10 @@ const calls = vi.hoisted(() => ({
   stremthru: [] as any[]
 }));
 
+// What StremThru answers next, one item per call: a manifest, null (no manifest) or an
+// error. When the list is empty it answers with a manifest.
+const stremthruAnswers = vi.hoisted(() => [] as (object | null | Error)[]);
+
 vi.mock('../api/aioMetadataApi', () => ({
   getAddonConfig: async (payload: any) => {
     calls.aiometadata.push(payload);
@@ -51,7 +55,11 @@ vi.mock('../api/aioStreamsApi', () => ({
 vi.mock('../api/stremthruApi', () => ({
   getAddonConfig: async (transportUrl: string) => {
     calls.stremthru.push(transportUrl);
-    return { id: 'stremthru.store', name: 'StremThru Store' };
+    const answer = stremthruAnswers.length
+      ? stremthruAnswers.shift()
+      : { id: 'stremthru.store', name: 'StremThru Store' };
+    if (answer instanceof Error) throw answer;
+    return answer;
   }
 }));
 
@@ -134,6 +142,7 @@ function summarize(result: Awaited<ReturnType<typeof build>>) {
 
 beforeEach(() => {
   for (const list of Object.values(calls)) list.length = 0;
+  stremthruAnswers.length = 0;
   vi.stubGlobal('fetch', async (url: string) => {
     if (url === '/preset.json') {
       return new Response(JSON.stringify(presetJson));
@@ -230,5 +239,39 @@ describe('buildPresetService', () => {
     });
     expect(result.debridServiceName).toBe('');
     expect(Object.keys(result.presetConfig)).not.toContain('jackettio');
+  });
+
+  describe('StremThru Store when StremThru fails', () => {
+    const storeKeys = (result: Awaited<ReturnType<typeof build>>) =>
+      Object.keys(result.presetConfig).filter((key) =>
+        key.startsWith('stremthrustore')
+      );
+
+    it.each([
+      ['no manifest', null],
+      ['an error', new Error('StremThru is down')]
+    ])('one service and %s: the addon is dropped and reported', async (_, answer) => {
+      stremthruAnswers.push(answer);
+      const result = await build({ extras: ['stremthrustore'] });
+      expect({ keys: storeKeys(result), errors: result.errors }).toMatchSnapshot();
+    });
+
+    it('two services and one failure: only the working copy is kept', async () => {
+      stremthruAnswers.push(new Error('StremThru is down'));
+      const result = await build({
+        extras: ['stremthrustore'],
+        debridEntries: DEBRID['torbox+premiumize']
+      });
+      expect({ keys: storeKeys(result), errors: result.errors }).toMatchSnapshot();
+    });
+
+    it('two services and both failing: the addon is dropped and reported', async () => {
+      stremthruAnswers.push(null, new Error('StremThru is down'));
+      const result = await build({
+        extras: ['stremthrustore'],
+        debridEntries: DEBRID['torbox+premiumize']
+      });
+      expect({ keys: storeKeys(result), errors: result.errors }).toMatchSnapshot();
+    });
   });
 });

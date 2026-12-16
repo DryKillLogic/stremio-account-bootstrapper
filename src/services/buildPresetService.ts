@@ -28,7 +28,6 @@ import {
   configureMeteor
 } from './addons';
 import { translateCollections } from '../utils/collections';
-import { replaceAddonKey } from '../utils/addonConfig';
 
 export interface BuildPresetServiceParams {
   preset: string;
@@ -205,14 +204,7 @@ export async function buildPresetService(params: BuildPresetServiceParams) {
   };
 
   // Torrentio
-  const torrentioResult = configureTorrentio(presetConfig, context);
-  if (torrentioResult.shouldReplace && torrentioResult.rebuilt) {
-    presetConfig = replaceAddonKey(
-      presetConfig,
-      'torrentio',
-      torrentioResult.rebuilt
-    );
-  }
+  await configureTorrentio(presetConfig, context);
 
   // MediaFusion
   try {
@@ -223,14 +215,7 @@ export async function buildPresetService(params: BuildPresetServiceParams) {
   }
 
   // Peerflix
-  const peerflixResult = configurePeerflix(presetConfig, context);
-  if (peerflixResult.shouldReplace && peerflixResult.rebuilt) {
-    presetConfig = replaceAddonKey(
-      presetConfig,
-      'peerflix',
-      peerflixResult.rebuilt
-    );
-  }
+  await configurePeerflix(presetConfig, context);
 
   // Comet
   configureComet(presetConfig, context);
@@ -251,14 +236,7 @@ export async function buildPresetService(params: BuildPresetServiceParams) {
   configureStremThruTorz(presetConfig, context);
 
   // Meteor
-  const meteorResult = configureMeteor(presetConfig, context);
-  if (meteorResult.shouldReplace && meteorResult.rebuilt) {
-    presetConfig = replaceAddonKey(
-      presetConfig,
-      'meteor',
-      meteorResult.rebuilt
-    );
-  }
+  await configureMeteor(presetConfig, context);
 
   // AIOStreams
   try {
@@ -269,18 +247,7 @@ export async function buildPresetService(params: BuildPresetServiceParams) {
   }
 
   // Brazuca Torrents
-  const brazucaTorrentsResult = configureTorrentio(
-    presetConfig,
-    context,
-    'brazucatorrents'
-  );
-  if (brazucaTorrentsResult.shouldReplace && brazucaTorrentsResult.rebuilt) {
-    presetConfig = replaceAddonKey(
-      presetConfig,
-      'brazucatorrents',
-      brazucaTorrentsResult.rebuilt
-    );
-  }
+  await configureTorrentio(presetConfig, context, 'brazucatorrents');
 
   // HdHub
   configureHdHub(presetConfig, context);
@@ -294,31 +261,14 @@ export async function buildPresetService(params: BuildPresetServiceParams) {
   // Configure or remove debrid-only addons
   if (validatedDebridEntries.length > 0) {
     // Jackettio
-    const jackettioResult = configureJackettio(presetConfig, context);
-    if (jackettioResult.shouldReplace && jackettioResult.rebuilt) {
-      presetConfig = replaceAddonKey(
-        presetConfig,
-        'jackettio',
-        jackettioResult.rebuilt
-      );
-    }
+    await configureJackettio(presetConfig, context);
 
     // Sootio
     configureSootio(presetConfig, context);
 
     // StremThru Store
     try {
-      const stremthruStoreResult = await configureStremThruStore(
-        presetConfig,
-        context
-      );
-      if (stremthruStoreResult.shouldReplace && stremthruStoreResult.rebuilt) {
-        presetConfig = replaceAddonKey(
-          presetConfig,
-          'stremthrustore',
-          stremthruStoreResult.rebuilt
-        );
-      }
+      await configureStremThruStore(presetConfig, context);
     } catch (e) {
       errors.push(e instanceof Error ? e.message : String(e));
       delete presetConfig.stremthrustore;
