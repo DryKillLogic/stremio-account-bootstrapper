@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [2.27.0](https://github.com/DryKillLogic/stremio-account-bootstrapper/compare/v2.26.0...v2.27.0) (2026-12-16)
+
+### Features
+
+- added Castellanobrid to es-ES config ([747dea1](https://github.com/DryKillLogic/stremio-account-bootstrapper/commit/747dea1fc66a402ba1ccb65c6ecb3d193f6afd66))
+
+### Documentation
+
+- add AGENTS.md for coding agents ([1e5ce57](https://github.com/DryKillLogic/stremio-account-bootstrapper/commit/1e5ce57a74a427feeb898cd7b95a05ec9aade860))
+
 ## [2.26.0](https://github.com/DryKillLogic/stremio-account-bootstrapper/compare/v2.25.0...v2.26.0) (2026-10-18)
 
 ### Features
