@@ -60,6 +60,28 @@ const isLoadingNuvioProfiles = ref(false);
 const isPasswordModalVisible = ref(false);
 const generatedPassword = ref(generatePassword());
 
+const PRESETS = [
+  'minimal',
+  'standard',
+  'full',
+  'allinone',
+  'http_only',
+  'no_streams',
+  'factory'
+];
+
+const LANGUAGES = [
+  { value: 'en', flag: '🇺🇸', label: 'english' },
+  { value: 'es-MX', flag: '🇲🇽', label: 'spanish_latino' },
+  { value: 'es-ES', flag: '🇪🇸', label: 'spanish_spain' },
+  { value: 'pt-BR', flag: '🇧🇷', label: 'portuguese_brazil' },
+  { value: 'pt-PT', flag: '🇵🇹', label: 'portuguese_portugal' },
+  { value: 'fr', flag: '🇫🇷', label: 'french' },
+  { value: 'it', flag: '🇮🇹', label: 'italian' },
+  { value: 'de', flag: '🇩🇪', label: 'german' },
+  { value: 'nl', flag: '🇳🇱', label: 'dutch' }
+];
+
 const MAX_CUSTOM_ADDONS = 10;
 const MAX_DEBRID_ENTRIES = 5;
 
@@ -403,15 +425,19 @@ watch(
           {{ $t('step1_select_preset') }}
         </legend>
         <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
-          <label class="label cursor-pointer">
+          <label
+            v-for="value in PRESETS"
+            :key="value"
+            class="label cursor-pointer"
+          >
             <input
               type="radio"
-              value="minimal"
+              :value="value"
               v-model="preset"
               class="radio radio-primary"
             />
             <span class="label-text ml-2 flex items-center gap-1">
-              {{ $t('minimal') }}
+              {{ $t(value) }}
               <VTooltip
                 placement="auto"
                 :triggers="['hover', 'click', 'touch']"
@@ -423,163 +449,7 @@ watch(
                 />
                 <template #popper>
                   <div class="text-sm max-w-xs">
-                    {{ $t('preset_minimal_details') }}
-                  </div>
-                </template>
-              </VTooltip>
-            </span>
-          </label>
-          <label class="label cursor-pointer">
-            <input
-              type="radio"
-              value="standard"
-              v-model="preset"
-              class="radio radio-primary"
-            />
-            <span class="label-text ml-2 flex items-center gap-1">
-              {{ $t('standard') }}
-              <VTooltip
-                placement="auto"
-                :triggers="['hover', 'click', 'touch']"
-                :auto-hide="true"
-                @click.stop
-              >
-                <QuestionMarkCircleIcon
-                  class="h-5 w-5 text-primary shrink-0 cursor-pointer"
-                />
-                <template #popper>
-                  <div class="text-sm max-w-xs">
-                    {{ $t('preset_standard_details') }}
-                  </div>
-                </template>
-              </VTooltip>
-            </span>
-          </label>
-          <label class="label cursor-pointer">
-            <input
-              type="radio"
-              value="full"
-              v-model="preset"
-              class="radio radio-primary"
-            />
-            <span class="label-text ml-2 flex items-center gap-1">
-              {{ $t('full') }}
-              <VTooltip
-                placement="auto"
-                :triggers="['hover', 'click', 'touch']"
-                :auto-hide="true"
-                @click.stop
-              >
-                <QuestionMarkCircleIcon
-                  class="h-5 w-5 text-primary shrink-0 cursor-pointer"
-                />
-                <template #popper>
-                  <div class="text-sm max-w-xs">
-                    {{ $t('preset_full_details') }}
-                  </div>
-                </template>
-              </VTooltip>
-            </span>
-          </label>
-          <label class="label cursor-pointer">
-            <input
-              type="radio"
-              value="allinone"
-              v-model="preset"
-              class="radio radio-primary"
-            />
-            <span class="label-text ml-2 flex items-center gap-1">
-              {{ $t('allinone') }}
-              <VTooltip
-                placement="auto"
-                :triggers="['hover', 'click', 'touch']"
-                :auto-hide="true"
-                @click.stop
-              >
-                <QuestionMarkCircleIcon
-                  class="h-5 w-5 text-primary shrink-0 cursor-pointer"
-                />
-                <template #popper>
-                  <div class="text-sm max-w-xs">
-                    {{ $t('preset_allinone_details') }}
-                  </div>
-                </template>
-              </VTooltip>
-            </span>
-          </label>
-          <label class="label cursor-pointer">
-            <input
-              type="radio"
-              value="http_only"
-              v-model="preset"
-              class="radio radio-primary"
-            />
-            <span class="label-text ml-2 flex items-center gap-1">
-              {{ $t('http_only') }}
-              <VTooltip
-                placement="auto"
-                :triggers="['hover', 'click', 'touch']"
-                :auto-hide="true"
-                @click.stop
-              >
-                <QuestionMarkCircleIcon
-                  class="h-5 w-5 text-primary shrink-0 cursor-pointer"
-                />
-                <template #popper>
-                  <div class="text-sm max-w-xs">
-                    {{ $t('preset_http_only_details') }}
-                  </div>
-                </template>
-              </VTooltip>
-            </span>
-          </label>
-          <label class="label cursor-pointer">
-            <input
-              type="radio"
-              value="no_streams"
-              v-model="preset"
-              class="radio radio-primary"
-            />
-            <span class="label-text ml-2 flex items-center gap-1">
-              {{ $t('no_streams') }}
-              <VTooltip
-                placement="auto"
-                :triggers="['hover', 'click', 'touch']"
-                :auto-hide="true"
-                @click.stop
-              >
-                <QuestionMarkCircleIcon
-                  class="h-5 w-5 text-primary shrink-0 cursor-pointer"
-                />
-                <template #popper>
-                  <div class="text-sm max-w-xs">
-                    {{ $t('preset_no_streams_details') }}
-                  </div>
-                </template>
-              </VTooltip>
-            </span>
-          </label>
-          <label class="label cursor-pointer">
-            <input
-              type="radio"
-              value="factory"
-              v-model="preset"
-              class="radio radio-primary"
-            />
-            <span class="label-text ml-2 flex items-center gap-1">
-              {{ $t('factory') }}
-              <VTooltip
-                placement="auto"
-                :triggers="['hover', 'click', 'touch']"
-                :auto-hide="true"
-                @click.stop
-              >
-                <QuestionMarkCircleIcon
-                  class="h-5 w-5 text-primary shrink-0 cursor-pointer"
-                />
-                <template #popper>
-                  <div class="text-sm max-w-xs">
-                    {{ $t('preset_factory_details') }}
+                    {{ $t(`preset_${value}_details`) }}
                   </div>
                 </template>
               </VTooltip>
@@ -594,90 +464,20 @@ watch(
           {{ $t('step2_select_language') }}
         </legend>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">
-          <label class="label cursor-pointer">
+          <label
+            v-for="lang in LANGUAGES"
+            :key="lang.value"
+            class="label cursor-pointer"
+          >
             <input
               type="radio"
-              value="en"
-              v-model="language"
-              class="radio radio-primary"
-            />
-            <span class="label-text ml-2">🇺🇸 {{ $t('english') }}</span>
-          </label>
-          <label class="label cursor-pointer">
-            <input
-              type="radio"
-              value="es-MX"
-              v-model="language"
-              class="radio radio-primary"
-            />
-            <span class="label-text ml-2">🇲🇽 {{ $t('spanish_latino') }}</span>
-          </label>
-          <label class="label cursor-pointer">
-            <input
-              type="radio"
-              value="es-ES"
-              v-model="language"
-              class="radio radio-primary"
-            />
-            <span class="label-text ml-2">🇪🇸 {{ $t('spanish_spain') }}</span>
-          </label>
-          <label class="label cursor-pointer">
-            <input
-              type="radio"
-              value="pt-BR"
+              :value="lang.value"
               v-model="language"
               class="radio radio-primary"
             />
             <span class="label-text ml-2"
-              >🇧🇷 {{ $t('portuguese_brazil') }}</span
+              >{{ lang.flag }} {{ $t(lang.label) }}</span
             >
-          </label>
-          <label class="label cursor-pointer">
-            <input
-              type="radio"
-              value="pt-PT"
-              v-model="language"
-              class="radio radio-primary"
-            />
-            <span class="label-text ml-2"
-              >🇵🇹 {{ $t('portuguese_portugal') }}</span
-            >
-          </label>
-          <label class="label cursor-pointer">
-            <input
-              type="radio"
-              value="fr"
-              v-model="language"
-              class="radio radio-primary"
-            />
-            <span class="label-text ml-2">🇫🇷 {{ $t('french') }}</span>
-          </label>
-          <label class="label cursor-pointer">
-            <input
-              type="radio"
-              value="it"
-              v-model="language"
-              class="radio radio-primary"
-            />
-            <span class="label-text ml-2">🇮🇹 {{ $t('italian') }}</span>
-          </label>
-          <label class="label cursor-pointer">
-            <input
-              type="radio"
-              value="de"
-              v-model="language"
-              class="radio radio-primary"
-            />
-            <span class="label-text ml-2">🇩🇪 {{ $t('german') }}</span>
-          </label>
-          <label class="label cursor-pointer">
-            <input
-              type="radio"
-              value="nl"
-              v-model="language"
-              class="radio radio-primary"
-            />
-            <span class="label-text ml-2">🇳🇱 {{ $t('dutch') }}</span>
           </label>
         </div>
       </fieldset>
