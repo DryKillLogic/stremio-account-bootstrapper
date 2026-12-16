@@ -195,14 +195,14 @@
           "version": "0.0.15",
           "name": "Torrentio",
           "contactEmail": null,
-          "description": "Provides torrent streams from scraped torrent providers. Currently supports YTS(+), EZTV(+), RARBG(+), 1337x(+), ThePirateBay(+), KickassTorrents(+), TorrentGalaxy(+), MagnetDL(+), HorribleSubs(+), NyaaSi(+), TokyoTosho(+), AniDex(+), Rutor(+), Rutracker(+), Comando(+), BluDV(+), Torrent9(+), ilCorSaRoNeRo(+), MejorTorrent(+), Wolfmax4k(+), Cinecalidad(+), BestTorrents(+). To configure providers, RealDebrid/Premiumize/AllDebrid/DebridLink/EasyDebrid/Offcloud/TorBox/Put.io support and other settings visit https://torrentio.strem.fun",
+          "description": "Provides torrent streams from scraped torrent providers. Currently supports YTS(+), EZTV(+), RARBG(+), 1337x(+), EXT(-), ThePirateBay(+), KickassTorrents(+), TorrentGalaxy(+), UIndex(-), Knaben(-), MagnetDL(+), HorribleSubs(+), NyaaSi(+), AnimeTosho(-), TokyoTosho(+), AniDex(+), nekoBT(-), Rutor(-), Rutracker(-), Comando(-), BluDV(-), MicoLeaoDublado(-), Torrent9(-), ilCorSaRoNeRo(-), MejorTorrent(-), Wolfmax4k(-), Cinecalidad(-), BestTorrents(-). To configure providers, RealDebrid/Premiumize/AllDebrid/DebridLink/EasyDebrid/Offcloud/TorBox/Put.io/HighWay support and other settings visit https://torrentio.strem.fun",
           "logo": "https://torrentio.strem.fun/images/logo_v1.png",
           "background": "https://torrentio.strem.fun/images/background_v1.jpg",
           "types": ["movie", "series", "anime", "other"],
           "resources": [
             {
               "name": "stream",
-              "types": ["movie", "series"],
+              "types": ["movie", "series", "anime"],
               "idPrefixes": ["tt", "kitsu"]
             }
           ],
@@ -225,7 +225,7 @@
         "transportUrl": "https://comet.feels.legal/eyJtYXhSZXN1bHRzUGVyUmVzb2x1dGlvbiI6MTAsIm1heFNpemUiOjAsImNhY2hlZE9ubHkiOmZhbHNlLCJyZW1vdmVUcmFzaCI6dHJ1ZSwicmVzdWx0Rm9ybWF0IjpbImFsbCJdLCJkZWJyaWRTZXJ2aWNlIjoidG9ycmVudCIsImRlYnJpZEFwaUtleSI6IiIsImRlYnJpZFN0cmVhbVByb3h5UGFzc3dvcmQiOiIiLCJsYW5ndWFnZXMiOnsiZXhjbHVkZSI6W10sInByZWZlcnJlZCI6WyJlbiJdfSwicmVzb2x1dGlvbnMiOnsicjI0MHAiOmZhbHNlLCJyMzYwcCI6ZmFsc2UsInVua25vd24iOmZhbHNlfSwib3B0aW9ucyI6eyJyZW1vdmVfcmFua3NfdW5kZXIiOi0xMDAwMDAwMDAwMCwiYWxsb3dfZW5nbGlzaF9pbl9sYW5ndWFnZXMiOmZhbHNlLCJyZW1vdmVfdW5rbm93bl9sYW5ndWFnZXMiOmZhbHNlfX0=/manifest.json",
         "transportName": "",
         "manifest": {
-          "id": "stremio.comet.fast.AeYg",
+          "id": "stremio.comet.fast",
           "description": "Stremio's fastest torrent/debrid search add-on.",
           "version": "2.0.0",
           "catalogs": [],
@@ -287,7 +287,7 @@
           "version": "1.7.0",
           "name": "Jackettio",
           "description": "Stremio addon that resolve streams using Jackett and Debrid. It seamlessly integrates with private trackers.",
-          "icon": "https://jackettio.elfhosted.com/icon",
+          "icon": "https://docs.elfhosted.com/images/logo.png",
           "resources": ["stream"],
           "types": ["movie", "series"],
           "idPrefixes": ["tt"],
@@ -303,7 +303,7 @@
           "id": "com.torrentsdb.addon",
           "version": "1.0.0",
           "name": "TorrentsDB",
-          "description": "Provides torrent streams from scraped torrent providers. Currently supports YTS(+), EZTV(+), 1337x(+), TorrentCSV(+), 1lou(-), Nyaa(+), Sk-CzTorrent(-), 1TamilBlasters(-), LimeTorrent(+), 1TamilMV(-), RARGB(+), Knaben(+), ThePirateBay(+), KickassTorrents(+), AnimeTosho(+), ExtremlymTorrents(-), YggTorrent(-), TokyoTosho(+), Rutor(-), Rutracker(-), Torrent9(-), ilCorSaRoNeRo(-), Manual(+) and RealDebrid enabled. To configure providers, Premiumize/EasyDebrid/Debrider/AllDebrid/RealDebrid/DebridLink/Offcloud/TorBox/Put.io support and other settings visit https://torrentsdb.com",
+          "description": "Provides torrent streams from scraped torrent providers. Currently supports YTS(+), EZTV(+), 1337x(+), TorrentCSV(+), 1lou(-), Nyaa(+), Sk-CzTorrent(-), 1TamilBlasters(-), LimeTorrent(+), 1TamilMV(-), RARGB(+), Knaben(+), ThePirateBay(+), KickassTorrents(+), AnimeTosho(+), ExtremlymTorrents(-), YggTorrent(-), TokyoTosho(+), Rutor(-), Rutracker(-), Torrent9(-), ilCorSaRoNeRo(-), Manual(+). To configure providers, Debrider/EasyDebrid/Premiumize/AllDebrid/RealDebrid/DebridLink/Offcloud/TorBox/Put.io support and other settings visit https://torrentsdb.com",
           "resources": [
             {
               "name": "stream",
@@ -316,21 +316,22 @@
           "behaviorHints": {
             "configurable": true,
             "configurationRequired": false
-          }
+          },
+          "catalogs": []
         }
       },
       "stremthrutorz": {
         "transportUrl": "https://stremthrufortheweebs.midnightignite.me/stremio/torz/eyJzdG9yZXMiOlt7ImMiOiJwMnAiLCJ0IjoiIn1dfQ==/manifest.json",
         "manifest": {
-          "id": "com.stremthru.torz",
+          "id": "me.midnightignite.stremthrufortheweebs.torz",
           "name": "StremThru Torz",
-          "description": "Stremio Addon to access crowdsourced Torz",
-          "version": "0.96.9",
+          "description": "Stremio Addon to access crowdsourced Torz — P2P",
+          "version": "0.106.0",
           "resources": [
             {
               "name": "stream",
-              "types": ["movie", "series"],
-              "idPrefixes": ["tt"]
+              "types": ["movie", "series", "anime"],
+              "idPrefixes": ["tt", "kitsu:", "mal:"]
             }
           ],
           "types": [],
@@ -349,7 +350,7 @@
           "name": "Sootio",
           "description": "Your ultimate debrid companion. Sootio intelligently searches your debrid services for cached torrents, using a smart, tiered scoring system to prioritize the highest quality streams first.",
           "background": "https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?q=80&w=2071&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-          "logo": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='grad' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%2364ffda;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%2300A7B5;stop-opacity:1' /%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23grad)' d='M50,5 C74.85,5 95,25.15 95,50 C95,74.85 74.85,95 50,95 C35,95 22.33,87.6 15,76 C25,85 40,85 50,80 C60,75 65,65 65,50 C65,35 55,25 40,25 C25,25 15,40 15,50 C15,55 16,60 18,64 C8.5,58 5,45 5,50 C5,25.15 25.15,5 50,5 Z'/%3E%3C/svg%3E",
+          "logo": "https://raw.githubusercontent.com/sooti/sootio-stremio-addon/main/assets/logo.png",
           "catalogs": [
             {
               "id": "SKIP_CATALOG",
@@ -399,19 +400,19 @@
             "configurationRequired": false
           },
           "catalogs": [],
-          "description": "High-performance streaming addon with debrid support",
+          "description": "Conservative, franchise-aware torrent matching.",
           "id": "community.meteor",
-          "idPrefixes": ["tt", "kitsu"],
-          "logo": "https://meteorfortheweebs.midnightignite.me/static/icon.png",
+          "idPrefixes": ["tt", "kitsu", "anilist", "mal", "anidb", "tvdb"],
+          "logo": "https://meteorfortheweebs.midnightignite.me/logo.png?v=d9038f75b2f216b7",
           "name": "Meteor",
           "resources": [
             {
-              "idPrefixes": ["tt", "kitsu"],
               "name": "stream",
-              "types": ["movie", "series"]
+              "types": ["movie", "series", "anime"],
+              "idPrefixes": ["tt", "kitsu", "anilist", "mal", "anidb", "tvdb"]
             }
           ],
-          "types": ["movie", "series"],
+          "types": ["movie", "series", "anime"],
           "version": "1.0.0"
         }
       },
@@ -440,9 +441,9 @@
         "transportUrl": "https://87d6a6ef6b58-webstreamrmbg.baby-beamup.club/%7B%22multi%22%3A%22on%22%2C%22mediaFlowProxyUrl%22%3A%22%22%2C%22mediaFlowProxyPassword%22%3A%22%22%7D/manifest.json",
         "manifest": {
           "id": "webstreamr-mbg",
-          "version": "0.70.1",
+          "version": "0.73.2",
           "name": "WebStreamrMBG",
-          "description": "Provides HTTP URLs from streaming websites. Configure add-on for additional languages. Add MediaFlow proxy for more URLs.\n\nSupported languages: Albanian, German, Castilian Spanish, French, Gujarati, Hindi, Italian, Malayalam, Latin American Spanish, Punjabi, Tamil, Telugu\n\nSupported sources: 4KHDHub, CineHDPlus, Cuevana, Einschalten, Eurostreaming, Filmpalast, Frembed, FrenchCloud, HDHub4u, HomeCine, KinoGer, Kokoshka, MegaKino, MeineCloud, MostraGuarda, Movix, RgShows, StreamKiste, VerHdLink, VidSrc, VixSrc\n\nSupported extractors: DoodStream, Dropload, Fastream, FileLions, FileMoon, Fsst, HubCloud, HubDrive, KinoGer, LuluStream, Mixdrop, RgShows, SaveFiles, StreamEmbed, Streamtape, SuperVideo, Uqload, Vidora, VidSrc, VixSrc, VOE, YouTube, External",
+          "description": "Provides HTTP URLs from streaming websites. Configure add-on for additional languages. Add MediaFlow proxy for more URLs.\n\nSupported languages: Albanian, German, Castilian Spanish, French, Gujarati, Hindi, Italian, Malayalam, Latin American Spanish, Punjabi, Tamil, Telugu\n\nSupported sources: 4KHDHub, CineHDPlus, Cuevana, Einschalten, Eurostreaming, Filmpalast, Frembed, FrenchCloud, HDHub4u, HomeCine, KinoGer, Kokoshka, MegaKino, MeineCloud, MostraGuarda, MovieBox, Movix, VerHdLink, VidSrc, VidZee, VixSrc\n\nSupported extractors: DoodStream, Dropload, Fastream, FileLions, FileMoon, Fsst, HUBLinks, HDStream4U, HubCloud, KinoGer, LuluStream, Mixdrop, MovieBox, SaveFiles, StreamEmbed, Streamtape, SuperVideo, Uqload, Vidara, Vidsonic, VidZee, VidSrc, VixSrc, VOE, YouTube, External",
           "resources": ["stream"],
           "types": ["movie", "series"],
           "catalogs": [],
@@ -457,7 +458,8 @@
             {
               "key": "multi",
               "type": "checkbox",
-              "title": "Multi 🌐 (4KHDHub, HDHub4u, RgShows, VidSrc, VixSrc)"
+              "title": "Multi 🌐 (4KHDHub, HDHub4u, MovieBox, VidSrc, VidZee, VixSrc)",
+              "default": "checked"
             },
             {
               "key": "al",
@@ -467,7 +469,7 @@
             {
               "key": "de",
               "type": "checkbox",
-              "title": "German 🇩🇪 (Einschalten, Filmpalast, KinoGer, MegaKino, MeineCloud, StreamKiste)"
+              "title": "German 🇩🇪 (Einschalten, Filmpalast, KinoGer, MegaKino, MeineCloud)"
             },
             {
               "key": "es",
@@ -492,7 +494,7 @@
             {
               "key": "it",
               "type": "checkbox",
-              "title": "Italian 🇮🇹 (Eurostreaming, MostraGuarda, VixSrc)"
+              "title": "Italian 🇮🇹 (Eurostreaming, MostraGuarda)"
             },
             {
               "key": "ml",
@@ -622,14 +624,19 @@
               "title": "Disable extractor Fsst"
             },
             {
-              "key": "disableExtractor_hubcloud",
+              "key": "disableExtractor_hblinks",
               "type": "checkbox",
-              "title": "Disable extractor HubCloud"
+              "title": "Disable extractor HUBLinks"
             },
             {
-              "key": "disableExtractor_hubdrive",
+              "key": "disableExtractor_hdstream4u",
               "type": "checkbox",
-              "title": "Disable extractor HubDrive"
+              "title": "Disable extractor HDStream4U"
+            },
+            {
+              "key": "disableExtractor_hub",
+              "type": "checkbox",
+              "title": "Disable extractor HubCloud"
             },
             {
               "key": "disableExtractor_kinoger",
@@ -647,9 +654,9 @@
               "title": "Disable extractor Mixdrop"
             },
             {
-              "key": "disableExtractor_rgshows",
+              "key": "disableExtractor_moviebox",
               "type": "checkbox",
-              "title": "Disable extractor RgShows"
+              "title": "Disable extractor MovieBox"
             },
             {
               "key": "disableExtractor_savefiles",
@@ -677,9 +684,19 @@
               "title": "Disable extractor Uqload"
             },
             {
-              "key": "disableExtractor_vidora",
+              "key": "disableExtractor_vidara",
               "type": "checkbox",
-              "title": "Disable extractor Vidora"
+              "title": "Disable extractor Vidara"
+            },
+            {
+              "key": "disableExtractor_vidsonic",
+              "type": "checkbox",
+              "title": "Disable extractor Vidsonic"
+            },
+            {
+              "key": "disableExtractor_vidzee",
+              "type": "checkbox",
+              "title": "Disable extractor VidZee"
             },
             {
               "key": "disableExtractor_vidsrc",
@@ -712,11 +729,11 @@
         "transportUrl": "https://hdhub.thevolecitor.qzz.io/eyJ0b3Jib3giOiJ1bnNldCIsInF1YWxpdGllcyI6IjIxNjBwLDEwODBwLDcyMHAsNDgwcCIsInNvcnQiOiJkZXNjIn0/manifest.json",
         "manifest": {
           "id": "com.stremio.HdHub",
-          "version": "1.0.5",
+          "version": "1.0.7",
           "name": "HdHub",
           "description": "Watch movies and series from HdHub.",
-          "resources": ["stream"],
-          "types": ["movie", "series"],
+          "resources": ["stream", "catalog"],
+          "types": ["movie", "series", "HdHub"],
           "idPrefixes": ["tt", "tmdb:", "kitsu:"],
           "catalogs": [],
           "behaviorHints": {
@@ -726,8 +743,8 @@
             "issuer": "https://stremio-addons.net",
             "signature": "eyJhbGciOiJkaXIiLCJlbmMiOiJBMTI4Q0JDLUhTMjU2In0..pRjXITzp0VTRiydLSk2Svg.heGdaIAaYKzvtMyRt-BoHjuOSjeaohT_ex2n652SFyMAGR8ZYNFawFBK5PwW5tzLhresK1uCbCmQ6NHxGnus4UdT1q5akDzW5TKP1tQgs3l6Vq2VelHXpG8j_F44n_0B.W4Hup7qve9NfY5pNR9WvbA"
           },
-          "logo": "http://hdhub.thevolecitor.qzz.io/logo.png",
-          "background": "http://hdhub.thevolecitor.qzz.io/logo.png"
+          "logo": "https://hdhub.thevolecitor.qzz.io/logo.png",
+          "background": "https://hdhub.thevolecitor.qzz.io/logo.png"
         }
       },
       "streailer": {
@@ -773,6 +790,13 @@
               "required": true
             },
             {
+              "key": "playerTarget",
+              "type": "select",
+              "title": "Player Target / Modalità Riproduzione",
+              "options": ["internal", "youtube", "smarttube", "tizentube"],
+              "default": "internal"
+            },
+            {
               "key": "externalLink",
               "type": "checkbox",
               "title": "External Link"
@@ -799,14 +823,14 @@
         "transportName": "",
         "manifest": {
           "id": "com.subsense.nepiraw",
-          "version": "2.3.4",
+          "version": "2.4.3",
           "name": "SubSense",
-          "description": "Get subtitles from multiple sources.",
+          "description": "Get subtitles in English from multiple sources.",
           "logo": "https://i.imgur.com/FaDbQAp.png",
           "background": "https://images.unsplash.com/photo-1570284613060-766c33850e00?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
           "resources": ["subtitles"],
           "types": ["movie", "series", "subtitles"],
-          "idPrefixes": ["tt"],
+          "idPrefixes": ["tt", "kitsu"],
           "catalogs": [],
           "behaviorHints": {
             "configurable": true
@@ -1063,6 +1087,7 @@
               "type": "movie",
               "id": "year",
               "genres": [
+                "2026",
                 "2025",
                 "2024",
                 "2023",
@@ -1174,6 +1199,7 @@
                 {
                   "name": "genre",
                   "options": [
+                    "2026",
                     "2025",
                     "2024",
                     "2023",
@@ -1295,6 +1321,7 @@
               "type": "series",
               "id": "year",
               "genres": [
+                "2026",
                 "2025",
                 "2024",
                 "2023",
@@ -1366,6 +1393,7 @@
                 {
                   "name": "genre",
                   "options": [
+                    "2026",
                     "2025",
                     "2024",
                     "2023",
@@ -1907,8 +1935,8 @@
       "cometa": {
         "transportUrl": "https://cometa.stremx.net/eyJtYXhSZXN1bHRzUGVyUmVzb2x1dGlvbiI6MTAsIm1heFNpemUiOjAsImNhY2hlZE9ubHkiOmZhbHNlLCJyZW1vdmVUcmFzaCI6dHJ1ZSwicmVzdWx0Rm9ybWF0IjpbImFsbCJdLCJkZWJyaWRTZXJ2aWNlIjoidG9ycmVudCIsImRlYnJpZEFwaUtleSI6IiIsImRlYnJpZFN0cmVhbVByb3h5UGFzc3dvcmQiOiIiLCJsYW5ndWFnZXMiOnsiZXhjbHVkZSI6W10sInByZWZlcnJlZCI6WyJsYSJdfSwicmVzb2x1dGlvbnMiOnsicjI0MHAiOmZhbHNlLCJyMzYwcCI6ZmFsc2UsInVua25vd24iOmZhbHNlfSwib3B0aW9ucyI6eyJyZW1vdmVfcmFua3NfdW5kZXIiOi0xMDAwMDAwMDAwMCwiYWxsb3dfZW5nbGlzaF9pbl9sYW5ndWFnZXMiOmZhbHNlLCJyZW1vdmVfdW5rbm93bl9sYW5ndWFnZXMiOmZhbHNlfX0=/manifest.json",
         "manifest": {
-          "id": "stremio.comet.fast",
-          "description": "Stremio's fastest torrent/debrid search add-on.",
+          "id": "stremio.cometa.fast",
+          "description": "Instancia de Comet optimizada para contenido en español e idioma original.",
           "version": "2.0.0",
           "catalogs": [],
           "resources": [
@@ -1939,30 +1967,16 @@
             "catalog",
             {
               "name": "meta",
-              "types": [
-                "movie",
-                "series"
-              ],
-              "idPrefixes": [
-                "lbcolec-"
-              ]
+              "types": ["movie", "series"],
+              "idPrefixes": ["lbcolec-"]
             },
             {
               "name": "stream",
-              "types": [
-                "movie",
-                "series"
-              ],
-              "idPrefixes": [
-                "tt",
-                "lbcolec-"
-              ]
+              "types": ["movie", "series"],
+              "idPrefixes": ["tt", "lbcolec-"]
             }
           ],
-          "types": [
-            "movie",
-            "series"
-          ],
+          "types": ["movie", "series"],
           "catalogs": [
             {
               "id": "latinobrid_movies",
@@ -2041,7 +2055,6 @@
               "key": "service",
               "type": "text",
               "title": "Debrid Service",
-              "default": "torbox",
               "required": true
             },
             {
@@ -2052,11 +2065,12 @@
             }
           ],
           "behaviorHints": {},
-          "idPrefixes": [
-            "tt",
-            "lbcolec-"
-          ],
-          "logo": "https://latinobrid.stremx.net/logo.png"
+          "idPrefixes": ["tt", "lbcolec-"],
+          "logo": "https://latinobrid.stremx.net/brand/icon-256.png",
+          "stremioAddonsConfig": {
+            "issuer": "https://stremio-addons.net",
+            "signature": "eyJhbGciOiJkaXIiLCJlbmMiOiJBMTI4Q0JDLUhTMjU2In0..385mAM7vVtUPKp9hiN4sDQ.e9qfFT26OrqH1hfkZ1D_PbVPDIDZz4MiUfW6Z4WAyvrO0-Jff06Ppy--Pa_WfE0q1cLAsjG5jIBsVPh5BLNBTdU6kuUvNWH1Va7x1Ft-Iq7jp4XN1rnpo7ZVfVkDZnYL.hHyQ-kmSpcxaEzegCgawrw"
+          }
         }
       },
       "jackettio": {
@@ -2091,8 +2105,8 @@
       "cometa": {
         "transportUrl": "https://cometa.stremx.net/eyJtYXhSZXN1bHRzUGVyUmVzb2x1dGlvbiI6MTAsIm1heFNpemUiOjAsImNhY2hlZE9ubHkiOmZhbHNlLCJyZW1vdmVUcmFzaCI6dHJ1ZSwicmVzdWx0Rm9ybWF0IjpbImFsbCJdLCJkZWJyaWRTZXJ2aWNlIjoidG9ycmVudCIsImRlYnJpZEFwaUtleSI6IiIsImRlYnJpZFN0cmVhbVByb3h5UGFzc3dvcmQiOiIiLCJsYW5ndWFnZXMiOnsiZXhjbHVkZSI6W10sInByZWZlcnJlZCI6WyJlcyJdfSwicmVzb2x1dGlvbnMiOnsicjI0MHAiOmZhbHNlLCJyMzYwcCI6ZmFsc2UsInVua25vd24iOmZhbHNlfSwib3B0aW9ucyI6eyJyZW1vdmVfcmFua3NfdW5kZXIiOi0xMDAwMDAwMDAwMCwiYWxsb3dfZW5nbGlzaF9pbl9sYW5ndWFnZXMiOmZhbHNlLCJyZW1vdmVfdW5rbm93bl9sYW5ndWFnZXMiOmZhbHNlfX0=/manifest.json",
         "manifest": {
-          "id": "stremio.comet.fast",
-          "description": "Stremio's fastest torrent/debrid search add-on.",
+          "id": "stremio.cometa.fast",
+          "description": "Instancia de Comet optimizada para contenido en español e idioma original.",
           "version": "2.0.0",
           "catalogs": [],
           "resources": [
@@ -2123,30 +2137,16 @@
             "catalog",
             {
               "name": "meta",
-              "types": [
-                "movie",
-                "series"
-              ],
-              "idPrefixes": [
-                "lbcolec-"
-              ]
+              "types": ["movie", "series"],
+              "idPrefixes": ["lbcolec-"]
             },
             {
               "name": "stream",
-              "types": [
-                "movie",
-                "series"
-              ],
-              "idPrefixes": [
-                "tt",
-                "lbcolec-"
-              ]
+              "types": ["movie", "series"],
+              "idPrefixes": ["tt", "lbcolec-"]
             }
           ],
-          "types": [
-            "movie",
-            "series"
-          ],
+          "types": ["movie", "series"],
           "catalogs": [
             {
               "id": "latinobrid_movies",
@@ -2225,7 +2225,6 @@
               "key": "service",
               "type": "text",
               "title": "Debrid Service",
-              "default": "torbox",
               "required": true
             },
             {
@@ -2236,11 +2235,12 @@
             }
           ],
           "behaviorHints": {},
-          "idPrefixes": [
-            "tt",
-            "lbcolec-"
-          ],
-          "logo": "https://castellanobrid.stremx.net/brand/icon-256.png"
+          "idPrefixes": ["tt", "lbcolec-"],
+          "logo": "https://castellanobrid.stremx.net/brand/icon-256.png",
+          "stremioAddonsConfig": {
+            "issuer": "https://stremio-addons.net",
+            "signature": "eyJhbGciOiJkaXIiLCJlbmMiOiJBMTI4Q0JDLUhTMjU2In0..385mAM7vVtUPKp9hiN4sDQ.e9qfFT26OrqH1hfkZ1D_PbVPDIDZz4MiUfW6Z4WAyvrO0-Jff06Ppy--Pa_WfE0q1cLAsjG5jIBsVPh5BLNBTdU6kuUvNWH1Va7x1Ft-Iq7jp4XN1rnpo7ZVfVkDZnYL.hHyQ-kmSpcxaEzegCgawrw"
+          }
         }
       },
       "jackettio": {
@@ -2256,9 +2256,9 @@
         "transportUrl": "https://addon.peerflix.mov/language=es,en%7Cqualityfilter=threed,unknown,screener,vhs,sd{{it.no4k}}{{it.transportUrl}}%7Csort=quality-desc,language-desc{{it.sort}}/manifest.json",
         "manifest": {
           "id": "com.keopps.peerflix",
-          "version": "2.7.4",
+          "version": "2.33.0",
           "name": "Peerflix",
-          "description": "Peerflix proporciona los mejores enlaces en español e inglés de películas y series de TV en Stremio.Para configurar proveedores de chache, RealDebrid/Premiumize/AllDebrid/DebridLink/Offcloud/Put.io/Torbox visita https://addon.peerflix.mov/configure",
+          "description": "Peerflix proporciona los mejores enlaces en español e inglés de películas y series de TV en Stremio.Para configurar proveedores de caché, RealDebrid/Premiumize/AllDebrid/DebridLink/Offcloud/Put.io/Torbox visita https://addon.peerflix.mov/configure",
           "catalogs": [],
           "resources": [
             {
@@ -2932,6 +2932,18 @@
               },
               {
                 "name": "skip"
+              }
+            ]
+          },
+          {
+            "id": "kitsu-anime-last-videos",
+            "name": "Last videos",
+            "type": "series",
+            "extra": [
+              {
+                "name": "lastVideosIds",
+                "isRequired": true,
+                "optionsLimit": 20
               }
             ]
           }
