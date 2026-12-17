@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue';
 import { useI18n } from 'vue-i18n';
+import PresetStep from './PresetStep.vue';
+import LanguageStep from './LanguageStep.vue';
 import DebridServicesStep from './DebridServicesStep.vue';
 import AdditionalAddonsStep from './AdditionalAddonsStep.vue';
 import OptionsStep from './OptionsStep.vue';
@@ -9,24 +11,18 @@ import CustomizeAddonsStep from './CustomizeAddonsStep.vue';
 import EditManifestModal from './EditManifestModal.vue';
 import PasswordModal from './PasswordModal.vue';
 import CustomAddonsStep from './CustomAddonsStep.vue';
-import { QuestionMarkCircleIcon } from '@heroicons/vue/24/outline';
 import { addNotification } from '../composables/useNotifications';
 import { useAnalytics } from '../composables/useAnalytics';
 import { useNuvioProfiles } from '../composables/useNuvioProfiles';
-import { isValidApiKey } from '../utils/debrid.ts';
+import { useDebridEntries } from '../composables/useDebridEntries';
 import type { Platform } from '../api/platformApi';
 import {
   buildPresetService,
   loadPresetService
 } from '../services/presetService.ts';
 import { generatePassword } from '../utils/password.ts';
-import type {
-  AddonEntry,
-  AddonManifest,
-  DebridFormEntry
-} from '../types/addon';
+import type { AddonEntry, AddonManifest } from '../types/addon';
 import type { AdvancedOptions, DebridEntry } from '../services/addons/types';
-import { Tooltip as VTooltip } from 'floating-vue';
 import 'floating-vue/dist/style.css';
 
 const { t } = useI18n();
@@ -57,88 +53,25 @@ const isSyncAddons = ref(false);
 const language = ref('en');
 const preset = ref('standard');
 
-const debridEntries = ref<DebridFormEntry[]>([{ service: '', key: '' }]);
-const easynewsEntry = ref({ username: '', password: '' });
+const {
+  entries: debridEntries,
+  easynews: easynewsEntry,
+  canAdd: canAddDebridEntry,
+  isValid: isDebridApiKeyValid,
+  hasSelected: hasDebridSelected,
+  add: addDebridEntry,
+  remove: removeDebridEntry,
+  resetKey: resetEntryKey
+} = useDebridEntries(() => preset.value);
 let collections: unknown[] = [];
 
 const isPasswordModalVisible = ref(false);
 const generatedPassword = ref(generatePassword());
 
-const PRESETS = [
-  'minimal',
-  'standard',
-  'full',
-  'allinone',
-  'http_only',
-  'no_streams',
-  'factory'
-];
-
-const LANGUAGES = [
-  { value: 'en', flag: '🇺🇸', label: 'english' },
-  { value: 'es-MX', flag: '🇲🇽', label: 'spanish_latino' },
-  { value: 'es-ES', flag: '🇪🇸', label: 'spanish_spain' },
-  { value: 'pt-BR', flag: '🇧🇷', label: 'portuguese_brazil' },
-  { value: 'pt-PT', flag: '🇵🇹', label: 'portuguese_portugal' },
-  { value: 'fr', flag: '🇫🇷', label: 'french' },
-  { value: 'it', flag: '🇮🇹', label: 'italian' },
-  { value: 'de', flag: '🇩🇪', label: 'german' },
-  { value: 'nl', flag: '🇳🇱', label: 'dutch' }
-];
-
 const MAX_CUSTOM_ADDONS = 10;
-const MAX_DEBRID_ENTRIES = 5;
 
 const canAddCustom = computed(
   () => customAddons.value.length < MAX_CUSTOM_ADDONS
-);
-
-const canAddDebridEntry = computed(() => {
-  if (debridEntries.value.length >= MAX_DEBRID_ENTRIES) return false;
-  const last = debridEntries.value[debridEntries.value.length - 1];
-  if (!last) return false;
-  if (!last.service) return false;
-  if (last.service === 'easynews') {
-    return !!(easynewsEntry.value.username && easynewsEntry.value.password);
-  }
-  if (!last.key) return false;
-  if (
-    last.service === 'offcloud' &&
-    preset.value === 'allinone' &&
-    (!last.username || !last.password)
-  ) {
-    return false;
-  }
-  return isValidApiKey(last.service, last.key);
-});
-
-const isDebridApiKeyValid = computed(() => {
-  if (
-    !debridEntries.value.some((e) => e.service) &&
-    !easynewsEntry.value.username
-  )
-    return false;
-  return (
-    debridEntries.value
-      .filter((e) => e.service && e.service !== 'easynews')
-      .every((e) => {
-        if (!e.key || !isValidApiKey(e.service, e.key)) return false;
-        if (
-          e.service === 'offcloud' &&
-          preset.value === 'allinone' &&
-          (!e.username || !e.password)
-        ) {
-          return false;
-        }
-        return true;
-      }) &&
-    (!easynewsEntry.value.username ||
-      !!(easynewsEntry.value.username && easynewsEntry.value.password))
-  );
-});
-
-const hasDebridSelected = computed(() =>
-  debridEntries.value.some((e) => e.service)
 );
 
 const isEditModalVisible = ref(false);
@@ -296,25 +229,6 @@ function saveManifestEdit(updatedManifest: AddonManifest) {
   }
 }
 
-function addDebridEntry() {
-  if (!canAddDebridEntry.value) return;
-  if (debridEntries.value.length >= MAX_DEBRID_ENTRIES) return;
-  debridEntries.value.push({ service: '', key: '' });
-}
-
-function removeDebridEntry(idx: number) {
-  if (debridEntries.value.length === 1) return;
-  debridEntries.value.splice(idx, 1);
-}
-
-function resetEntryKey(idx: number) {
-  const entry = debridEntries.value[idx];
-  if (!entry) return;
-  entry.key = '';
-  entry.password = '';
-  entry.username = '';
-}
-
 const {
   profiles: nuvioProfiles,
   selectedProfileId: selectedNuvioProfileId,
@@ -335,67 +249,10 @@ const {
 
     <form class="space-y-4" onsubmit="return false;">
       <!-- Step 1: Select Preset -->
-      <fieldset class="bg-base-100 p-6 rounded-lg border border-base-300">
-        <legend class="text-sm">
-          {{ $t('step1_select_preset') }}
-        </legend>
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
-          <label
-            v-for="value in PRESETS"
-            :key="value"
-            class="label cursor-pointer"
-          >
-            <input
-              type="radio"
-              :value="value"
-              v-model="preset"
-              class="radio radio-primary"
-            />
-            <span class="label-text ml-2 flex items-center gap-1">
-              {{ $t(value) }}
-              <VTooltip
-                placement="auto"
-                :triggers="['hover', 'click', 'touch']"
-                :auto-hide="true"
-                @click.stop
-              >
-                <QuestionMarkCircleIcon
-                  class="h-5 w-5 text-primary shrink-0 cursor-pointer"
-                />
-                <template #popper>
-                  <div class="text-sm max-w-xs">
-                    {{ $t(`preset_${value}_details`) }}
-                  </div>
-                </template>
-              </VTooltip>
-            </span>
-          </label>
-        </div>
-      </fieldset>
+      <PresetStep v-model="preset" />
 
       <!-- Step 2: Select Language -->
-      <fieldset class="bg-base-100 p-6 rounded-lg border border-base-300">
-        <legend class="text-sm">
-          {{ $t('step2_select_language') }}
-        </legend>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">
-          <label
-            v-for="lang in LANGUAGES"
-            :key="lang.value"
-            class="label cursor-pointer"
-          >
-            <input
-              type="radio"
-              :value="lang.value"
-              v-model="language"
-              class="radio radio-primary"
-            />
-            <span class="label-text ml-2"
-              >{{ lang.flag }} {{ $t(lang.label) }}</span
-            >
-          </label>
-        </div>
-      </fieldset>
+      <LanguageStep v-model="language" />
 
       <!-- Step 3: Debrid API Key -->
       <DebridServicesStep

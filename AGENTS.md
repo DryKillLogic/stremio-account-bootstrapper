@@ -49,10 +49,11 @@ src/
 ├── App.vue                    # page shell; holds the selected platform and the auth key per platform
 ├── worker.ts                  # Cloudflare Worker: static assets, SPA fallback, /api/nuvio proxy
 ├── components/                # UI. Configuration.vue runs the build and load services; its steps
-│                              #   (DebridServicesStep, AdditionalAddonsStep, CustomAddonsStep,
-│                              #   OptionsStep, AdvancedOptionsStep, CustomizeAddonsStep) and modals
-│                              #   (PasswordModal, EditManifestModal) are separate components
+│                              #   (PresetStep, LanguageStep, DebridServicesStep, AdditionalAddonsStep,
+│                              #   CustomAddonsStep, OptionsStep, AdvancedOptionsStep, CustomizeAddonsStep)
+│                              #   and modals (PasswordModal, EditManifestModal) are separate components
 ├── composables/               # Vue composables: useNuvioProfiles (the Nuvio profiles of the account),
+│                              #   useDebridEntries (the debrid rows and their validation),
 │                              #   useNotifications, useAnalytics
 ├── services/
 │   ├── buildPresetService.ts  # builds the addon list from public/preset.json and the user's choices

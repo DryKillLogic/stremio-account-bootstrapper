@@ -9,6 +9,8 @@ import DebridServicesStep from './DebridServicesStep.vue';
 import AdditionalAddonsStep from './AdditionalAddonsStep.vue';
 import OptionsStep from './OptionsStep.vue';
 import AdvancedOptionsStep from './AdvancedOptionsStep.vue';
+import PresetStep from './PresetStep.vue';
+import LanguageStep from './LanguageStep.vue';
 
 // The parts of Configuration.vue that were moved out, checked on their own: what
 // they show and which events they raise to the parent.
@@ -109,6 +111,30 @@ describe('DebridServicesStep', () => {
     await wrapper.find('input[placeholder="Enter API key"]').setValue('typed');
     expect(entries[0]!.key).toBe('typed');
     wrapper.unmount();
+  });
+});
+
+describe('PresetStep and LanguageStep', () => {
+  it('check the current value and raise the picked one', async () => {
+    const presets = mount(PresetStep, {
+      props: { modelValue: 'standard' },
+      global: { plugins: [i18n()] }
+    });
+    expect(
+      (presets.find('input[value="standard"]').element as HTMLInputElement)
+        .checked
+    ).toBe(true);
+    await presets.find('input[value="allinone"]').setValue(true);
+    expect(presets.emitted('update:modelValue')).toEqual([['allinone']]);
+    presets.unmount();
+
+    const languages = mount(LanguageStep, {
+      props: { modelValue: 'en' },
+      global: { plugins: [i18n()] }
+    });
+    await languages.find('input[value="es-ES"]').setValue(true);
+    expect(languages.emitted('update:modelValue')).toEqual([['es-ES']]);
+    languages.unmount();
   });
 });
 
