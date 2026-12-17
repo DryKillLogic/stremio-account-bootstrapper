@@ -2,7 +2,7 @@ import { getRequest, postRequest, PROXY_BASE_URL } from '../utils/http';
 
 const API_BASE_URL = 'https://aiostreamsfortheweebs.midnightignite.me';
 const TEMPLATE_URL =
-  'https://raw.githubusercontent.com/Tam-Taro/SEL-Filtering-and-Sorting/5ded248bd6c6f1de0e9736d9a737859a7a829b21/AIOStreams%20Templates/Tamtaro-complete-setup-template.json'; // v3.2.12
+  'https://raw.githubusercontent.com/Tam-Taro/SEL-Filtering-and-Sorting/1b24204fa77a37164b3aa7dad2e1e66023113ea8/AIOStreams%20Templates/Tamtaro-complete-setup-template.json'; // v3.2.13
 
 type AIOStreamsResponse = {
   success: boolean;
