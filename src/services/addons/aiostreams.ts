@@ -18,6 +18,12 @@ import { applyTemplateConditionals } from '../../utils/templateConditionals';
 import { REGION_ADDONS } from './regions';
 
 /** Appends the region's addons (REGION_ADDONS) that apply to this user to AIOStreams' presets. */
+/** The Cometa instance AIOStreams calls for the Spanish regions. */
+const COMETA_URL = 'https://cometa.stremx.net';
+
+/** The WebStreamr instance AIOStreams calls for every language. */
+const WEBSTREAMR_URL = 'https://87d6a6ef6b58-webstreamrmbg.baby-beamup.club';
+
 function addLanguageSpecificAddons(
   presets: any[],
   language: string,
@@ -34,7 +40,7 @@ function addLanguageSpecificAddons(
         name: 'Cometa',
         timeout: 5000,
         resources: ['stream'],
-        url: 'https://cometa.stremx.net',
+        url: COMETA_URL,
         includeP2P: !isDebridUser,
         removeTrash: false,
         scrapeDebridAccountTorrents: false,
@@ -100,7 +106,7 @@ function getWebStreamrConfig(language: string): any {
       name: 'WebStreamrMBG',
       timeout: 7000,
       resources: ['stream'],
-      url: 'https://87d6a6ef6b58-webstreamrmbg.baby-beamup.club',
+      url: WEBSTREAMR_URL,
       mediaTypes: [],
       providers: [...baseProviders, ...additionalProviders],
       includeExternalUrls: false,
