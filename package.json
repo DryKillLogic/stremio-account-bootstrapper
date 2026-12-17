@@ -8,6 +8,8 @@
     "build": "vue-tsc -b && vite build",
     "preview": "vite preview",
     "test": "vitest run",
+    "format": "prettier --write src",
+    "format:check": "prettier --check src",
     "release": "standard-version",
     "release:minor": "standard-version --release-as minor",
     "release:major": "standard-version --release-as major",
@@ -42,6 +44,7 @@
     "typescript": "~5.8.3",
     "vite": "^7.1.6",
     "vitest": "^5.1.2",
-    "vue-tsc": "^3.0.7"
+    "vue-tsc": "^3.0.7",
+    "wrangler": "^4.173.1"
   }
 }
