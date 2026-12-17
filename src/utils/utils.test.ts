@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { renderTemplate } from './template';
 import {
   encodeDataFromTransportUrl,
@@ -8,6 +8,7 @@ import {
 } from './transportUrl';
 import { isValidApiKey } from './debrid';
 import { translateCollections } from './collections';
+import { generatePassword } from './password';
 
 describe('renderTemplate', () => {
   it('fills each placeholder and leaves a missing value empty', () => {
@@ -106,5 +107,29 @@ describe('translateCollections', () => {
     const copy = structuredClone(collections);
     translateCollections(collections, 'es-MX');
     expect(collections).toEqual(copy);
+  });
+});
+
+describe('generatePassword', () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it('has the length asked for, from the password charset', () => {
+    const password = generatePassword(40);
+    expect(password).toHaveLength(40);
+    expect(password).toMatch(/^[A-Za-z0-9!@#$%^&*]+$/);
+  });
+
+  it('redraws a byte that would favour the first characters', () => {
+    // 250 is past the last whole multiple of the 70-character charset, so it is
+    // redrawn; the next byte, 0, is the first character.
+    const bytes = [250, 0];
+    vi.spyOn(crypto, 'getRandomValues').mockImplementation(((array: Uint8Array) => {
+      array[0] = bytes.shift()!;
+      return array;
+    }) as typeof crypto.getRandomValues);
+    expect(generatePassword(1)).toBe('A');
+    expect(bytes).toHaveLength(0);
   });
 });
