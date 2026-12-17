@@ -39,9 +39,7 @@ export async function configureStremThruStore(
     if (!manifest) {
       const message = `No manifest data returned for ${debrid.service}`;
       if (single) {
-        throw new Error(
-          `StremThru Store configuration failed for ${debrid.service}: StremThru Store: ${message}`
-        );
+        throw new Error(`StremThru Store: ${message}`);
       }
       errors.push(message);
       return false;

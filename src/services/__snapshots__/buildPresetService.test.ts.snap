@@ -1525,7 +1525,7 @@ exports[`buildPresetService > StremThru Store when StremThru fails > one service
 exports[`buildPresetService > StremThru Store when StremThru fails > one service and no manifest: the addon is dropped and reported 1`] = `
 {
   "errors": [
-    "StremThru Store configuration failed for torbox: StremThru Store: No manifest data returned for torbox",
+    "StremThru Store: No manifest data returned for torbox",
   ],
   "keys": [],
 }
