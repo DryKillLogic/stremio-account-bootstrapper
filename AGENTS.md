@@ -51,6 +51,8 @@ src/
 ├── components/                # UI. Configuration.vue runs the build and load services; its steps
 │                              #   (DebridServicesStep, CustomAddonsStep, CustomizeAddonsStep) and modals
 │                              #   (PasswordModal, EditManifestModal) are separate components
+├── composables/               # Vue composables: useNuvioProfiles (the Nuvio profiles of the account),
+│                              #   useNotifications, useAnalytics
 ├── services/
 │   ├── buildPresetService.ts  # builds the addon list from public/preset.json and the user's choices
 │   ├── loadPresetService.ts   # writes the addons to the account (and Nuvio collections/settings)

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed, watch } from 'vue';
+import { ref, computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import DebridServicesStep from './DebridServicesStep.vue';
 import CustomizeAddonsStep from './CustomizeAddonsStep.vue';
@@ -9,8 +9,9 @@ import CustomAddonsStep from './CustomAddonsStep.vue';
 import { QuestionMarkCircleIcon } from '@heroicons/vue/24/outline';
 import { addNotification } from '../composables/useNotifications';
 import { useAnalytics } from '../composables/useAnalytics';
+import { useNuvioProfiles } from '../composables/useNuvioProfiles';
 import { isValidApiKey } from '../utils/debrid.ts';
-import { pullProfiles, type Platform } from '../api/platformApi';
+import type { Platform } from '../api/platformApi';
 import {
   buildPresetService,
   loadPresetService
@@ -38,11 +39,6 @@ const props = withDefaults(
 
 const emit = defineEmits<{ 'profile-change': [profileId: number] }>();
 
-interface NuvioProfile {
-  id: number;
-  name: string;
-}
-
 const platformLabel = computed(() =>
   props.platform === 'nuvio' ? 'Nuvio' : 'Stremio'
 );
@@ -61,9 +57,6 @@ const preset = ref('standard');
 const debridEntries = ref<DebridFormEntry[]>([{ service: '', key: '' }]);
 const easynewsEntry = ref({ username: '', password: '' });
 let collections: unknown[] = [];
-const nuvioProfiles = ref<NuvioProfile[]>([]);
-const selectedNuvioProfileId = ref(1);
-const isLoadingNuvioProfiles = ref(false);
 
 const isPasswordModalVisible = ref(false);
 const generatedPassword = ref(generatePassword());
@@ -319,101 +312,16 @@ function resetEntryKey(idx: number) {
   entry.username = '';
 }
 
-const extractProfiles = (response: unknown): NuvioProfile[] => {
-  if (!Array.isArray(response)) {
-    return [];
-  }
-
-  return response
-    .map((profile: { profile_index?: unknown; name?: string } | null) => {
-      const id = Number(profile?.profile_index);
-
-      if (!Number.isFinite(id)) {
-        return null;
-      }
-
-      return {
-        id,
-        name: profile?.name || t('profile_fallback_name', { id })
-      };
-    })
-    .filter((profile): profile is NuvioProfile => profile !== null);
-};
-
-function resetNuvioProfiles() {
-  nuvioProfiles.value = [];
-  selectedNuvioProfileId.value = 1;
-}
-
-async function loadNuvioProfiles() {
-  if (props.platform !== 'nuvio' || !props.authKey) {
-    resetNuvioProfiles();
-    return;
-  }
-
-  isLoadingNuvioProfiles.value = true;
-
-  try {
-    const response = await pullProfiles(props.authKey);
-    const profiles = extractProfiles(response);
-    nuvioProfiles.value = profiles;
-
-    if (profiles.length === 0) {
-      selectedNuvioProfileId.value = 1;
-      return;
-    }
-
-    const hasCurrent = profiles.some(
-      (profile) => profile.id === selectedNuvioProfileId.value
-    );
-    if (!hasCurrent) {
-      selectedNuvioProfileId.value = profiles[0]?.id ?? 1;
-    }
-  } catch (error) {
-    console.error('Failed to load profiles', error);
-    resetNuvioProfiles();
-    addNotification(t('profile_load_failed'), 'error');
-  } finally {
-    isLoadingNuvioProfiles.value = false;
-  }
-}
-
-watch(
-  selectedNuvioProfileId,
-  (profileId) => emit('profile-change', profileId || 1),
-  { immediate: true }
-);
-
-watch(
-  () => props.platform,
-  (nextPlatform, previousPlatform) => {
-    if (nextPlatform !== previousPlatform) {
-      resetNuvioProfiles();
-    }
-  }
-);
-
-watch(
-  () => [props.authKey, props.authSource],
-  ([nextAuthKey, nextAuthSource], [previousAuthKey, previousAuthSource]) => {
-    if (props.platform !== 'nuvio') {
-      resetNuvioProfiles();
-      return;
-    }
-
-    if (!nextAuthKey) {
-      resetNuvioProfiles();
-      return;
-    }
-
-    const isSuccessfulLogin =
-      nextAuthSource === 'login' && previousAuthSource !== 'login';
-
-    if (isSuccessfulLogin && nextAuthKey && nextAuthKey !== previousAuthKey) {
-      loadNuvioProfiles();
-    }
-  }
-);
+const {
+  profiles: nuvioProfiles,
+  selectedProfileId: selectedNuvioProfileId,
+  isLoading: isLoadingNuvioProfiles
+} = useNuvioProfiles({
+  platform: () => props.platform,
+  authKey: () => props.authKey,
+  authSource: () => props.authSource,
+  onProfileChange: (profileId) => emit('profile-change', profileId)
+});
 </script>
 
 <template>
