@@ -4,14 +4,11 @@ import { useI18n } from 'vue-i18n';
 import draggable from 'vuedraggable';
 import AddonItem from './AddonItem.vue';
 import DynamicForm from './DynamicForm.vue';
+import DebridServicesStep from './DebridServicesStep.vue';
 import { QuestionMarkCircleIcon } from '@heroicons/vue/24/outline';
 import { addNotification } from '../composables/useNotifications';
 import { useAnalytics } from '../composables/useAnalytics';
-import {
-  isValidApiKey,
-  debridServicesInfo,
-  type DebridService
-} from '../utils/debrid.ts';
+import { isValidApiKey } from '../utils/debrid.ts';
 import { isValidManifestUrl } from '../utils/url.ts';
 import { pullProfiles, type Platform } from '../api/platformApi';
 import {
@@ -19,11 +16,12 @@ import {
   loadPresetService
 } from '../services/presetService.ts';
 import { generatePassword } from '../utils/password.ts';
-import type { AddonEntry, AddonManifest } from '../types/addon';
 import type {
-  AdvancedOptions,
-  DebridEntry
-} from '../services/addons/types';
+  AddonEntry,
+  AddonManifest,
+  DebridFormEntry
+} from '../types/addon';
+import type { AdvancedOptions, DebridEntry } from '../services/addons/types';
 import { Tooltip as VTooltip } from 'floating-vue';
 import 'floating-vue/dist/style.css';
 
@@ -39,14 +37,6 @@ const props = withDefaults(
 );
 
 const emit = defineEmits<{ 'profile-change': [profileId: number] }>();
-
-/** One debrid row of the form; `service` is '' until the user picks one. */
-interface DebridFormEntry {
-  service: DebridService | '';
-  key: string;
-  username?: string;
-  password?: string;
-}
 
 interface NuvioProfile {
   id: number;
@@ -289,9 +279,7 @@ function getNestedObjectProperty(
   defaultValue: unknown = null
 ): unknown {
   try {
-    return path
-      .split('.')
-      .reduce<any>((acc, part) => acc?.[part], obj);
+    return path.split('.').reduce<any>((acc, part) => acc?.[part], obj);
   } catch (e) {
     return defaultValue;
   }
@@ -511,158 +499,15 @@ watch(
       </fieldset>
 
       <!-- Step 3: Debrid API Key -->
-      <fieldset class="bg-base-100 p-6 rounded-lg border border-base-300">
-        <legend class="text-sm">
-          {{ $t('step3_debrid_api_key') }}
-          <a href="#debrid" class="inline-block align-middle">
-            <QuestionMarkCircleIcon class="h-5 w-5 text-primary align-middle" />
-          </a>
-        </legend>
-
-        <div class="form-control w-full space-y-3">
-          <div class="space-y-2 pt-2">
-            <div
-              v-for="(entry, idx) in debridEntries"
-              :key="idx"
-              class="flex flex-col gap-1"
-            >
-              <div class="flex items-center gap-2">
-                <select
-                  v-model="entry.service"
-                  @change="() => resetEntryKey(idx)"
-                  class="select select-bordered w-40"
-                >
-                  <option value="">{{ $t('none') }}</option>
-                  <option
-                    v-for="(info, key) in debridServicesInfo"
-                    :key="key"
-                    :value="key"
-                  >
-                    {{ info.label || key }}
-                  </option>
-                </select>
-
-                <template v-if="entry.service !== 'easynews'">
-                  <input
-                    v-model="entry.key"
-                    :disabled="!entry.service"
-                    :class="{
-                      'input-error':
-                        entry.key && !isValidApiKey(entry.service, entry.key)
-                    }"
-                    type="text"
-                    class="input input-bordered flex-1"
-                    :placeholder="$t('enter_api_key')"
-                  />
-                </template>
-                <template v-else>
-                  <input
-                    v-model="easynewsEntry.username"
-                    type="text"
-                    :class="{
-                      'input-error':
-                        easynewsEntry.username && !easynewsEntry.username.trim()
-                    }"
-                    class="input input-bordered flex-1"
-                    :placeholder="$t('easynews_username')"
-                  />
-                  <input
-                    v-model="easynewsEntry.password"
-                    type="password"
-                    :class="{
-                      'input-error':
-                        easynewsEntry.password && !easynewsEntry.password.trim()
-                    }"
-                    class="input input-bordered flex-1"
-                    :placeholder="$t('easynews_password')"
-                  />
-                </template>
-
-                <button
-                  type="button"
-                  class="btn btn-sm btn-error text-white"
-                  @click="removeDebridEntry(idx)"
-                  :disabled="idx === 0"
-                  :class="{ 'opacity-50 cursor-not-allowed': idx === 0 }"
-                  :aria-label="$t('remove')"
-                >
-                  −
-                </button>
-              </div>
-
-              <!-- Offcloud email/password (required for all-in-one preset) -->
-              <div
-                v-if="entry.service === 'offcloud' && preset === 'allinone'"
-                class="flex items-center gap-2 mt-1"
-              >
-                <div class="w-40"></div>
-                <input
-                  v-model="entry.username"
-                  type="text"
-                  :class="{
-                    'input-error': entry.username && !entry.username.trim()
-                  }"
-                  class="input input-bordered flex-1"
-                  :placeholder="$t('offcloud_email')"
-                />
-                <input
-                  v-model="entry.password"
-                  type="password"
-                  :class="{
-                    'input-error': entry.password && !entry.password.trim()
-                  }"
-                  class="input input-bordered flex-1"
-                  :placeholder="$t('offcloud_password')"
-                />
-              </div>
-
-              <div
-                class="w-full grid"
-                :style="{ gridTemplateColumns: '10rem 1fr' }"
-              >
-                <div></div>
-                <div class="flex justify-between items-center w-full">
-                  <span
-                    class="label-text-alt text-error text-xs"
-                    :class="{
-                      invisible: !(
-                        entry.key && !isValidApiKey(entry.service, entry.key)
-                      )
-                    }"
-                  >
-                    {{ $t('invalid_debrid_api_key') }}
-                  </span>
-
-                  <a
-                    :href="(entry.service && debridServicesInfo[entry.service]?.url) || '#'"
-                    target="_blank"
-                    class="link link-primary text-sm"
-                    :class="{
-                      invisible: !(
-                        entry.service && debridServicesInfo[entry.service]?.url
-                      )
-                    }"
-                    rel="noreferrer noopener"
-                  >
-                    {{ $t('get_api_key_here') }}
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            <div class="flex justify-end items-center gap-2">
-              <button
-                type="button"
-                class="btn btn-primary"
-                @click="addDebridEntry"
-                :disabled="!canAddDebridEntry"
-              >
-                +
-              </button>
-            </div>
-          </div>
-        </div>
-      </fieldset>
+      <DebridServicesStep
+        :entries="debridEntries"
+        :easynew="easynewsEntry"
+        :preset="preset"
+        :can-add="canAddDebridEntry"
+        @add="addDebridEntry"
+        @remove="removeDebridEntry"
+        @reset-key="resetEntryKey"
+      />
 
       <!-- Step 4: Additional Addons -->
       <fieldset class="bg-base-100 p-6 rounded-lg border border-base-300">
