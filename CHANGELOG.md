@@ -2,6 +2,24 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [2.28.0](https://github.com/DryKillLogic/stremio-account-bootstrapper/compare/v2.27.0...v2.28.0) (2026-12-17)
+
+### Features
+
+- removed TPB+ addon ([7195567](https://github.com/DryKillLogic/stremio-account-bootstrapper/commit/71955678da2492e8826e5fbeb920d879aa9e4a1d))
+- updated addon manifests to their latest versions ([0fde61f](https://github.com/DryKillLogic/stremio-account-bootstrapper/commit/0fde61fe3aaebf73841cdf6819f083a5e5fc2424))
+
+### Bug Fixes
+
+- **aiostreams:** send the user's TMDB API key to AIOStreams ([d562fa6](https://github.com/DryKillLogic/stremio-account-bootstrapper/commit/d562fa6c6986208316eac679086fd474dfed08eb))
+- correct several small configuration and UI bugs ([b6dbbe1](https://github.com/DryKillLogic/stremio-account-bootstrapper/commit/b6dbbe14e335db0457bbadefed3cae225f15a77a))
+- **meteor:** send the chosen size limit instead of a wider bucket ([969f1f4](https://github.com/DryKillLogic/stremio-account-bootstrapper/commit/969f1f48848eae4576ea7a93b682bbe891bc21c3))
+- **worker:** proxy only the Nuvio endpoints the app calls ([8d54ff3](https://github.com/DryKillLogic/stremio-account-bootstrapper/commit/8d54ff3d2597f7fac33a382346409c11d61c04da))
+
+### Documentation
+
+- describe the tests and the template renderer in AGENTS.md ([7759a79](https://github.com/DryKillLogic/stremio-account-bootstrapper/commit/7759a797111290ec9b884fb1675a4e22ecc621d1))
+
 ## [2.27.0](https://github.com/DryKillLogic/stremio-account-bootstrapper/compare/v2.26.0...v2.27.0) (2026-12-16)
 
 ### Features
