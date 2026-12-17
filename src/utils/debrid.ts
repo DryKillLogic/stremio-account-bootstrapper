@@ -41,8 +41,9 @@ export const debridServicesInfo = {
   }
 };
 
+/** True when the key matches the service's format; no service ('') never matches. */
 export const isValidApiKey = (
-  service: DebridService,
+  service: DebridService | '',
   apiKey: string | undefined | null
 ): boolean => {
   if (!apiKey) return false;
@@ -56,7 +57,7 @@ export const isValidApiKey = (
     offcloud: /^[a-zA-Z0-9]{16}$/,
     easynews: /.*/
   };
-  return !!patterns[service]?.test(key);
+  return service !== '' && !!patterns[service]?.test(key);
 };
 
 export const isTorbox = (

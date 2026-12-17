@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import { ref, computed, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import draggable from 'vuedraggable';
@@ -7,52 +7,71 @@ import DynamicForm from './DynamicForm.vue';
 import { QuestionMarkCircleIcon } from '@heroicons/vue/24/outline';
 import { addNotification } from '../composables/useNotifications';
 import { useAnalytics } from '../composables/useAnalytics';
-import { isValidApiKey, debridServicesInfo } from '../utils/debrid.ts';
+import {
+  isValidApiKey,
+  debridServicesInfo,
+  type DebridService
+} from '../utils/debrid.ts';
 import { isValidManifestUrl } from '../utils/url.ts';
-import { pullProfiles } from '../api/platformApi';
+import { pullProfiles, type Platform } from '../api/platformApi';
 import {
   buildPresetService,
   loadPresetService
 } from '../services/presetService.ts';
 import { generatePassword } from '../utils/password.ts';
+import type { AddonEntry, AddonManifest } from '../types/addon';
+import type {
+  AdvancedOptions,
+  DebridEntry
+} from '../services/addons/types';
 import { Tooltip as VTooltip } from 'floating-vue';
 import 'floating-vue/dist/style.css';
 
 const { t } = useI18n();
 
-const props = defineProps({
-  authKey: { type: String },
-  authSource: {
-    type: String,
-    default: ''
-  },
-  platform: {
-    type: String,
-    default: 'stremio'
-  }
-});
+const props = withDefaults(
+  defineProps<{
+    authKey?: string;
+    authSource?: string;
+    platform?: Platform;
+  }>(),
+  { authSource: '', platform: 'stremio' }
+);
 
-const emit = defineEmits(['profile-change']);
+const emit = defineEmits<{ 'profile-change': [profileId: number] }>();
+
+/** One debrid row of the form; `service` is '' until the user picks one. */
+interface DebridFormEntry {
+  service: DebridService | '';
+  key: string;
+  username?: string;
+  password?: string;
+}
+
+interface NuvioProfile {
+  id: number;
+  name: string;
+}
 
 const platformLabel = computed(() =>
   props.platform === 'nuvio' ? 'Nuvio' : 'Stremio'
 );
 
-const addons = ref([]);
-const customAddons = ref(['']);
-const extras = ref([]);
-const options = ref([]);
-const maxSize = ref('');
+const addons = ref<AddonEntry[]>([]);
+const customAddons = ref<string[]>(['']);
+const extras = ref<string[]>([]);
+const options = ref<string[]>([]);
+const maxSize = ref<string | number>('');
 const isSyncButtonEnabled = ref(false);
 const isLoadingPreset = ref(false);
 const isSyncAddons = ref(false);
 const language = ref('en');
 const preset = ref('standard');
 
-const debridEntries = ref([{ service: '', key: '' }]);
+const debridEntries = ref<DebridFormEntry[]>([{ service: '', key: '' }]);
 const easynewsEntry = ref({ username: '', password: '' });
-let collections = [];
-const nuvioProfiles = ref([]);
+let collections: unknown[] = [];
+const nuvioProfiles = ref<NuvioProfile[]>([]);
 const selectedNuvioProfileId = ref(1);
 const isLoadingNuvioProfiles = ref(false);
 
@@ -137,10 +156,10 @@ const hasDebridSelected = computed(() =>
 );
 
 const isEditModalVisible = ref(false);
-const currentManifest = ref({});
-const currentEditIdx = ref(null);
+const currentManifest = ref<AddonManifest>({});
+const currentEditIdx = ref<number | null>(null);
 
-const advancedOptions = ref({
+const advancedOptions = ref<AdvancedOptions>({
   rpdbKey: '',
   tmdbKey: ''
 });
@@ -155,12 +174,10 @@ async function loadUserAddons() {
 
   isLoadingPreset.value = true;
   isSyncButtonEnabled.value = false;
-  console.log('Loading addons...');
 
   try {
     const {
       selectedAddons,
-      presetConfig: builtPresetConfig,
       collections: builtCollections = [],
       errors: presetErrors = []
     } = await buildPresetService({
@@ -174,7 +191,8 @@ async function loadUserAddons() {
         rpdbKey: advancedOptions.value.rpdbKey,
         tmdbKey: advancedOptions.value.tmdbKey
       },
-      debridEntries: debridEntries.value,
+      // buildPresetService drops the rows without a service or a valid key.
+      debridEntries: debridEntries.value as DebridEntry[],
       easynewsEntry: easynewsEntry.value,
       password: generatedPassword.value,
       platform: props.platform
@@ -206,7 +224,6 @@ async function syncUserAddons() {
   }
 
   isSyncAddons.value = true;
-  console.log('Syncing addons...');
 
   try {
     await loadPresetService({
@@ -251,7 +268,7 @@ function copyPassword() {
   addNotification(t('password_copied'), 'success');
 }
 
-function removeAddon(idx) {
+function removeAddon(idx: number) {
   addons.value.splice(idx, 1);
 }
 
@@ -261,23 +278,29 @@ function addCustomAddon() {
   customAddons.value.push('');
 }
 
-function removeCustomAddon(idx) {
+function removeCustomAddon(idx: number) {
   if (idx === 0) return;
   customAddons.value.splice(idx, 1);
 }
 
-function getNestedObjectProperty(obj, path, defaultValue = null) {
+function getNestedObjectProperty(
+  obj: unknown,
+  path: string,
+  defaultValue: unknown = null
+): unknown {
   try {
-    return path.split('.').reduce((acc, part) => acc?.[part], obj);
+    return path
+      .split('.')
+      .reduce<any>((acc, part) => acc?.[part], obj);
   } catch (e) {
     return defaultValue;
   }
 }
 
-function openEditModal(idx) {
+function openEditModal(idx: number) {
   isEditModalVisible.value = true;
   currentEditIdx.value = idx;
-  currentManifest.value = { ...addons.value[idx].manifest };
+  currentManifest.value = { ...addons.value[idx]!.manifest };
   document.body.classList.add('modal-open');
 }
 
@@ -288,9 +311,13 @@ function closeEditModal() {
   document.body.classList.remove('modal-open');
 }
 
-function saveManifestEdit(updatedManifest) {
+function saveManifestEdit(updatedManifest: AddonManifest) {
   try {
-    addons.value[currentEditIdx.value].manifest = updatedManifest;
+    const idx = currentEditIdx.value;
+    if (idx === null || !addons.value[idx]) {
+      throw new Error('No addon is being edited');
+    }
+    addons.value[idx].manifest = updatedManifest;
     closeEditModal();
   } catch (e) {
     addNotification(t('failed_update_manifest'), 'error');
@@ -303,24 +330,26 @@ function addDebridEntry() {
   debridEntries.value.push({ service: '', key: '' });
 }
 
-function removeDebridEntry(idx) {
+function removeDebridEntry(idx: number) {
   if (debridEntries.value.length === 1) return;
   debridEntries.value.splice(idx, 1);
 }
 
-function resetEntryKey(idx) {
-  debridEntries.value[idx].key = '';
-  debridEntries.value[idx].password = '';
-  debridEntries.value[idx].username = '';
+function resetEntryKey(idx: number) {
+  const entry = debridEntries.value[idx];
+  if (!entry) return;
+  entry.key = '';
+  entry.password = '';
+  entry.username = '';
 }
 
-const extractProfiles = (response) => {
+const extractProfiles = (response: unknown): NuvioProfile[] => {
   if (!Array.isArray(response)) {
     return [];
   }
 
   return response
-    .map((profile) => {
+    .map((profile: { profile_index?: unknown; name?: string } | null) => {
       const id = Number(profile?.profile_index);
 
       if (!Number.isFinite(id)) {
@@ -332,7 +361,7 @@ const extractProfiles = (response) => {
         name: profile?.name || t('profile_fallback_name', { id })
       };
     })
-    .filter(Boolean);
+    .filter((profile): profile is NuvioProfile => profile !== null);
 };
 
 function resetNuvioProfiles() {
@@ -362,7 +391,7 @@ async function loadNuvioProfiles() {
       (profile) => profile.id === selectedNuvioProfileId.value
     );
     if (!hasCurrent) {
-      selectedNuvioProfileId.value = profiles[0].id;
+      selectedNuvioProfileId.value = profiles[0]?.id ?? 1;
     }
   } catch (error) {
     console.error('Failed to load profiles', error);
@@ -605,7 +634,7 @@ watch(
                   </span>
 
                   <a
-                    :href="debridServicesInfo[entry.service]?.url || '#'"
+                    :href="(entry.service && debridServicesInfo[entry.service]?.url) || '#'"
                     target="_blank"
                     class="link link-primary text-sm"
                     :class="{
@@ -717,7 +746,7 @@ watch(
               @click="addCustomAddon"
               :disabled="
                 !canAddCustom ||
-                !isValidManifestUrl(customAddons[customAddons.length - 1])
+                !isValidManifestUrl(customAddons[customAddons.length - 1] ?? '')
               "
             >
               +
