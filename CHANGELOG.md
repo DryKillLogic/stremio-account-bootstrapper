@@ -2,6 +2,23 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [2.28.2](https://github.com/DryKillLogic/stremio-account-bootstrapper/compare/v2.28.1...v2.28.2) (2026-12-17)
+
+### Bug Fixes
+
+- **configuration:** Easynews alone does not unlock the debrid-only choices ([603bff4](https://github.com/DryKillLogic/stremio-account-bootstrapper/commit/603bff40cb87073d47b103e74d7b3a96a680137a))
+- **notifications:** show messages as text, not HTML ([251f0bc](https://github.com/DryKillLogic/stremio-account-bootstrapper/commit/251f0bc31d52ac90aad5ea4adee0236b727702a7))
+- **password:** remove the modulo bias in generated passwords ([93d8d7f](https://github.com/DryKillLogic/stremio-account-bootstrapper/commit/93d8d7fd4c947f349b40e0a199d400dffc901c61))
+- **stremthru:** a missing manifest is reported once, by name ([bc2cb76](https://github.com/DryKillLogic/stremio-account-bootstrapper/commit/bc2cb76e553577849dd092a7e17d510785452b30))
+
+### Performance Improvements
+
+- **bundle:** drop lodash and the buffer polyfill ([d10f01f](https://github.com/DryKillLogic/stremio-account-bootstrapper/commit/d10f01f72d74fb520328ec2682896f38ad95b53a))
+
+### Documentation
+
+- **agents:** describe the DOM tests, the format script and the bundle rule ([c81eab3](https://github.com/DryKillLogic/stremio-account-bootstrapper/commit/c81eab3fd2ae00cc12291153f83e90ec31be2e0c))
+
 ### [2.28.1](https://github.com/DryKillLogic/stremio-account-bootstrapper/compare/v2.28.0...v2.28.1) (2026-12-17)
 
 ## [2.28.0](https://github.com/DryKillLogic/stremio-account-bootstrapper/compare/v2.27.0...v2.28.0) (2026-12-17)
