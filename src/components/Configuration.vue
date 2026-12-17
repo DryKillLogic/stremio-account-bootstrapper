@@ -2,6 +2,9 @@
 import { ref, computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import DebridServicesStep from './DebridServicesStep.vue';
+import AdditionalAddonsStep from './AdditionalAddonsStep.vue';
+import OptionsStep from './OptionsStep.vue';
+import AdvancedOptionsStep from './AdvancedOptionsStep.vue';
 import CustomizeAddonsStep from './CustomizeAddonsStep.vue';
 import EditManifestModal from './EditManifestModal.vue';
 import PasswordModal from './PasswordModal.vue';
@@ -406,32 +409,10 @@ const {
       />
 
       <!-- Step 4: Additional Addons -->
-      <fieldset class="bg-base-100 p-6 rounded-lg border border-base-300">
-        <legend class="text-sm">
-          {{ $t('step4_additional_addons') }}
-        </legend>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">
-          <label class="label cursor-pointer">
-            <input
-              type="checkbox"
-              value="kitsu"
-              v-model="extras"
-              class="checkbox checkbox-primary"
-            />
-            <span class="label-text ml-2">Anime Kitsu</span>
-          </label>
-          <label class="label cursor-pointer">
-            <input
-              type="checkbox"
-              value="stremthrustore"
-              :disabled="!isDebridApiKeyValid"
-              v-model="extras"
-              class="checkbox checkbox-primary"
-            />
-            <span class="label-text ml-2">StremThru Store</span>
-          </label>
-        </div>
-      </fieldset>
+      <AdditionalAddonsStep
+        v-model="extras"
+        :debrid-valid="isDebridApiKeyValid"
+      />
 
       <!-- Step 5: Custom Addons -->
       <CustomAddonsStep
@@ -442,127 +423,18 @@ const {
       />
 
       <!-- Step 6: Additional Options -->
-      <fieldset class="bg-base-100 p-6 rounded-lg border border-base-300">
-        <legend class="text-sm">
-          {{ $t('step6_additional_options') }}
-        </legend>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">
-          <label class="label cursor-pointer">
-            <input
-              type="checkbox"
-              value="no4k"
-              v-model="options"
-              class="checkbox checkbox-primary"
-            />
-            <span class="label-text ml-2">{{ $t('no_4k') }}</span>
-          </label>
-          <label class="label cursor-pointer">
-            <input
-              type="checkbox"
-              value="cached"
-              v-model="options"
-              :disabled="!isDebridApiKeyValid"
-              class="checkbox checkbox-primary"
-            />
-            <span class="label-text ml-2">{{ $t('cached_only_debrid') }}</span>
-          </label>
-          <label class="label cursor-pointer">
-            <span class="label-text">{{ $t('max_size') }}</span>
-            <select v-model="maxSize" class="select select-bordered w-32">
-              <option :value="''">{{ $t('no_size_limit') }}</option>
-              <option
-                v-for="size in [2, 5, 10, 15, 20, 25, 30]"
-                :key="size"
-                :value="size"
-              >
-                {{ size }} GB
-              </option>
-            </select>
-          </label>
-          <label class="label cursor-pointer">
-            <input
-              type="checkbox"
-              value="kids"
-              v-model="options"
-              class="checkbox checkbox-primary"
-            />
-            <span class="label-text ml-2 flex items-center gap-1">
-              {{ $t('kids') }}
-              <VTooltip
-                placement="auto"
-                :triggers="['hover', 'click', 'touch']"
-                :auto-hide="true"
-                @click.stop
-              >
-                <QuestionMarkCircleIcon
-                  class="h-5 w-5 text-primary shrink-0 cursor-pointer"
-                />
-                <template #popper>
-                  <div class="text-sm max-w-xs">
-                    {{ $t('kids_option_details') }}
-                  </div>
-                </template>
-              </VTooltip>
-            </span>
-          </label>
-          <label v-if="props.platform === 'nuvio'" class="label cursor-pointer">
-            <span class="label-text">{{ $t('profile_label') }}</span>
-            <select
-              v-model.number="selectedNuvioProfileId"
-              class="select select-bordered w-40"
-              :disabled="isLoadingNuvioProfiles || nuvioProfiles.length === 0"
-            >
-              <option v-if="isLoadingNuvioProfiles" :value="1">
-                {{ $t('profile_loading') }}
-              </option>
-              <option
-                v-for="profile in nuvioProfiles"
-                :key="profile.id"
-                :value="profile.id"
-              >
-                {{ profile.name }}
-              </option>
-            </select>
-          </label>
-        </div>
-      </fieldset>
+      <OptionsStep
+        v-model:options="options"
+        v-model:max-size="maxSize"
+        v-model:profile-id="selectedNuvioProfileId"
+        :debrid-valid="isDebridApiKeyValid"
+        :platform="props.platform"
+        :profiles="nuvioProfiles"
+        :profiles-loading="isLoadingNuvioProfiles"
+      />
 
       <!-- Step 7: Advanced Options -->
-      <fieldset class="bg-base-100 p-6 rounded-lg border border-base-300">
-        <legend class="text-sm">
-          {{ $t('step7_advanced_options') }}
-        </legend>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">
-          <div class="flex items-center gap-2">
-            <input
-              v-model="advancedOptions.rpdbKey"
-              class="input input-bordered w-full"
-              :placeholder="$t('enter_rpdb_key')"
-            />
-            <a
-              target="_blank"
-              href="https://ratingposterdb.com"
-              class="inline-block align-middle"
-            >
-              <QuestionMarkCircleIcon class="h-5 w-5 text-primary" />
-            </a>
-          </div>
-          <div class="flex items-center gap-2">
-            <input
-              v-model="advancedOptions.tmdbKey"
-              class="input input-bordered w-full"
-              :placeholder="$t('enter_tmdb_key')"
-            />
-            <a
-              target="_blank"
-              href="https://www.themoviedb.org/settings/api"
-              class="inline-block align-middle"
-            >
-              <QuestionMarkCircleIcon class="h-5 w-5 text-primary" />
-            </a>
-          </div>
-        </div>
-      </fieldset>
+      <AdvancedOptionsStep v-model="advancedOptions" />
 
       <!-- Step 8: Load Preset -->
       <fieldset class="bg-base-100 p-6 rounded-lg border border-base-300">

@@ -6,6 +6,9 @@ import { LOCALE_MESSAGES } from '../locales';
 import PasswordModal from './PasswordModal.vue';
 import CustomAddonsStep from './CustomAddonsStep.vue';
 import DebridServicesStep from './DebridServicesStep.vue';
+import AdditionalAddonsStep from './AdditionalAddonsStep.vue';
+import OptionsStep from './OptionsStep.vue';
+import AdvancedOptionsStep from './AdvancedOptionsStep.vue';
 
 // The parts of Configuration.vue that were moved out, checked on their own: what
 // they show and which events they raise to the parent.
@@ -105,6 +108,94 @@ describe('DebridServicesStep', () => {
     });
     await wrapper.find('input[placeholder="Enter API key"]').setValue('typed');
     expect(entries[0]!.key).toBe('typed');
+    wrapper.unmount();
+  });
+});
+
+describe('AdditionalAddonsStep', () => {
+  it('offers StremThru Store only with a valid debrid key', () => {
+    for (const debridValid of [false, true]) {
+      const wrapper = mount(AdditionalAddonsStep, {
+        props: { modelValue: [], debridValid },
+        global: { plugins: [i18n()] }
+      });
+      const store = wrapper.find('input[value="stremthrustore"]');
+      expect(store.attributes('disabled') !== undefined).toBe(!debridValid);
+      wrapper.unmount();
+    }
+  });
+
+  it('raises the new list when an addon is ticked', async () => {
+    const wrapper = mount(AdditionalAddonsStep, {
+      props: { modelValue: [], debridValid: true },
+      global: { plugins: [i18n()] }
+    });
+    await wrapper.find('input[value="kitsu"]').setValue(true);
+    expect(wrapper.emitted('update:modelValue')).toEqual([[['kitsu']]]);
+    wrapper.unmount();
+  });
+});
+
+describe('OptionsStep', () => {
+  const base = {
+    options: [] as string[],
+    maxSize: '' as string | number,
+    profileId: 1,
+    debridValid: false,
+    profiles: [
+      { id: 1, name: 'Main' },
+      { id: 2, name: 'Kids' }
+    ],
+    profilesLoading: false
+  };
+
+  it('shows the profile select only on Nuvio', () => {
+    const stremio = mount(OptionsStep, {
+      props: { ...base, platform: 'stremio' },
+      global: { plugins: [i18n()] }
+    });
+    expect(stremio.text()).not.toContain('Kids');
+    stremio.unmount();
+
+    const nuvio = mount(OptionsStep, {
+      props: { ...base, platform: 'nuvio' },
+      global: { plugins: [i18n()] }
+    });
+    const options = nuvio.findAll('option').map((o) => o.text());
+    expect(options).toEqual(expect.arrayContaining(['Main', 'Kids']));
+    nuvio.unmount();
+  });
+
+  it('raises each model on its own event', async () => {
+    const wrapper = mount(OptionsStep, {
+      props: { ...base, platform: 'nuvio' },
+      global: { plugins: [i18n()] }
+    });
+    expect(
+      wrapper.find('input[value="cached"]').attributes('disabled')
+    ).toBeDefined();
+    await wrapper.find('input[value="no4k"]').setValue(true);
+    expect(wrapper.emitted('update:options')).toEqual([[['no4k']]]);
+    const [sizeSelect, profileSelect] = wrapper.findAll('select');
+    await sizeSelect!.setValue('10');
+    expect(wrapper.emitted('update:maxSize')).toEqual([[10]]);
+    await profileSelect!.setValue('2');
+    expect(wrapper.emitted('update:profileId')).toEqual([[2]]);
+    wrapper.unmount();
+  });
+});
+
+describe('AdvancedOptionsStep', () => {
+  it('writes the typed keys into the model object', async () => {
+    const advanced = { rpdbKey: '', tmdbKey: '' };
+    const wrapper = mount(AdvancedOptionsStep, {
+      props: { modelValue: advanced },
+      global: { plugins: [i18n()] }
+    });
+    const [rpdb, tmdb] = wrapper.findAll('input');
+    await rpdb!.setValue('rpdb-key');
+    await tmdb!.setValue('tmdb-key');
+    expect(advanced).toEqual({ rpdbKey: 'rpdb-key', tmdbKey: 'tmdb-key' });
     wrapper.unmount();
   });
 });
