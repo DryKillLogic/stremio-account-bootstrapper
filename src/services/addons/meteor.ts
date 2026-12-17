@@ -12,16 +12,6 @@ export async function configureMeteor(
 
   const { debridEntries, cached, limit, size, no4k, language } = context;
 
-  const sizeRange = size
-    ? (() => {
-        const sizeNum = Number(size);
-        if (sizeNum <= 10) return 10;
-        if (sizeNum < 20) return 20;
-        if (sizeNum <= 30) return 50;
-        return '';
-      })()
-    : '';
-
   const languageCode = language.slice(0, 2) || 'en';
 
   const prepareConfig = (data: any) => {
@@ -33,7 +23,8 @@ export async function configureMeteor(
     };
     clonedData.cachedOnly = cached;
     clonedData.maxResultsPerRes = limit;
-    clonedData.maxSize = size ? sizeRange : 0;
+    // Meteor reads maxSize as a number of GB; a string is ignored.
+    clonedData.maxSize = size ? Number(size) : 0;
     clonedData.resolutions = no4k
       ? (clonedData.resolutions ?? []).filter((res: string) => res !== '4k')
       : (clonedData.resolutions ?? []);

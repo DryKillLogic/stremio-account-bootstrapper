@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import presetJson from '../../public/preset.json';
 import { buildPresetService } from './buildPresetService';
 import type { DebridEntry } from './addons';
+import { getDataTransportUrl } from '../utils/transportUrl';
 
 // The remote services are mocked: each mock records what it was sent so the
 // snapshots also cover the payloads, and the tests never touch the network.
@@ -276,6 +277,18 @@ describe('buildPresetService', () => {
       }).toMatchSnapshot();
     }
   );
+
+  it.each([
+    ['', 0],
+    [2, 2],
+    [15, 15],
+    [30, 30],
+    ['25', 25]
+  ])('Meteor gets the size limit %j as %j GB', async (maxSize, expected) => {
+    const result = await build({ maxSize });
+    const meteor = getDataTransportUrl(result.presetConfig.meteor!.transportUrl);
+    expect((meteor.data as any).maxSize).toBe(expected);
+  });
 
   describe('StremThru Store when StremThru fails', () => {
     const storeKeys = (result: Awaited<ReturnType<typeof build>>) =>
