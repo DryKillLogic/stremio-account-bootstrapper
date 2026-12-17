@@ -20,14 +20,20 @@ pnpm install
 pnpm run dev       # Vite dev server
 pnpm run build     # vue-tsc -b type check, then vite build into dist/
 pnpm run preview   # serve the built dist/
-pnpm test          # Vitest: preset snapshots, utilities, the Worker
+pnpm test          # Vitest: preset snapshots, utilities, the Worker, component markup and DOM tests
 pnpm run deploy    # build + wrangler deploy (Cloudflare Workers)
-pnpm exec prettier --write <files>   # format (there is no "format" script, despite the README)
+pnpm run format       # Prettier over src (pnpm run format:check to only check)
 node scripts/update-locales.cjs [--dry-run]   # copy en.json key changes into the other locales
 ```
 
 A change is done when `pnpm test` and `pnpm run build` (strict TypeScript,
 `noUnusedLocals`, `noUnusedParameters`) both pass. There is no ESLint config.
+
+Tests that need a DOM (`*.dom.test.ts`) name the happy-dom environment in their first
+line; the others run in Node. `components.test.ts` renders markup on the server, and
+`Configuration.dom.test.ts` mounts the form and checks the controls' enabled state.
+The bundle imports nothing from lodash or the `buffer` package: use the browser APIs
+and named `lodash-es` imports.
 
 `src/services/buildPresetService.test.ts` snapshots what every preset × language ×
 debrid combination produces (each addon's key, URL and name, and what is sent to
