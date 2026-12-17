@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue';
+import { ref, computed, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import PresetStep from './PresetStep.vue';
 import LanguageStep from './LanguageStep.vue';
@@ -57,12 +57,22 @@ const {
   entries: debridEntries,
   easynews: easynewsEntry,
   canAdd: canAddDebridEntry,
-  isValid: isDebridApiKeyValid,
+  isComplete: isDebridComplete,
+  hasDebrid,
   hasSelected: hasDebridSelected,
   add: addDebridEntry,
   remove: removeDebridEntry,
   resetKey: resetEntryKey
 } = useDebridEntries(() => preset.value);
+
+// The choices that need a debrid service are dropped when the form loses it.
+const DEBRID_EXTRAS = ['stremthrustore'];
+const DEBRID_OPTIONS = ['cached'];
+watch(hasDebrid, (valid) => {
+  if (valid) return;
+  extras.value = extras.value.filter((e) => !DEBRID_EXTRAS.includes(e));
+  options.value = options.value.filter((o) => !DEBRID_OPTIONS.includes(o));
+});
 let collections: unknown[] = [];
 
 const isPasswordModalVisible = ref(false);
@@ -266,10 +276,7 @@ const {
       />
 
       <!-- Step 4: Additional Addons -->
-      <AdditionalAddonsStep
-        v-model="extras"
-        :debrid-valid="isDebridApiKeyValid"
-      />
+      <AdditionalAddonsStep v-model="extras" :debrid-valid="hasDebrid" />
 
       <!-- Step 5: Custom Addons -->
       <CustomAddonsStep
@@ -284,7 +291,7 @@ const {
         v-model:options="options"
         v-model:max-size="maxSize"
         v-model:profile-id="selectedNuvioProfileId"
-        :debrid-valid="isDebridApiKeyValid"
+        :debrid-valid="hasDebrid"
         :platform="props.platform"
         :profiles="nuvioProfiles"
         :profiles-loading="isLoadingNuvioProfiles"
@@ -303,7 +310,7 @@ const {
           @click="loadUserAddons"
           :disabled="
             !props.authKey ||
-            (hasDebridSelected && !isDebridApiKeyValid) ||
+            (hasDebridSelected && !isDebridComplete) ||
             isLoadingPreset
           "
         >

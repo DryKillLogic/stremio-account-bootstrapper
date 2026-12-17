@@ -41,20 +41,25 @@ export function useDebridEntries(preset: () => string) {
     return isEntryComplete(last, preset());
   });
 
-  /** Every chosen service has what it needs; the options that need debrid unlock on it. */
-  const isValid = computed(() => {
-    if (!entries.value.some((e) => e.service) && !easynews.value.username) {
-      return false;
-    }
-    return (
-      entries.value
-        .filter((e) => e.service && e.service !== 'easynews')
-        .every((e) => isEntryComplete(e, preset())) &&
-      (!easynews.value.username || hasEasynewsLogin())
-    );
-  });
+  const chosen = computed(() => entries.value.filter((e) => e.service));
 
-  const hasSelected = computed(() => entries.value.some((e) => e.service));
+  /** Every chosen service has what it needs: Easynews its login, the others a valid key. */
+  const isComplete = computed(
+    () =>
+      chosen.value.length > 0 &&
+      chosen.value.every((e) =>
+        e.service === 'easynews'
+          ? hasEasynewsLogin()
+          : isEntryComplete(e, preset())
+      )
+  );
+
+  /** A complete form with a real debrid service; Easynews alone is not one. */
+  const hasDebrid = computed(
+    () => isComplete.value && chosen.value.some((e) => e.service !== 'easynews')
+  );
+
+  const hasSelected = computed(() => chosen.value.length > 0);
 
   function add() {
     if (canAdd.value) entries.value.push({ service: '', key: '' });
@@ -78,7 +83,8 @@ export function useDebridEntries(preset: () => string) {
     entries,
     easynews,
     canAdd,
-    isValid,
+    isComplete,
+    hasDebrid,
     hasSelected,
     add,
     remove,

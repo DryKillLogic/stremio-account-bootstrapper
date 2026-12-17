@@ -14,7 +14,7 @@ describe('useDebridEntries', () => {
   it('starts with one empty row that is neither valid nor extendable', () => {
     const d = setup();
     expect(d.entries.value).toEqual([{ service: '', key: '' }]);
-    expect(d.isValid.value).toBe(false);
+    expect(d.isComplete.value).toBe(false);
     expect(d.canAdd.value).toBe(false);
     expect(d.hasSelected.value).toBe(false);
   });
@@ -23,11 +23,11 @@ describe('useDebridEntries', () => {
     const d = setup();
     d.entries.value[0] = { service: 'torbox', key: 'not-a-key' };
     expect(d.hasSelected.value).toBe(true);
-    expect(d.isValid.value).toBe(false);
+    expect(d.isComplete.value).toBe(false);
     expect(d.canAdd.value).toBe(false);
 
     d.entries.value[0]!.key = TORBOX_KEY;
-    expect(d.isValid.value).toBe(true);
+    expect(d.isComplete.value).toBe(true);
     expect(d.canAdd.value).toBe(true);
   });
 
@@ -37,35 +37,53 @@ describe('useDebridEntries', () => {
       { service: 'torbox', key: TORBOX_KEY },
       { service: 'premiumize', key: 'short' }
     ];
-    expect(d.isValid.value).toBe(false);
+    expect(d.isComplete.value).toBe(false);
   });
 
   it("needs Offcloud's login only for the All-in-One preset", () => {
     const d = setup('allinone');
     d.entries.value[0] = { service: 'offcloud', key: OFFCLOUD_KEY };
-    expect(d.isValid.value).toBe(false);
+    expect(d.isComplete.value).toBe(false);
     expect(d.canAdd.value).toBe(false);
 
     d.presetRef.value = 'standard';
-    expect(d.isValid.value).toBe(true);
+    expect(d.isComplete.value).toBe(true);
 
     d.presetRef.value = 'allinone';
     d.entries.value[0]!.username = 'user';
     d.entries.value[0]!.password = 'pass';
-    expect(d.isValid.value).toBe(true);
+    expect(d.isComplete.value).toBe(true);
     expect(d.canAdd.value).toBe(true);
   });
 
-  it('needs both Easynews credentials once a username is typed', () => {
+  it('needs both Easynews credentials, an empty login included', () => {
     const d = setup();
     d.entries.value[0] = { service: 'easynews', key: '' };
+    expect(d.isComplete.value).toBe(false);
+
     d.easynews.value.username = 'user';
-    expect(d.isValid.value).toBe(false);
+    expect(d.isComplete.value).toBe(false);
     expect(d.canAdd.value).toBe(false);
 
     d.easynews.value.password = 'pass';
-    expect(d.isValid.value).toBe(true);
+    expect(d.isComplete.value).toBe(true);
     expect(d.canAdd.value).toBe(true);
+  });
+
+  it('counts a complete row as debrid only when it is not Easynews', () => {
+    const d = setup();
+    expect(d.hasDebrid.value).toBe(false);
+
+    d.entries.value[0] = { service: 'easynews', key: '' };
+    d.easynews.value = { username: 'user', password: 'pass' };
+    expect(d.isComplete.value).toBe(true);
+    expect(d.hasDebrid.value).toBe(false);
+
+    d.entries.value.push({ service: 'torbox', key: 'not-a-key' });
+    expect(d.hasDebrid.value).toBe(false);
+
+    d.entries.value[1]!.key = TORBOX_KEY;
+    expect(d.hasDebrid.value).toBe(true);
   });
 
   it('adds rows only while allowed, up to the limit', () => {

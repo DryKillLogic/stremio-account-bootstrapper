@@ -69,4 +69,45 @@ describe('Configuration in the DOM', () => {
     expect(loadButton(wrapper).attributes('disabled')).toBeUndefined();
     wrapper.unmount();
   });
+
+  it('disables Load while an Easynews row has no login', async () => {
+    const wrapper = mountConfiguration();
+    await chooseDebridService(wrapper, 'easynews');
+    expect(loadButton(wrapper).attributes('disabled')).toBeDefined();
+    wrapper.unmount();
+  });
+
+  it('keeps the debrid-only choices locked with Easynews alone', async () => {
+    const wrapper = mountConfiguration();
+    await chooseDebridService(wrapper, 'easynews');
+    await wrapper
+      .find('input[placeholder="Easynews Username"]')
+      .setValue('user');
+    await wrapper
+      .find('input[placeholder="Easynews Password"]')
+      .setValue('pass');
+    expect(loadButton(wrapper).attributes('disabled')).toBeUndefined();
+    for (const value of ['stremthrustore', 'cached']) {
+      const box = wrapper.find(`input[value="${value}"]`);
+      expect(box.attributes('disabled'), value).toBeDefined();
+    }
+    wrapper.unmount();
+  });
+
+  it('unticks the debrid-only choices when the debrid key goes', async () => {
+    const wrapper = mountConfiguration();
+    await chooseDebridService(wrapper, 'torbox');
+    await typeApiKey(wrapper, VALID_TORBOX_KEY);
+    const store = wrapper.find('input[value="stremthrustore"]');
+    const cached = wrapper.find('input[value="cached"]');
+    await store.setValue(true);
+    await cached.setValue(true);
+
+    await typeApiKey(wrapper, '');
+    const checked = (w: typeof store) =>
+      (w.element as HTMLInputElement).checked;
+    expect(checked(store)).toBe(false);
+    expect(checked(cached)).toBe(false);
+    wrapper.unmount();
+  });
 });
