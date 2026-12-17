@@ -1,15 +1,15 @@
 <script setup lang="ts">
 import { ref, computed, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import draggable from 'vuedraggable';
-import AddonItem from './AddonItem.vue';
-import DynamicForm from './DynamicForm.vue';
 import DebridServicesStep from './DebridServicesStep.vue';
+import CustomizeAddonsStep from './CustomizeAddonsStep.vue';
+import EditManifestModal from './EditManifestModal.vue';
+import PasswordModal from './PasswordModal.vue';
+import CustomAddonsStep from './CustomAddonsStep.vue';
 import { QuestionMarkCircleIcon } from '@heroicons/vue/24/outline';
 import { addNotification } from '../composables/useNotifications';
 import { useAnalytics } from '../composables/useAnalytics';
 import { isValidApiKey } from '../utils/debrid.ts';
-import { isValidManifestUrl } from '../utils/url.ts';
 import { pullProfiles, type Platform } from '../api/platformApi';
 import {
   buildPresetService,
@@ -273,18 +273,6 @@ function removeCustomAddon(idx: number) {
   customAddons.value.splice(idx, 1);
 }
 
-function getNestedObjectProperty(
-  obj: unknown,
-  path: string,
-  defaultValue: unknown = null
-): unknown {
-  try {
-    return path.split('.').reduce<any>((acc, part) => acc?.[part], obj);
-  } catch (e) {
-    return defaultValue;
-  }
-}
-
 function openEditModal(idx: number) {
   isEditModalVisible.value = true;
   currentEditIdx.value = idx;
@@ -538,67 +526,12 @@ watch(
       </fieldset>
 
       <!-- Step 5: Custom Addons -->
-      <fieldset class="bg-base-100 p-6 rounded-lg border border-base-300">
-        <legend class="text-sm inline-flex items-center gap-1">
-          {{ $t('step5_custom_addons') }}
-          <VTooltip
-            placement="auto"
-            :triggers="['hover', 'click', 'touch']"
-            :auto-hide="true"
-            @click.stop
-          >
-            <QuestionMarkCircleIcon
-              class="h-5 w-5 text-primary shrink-0 cursor-pointer"
-            />
-            <template #popper>
-              <div class="text-sm max-w-xs">
-                {{ $t('custom_addons_details') }}
-              </div>
-            </template>
-          </VTooltip>
-        </legend>
-        <div class="space-y-3">
-          <div
-            v-for="(url, idx) in customAddons"
-            :key="idx"
-            class="flex items-center gap-2"
-          >
-            <input
-              v-model="customAddons[idx]"
-              type="text"
-              class="input input-bordered flex-1"
-              :class="{
-                'input-error': url && !isValidManifestUrl(url)
-              }"
-              :placeholder="$t('custom_addon_url')"
-            />
-            <button
-              type="button"
-              class="btn btn-sm btn-error text-white"
-              @click="removeCustomAddon(idx)"
-              :aria-label="$t('remove')"
-              :disabled="idx === 0"
-              :class="{ 'opacity-50 cursor-not-allowed': idx === 0 }"
-            >
-              −
-            </button>
-          </div>
-
-          <div class="flex justify-end items-center gap-2">
-            <button
-              type="button"
-              class="btn btn-primary"
-              @click="addCustomAddon"
-              :disabled="
-                !canAddCustom ||
-                !isValidManifestUrl(customAddons[customAddons.length - 1] ?? '')
-              "
-            >
-              +
-            </button>
-          </div>
-        </div>
-      </fieldset>
+      <CustomAddonsStep
+        :urls="customAddons"
+        :can-add="canAddCustom"
+        @add="addCustomAddon"
+        @remove="removeCustomAddon"
+      />
 
       <!-- Step 6: Additional Options -->
       <fieldset class="bg-base-100 p-6 rounded-lg border border-base-300">
@@ -748,38 +681,11 @@ watch(
       </fieldset>
 
       <!-- Step 9: Customize Addons -->
-      <fieldset class="bg-base-100 p-6 rounded-lg border border-base-300">
-        <legend class="text-sm">
-          {{ $t('step9_customize_addons') }}
-        </legend>
-        <draggable
-          :list="addons"
-          item-key="transportUrl"
-          class="space-y-2"
-          ghost-class="opacity-50"
-        >
-          <template #item="{ element, index }">
-            <AddonItem
-              :name="element.manifest.name"
-              :idx="index"
-              :manifestURL="element.transportUrl"
-              :logoURL="element.manifest.logo"
-              :isDeletable="
-                !getNestedObjectProperty(element, 'flags.protected', false)
-              "
-              :isConfigurable="
-                getNestedObjectProperty(
-                  element,
-                  'manifest.behaviorHints.configurable',
-                  false
-                )
-              "
-              @delete-addon="removeAddon"
-              @edit-manifest="openEditModal"
-            />
-          </template>
-        </draggable>
-      </fieldset>
+      <CustomizeAddonsStep
+        :addons="addons"
+        @remove="removeAddon"
+        @edit="openEditModal"
+      />
 
       <!-- Step 10: Bootstrap Account -->
       <fieldset class="bg-base-100 p-6 rounded-lg border border-base-300">
@@ -807,49 +713,18 @@ watch(
   </section>
 
   <!-- Password Modal -->
-  <dialog v-if="isPasswordModalVisible" class="modal modal-open">
-    <div class="modal-box">
-      <button
-        class="btn btn-sm btn-circle btn-ghost absolute right-2 top-2"
-        @click="closePasswordModal"
-      >
-        ✕
-      </button>
-      <h3 class="font-bold text-lg mb-4">{{ $t('password_title') }}</h3>
-      <p class="mb-4">{{ $t('password_message') }}</p>
-      <div
-        class="bg-base-200 p-4 rounded-lg mb-4 font-mono text-center text-lg"
-      >
-        {{ generatedPassword }}
-      </div>
-      <div class="modal-action">
-        <button class="btn btn-primary" @click="copyPassword">
-          {{ $t('password_copy') }}
-        </button>
-        <button class="btn" @click="closePasswordModal">
-          {{ $t('close') }}
-        </button>
-      </div>
-    </div>
-  </dialog>
+  <PasswordModal
+    v-if="isPasswordModalVisible"
+    :password="generatedPassword"
+    @close="closePasswordModal"
+    @copy="copyPassword"
+  />
 
   <!-- Edit Modal -->
-  <dialog v-if="isEditModalVisible" class="modal modal-open">
-    <div class="modal-box w-11/12 max-w-5xl">
-      <button
-        class="btn btn-sm btn-circle btn-ghost absolute right-2 top-2"
-        @click="closeEditModal"
-      >
-        ✕
-      </button>
-      <h3 class="font-bold text-lg mb-4">{{ $t('edit_manifest') }}</h3>
-      <DynamicForm
-        :manifest="currentManifest"
-        @update-manifest="saveManifestEdit"
-      />
-      <div class="modal-action">
-        <button class="btn" @click="closeEditModal">{{ $t('close') }}</button>
-      </div>
-    </div>
-  </dialog>
+  <EditManifestModal
+    v-if="isEditModalVisible"
+    :manifest="currentManifest"
+    @close="closeEditModal"
+    @save="saveManifestEdit"
+  />
 </template>

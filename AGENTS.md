@@ -48,7 +48,9 @@ src/
 ├── main.ts                    # app bootstrap: i18n (language from localStorage or the browser)
 ├── App.vue                    # page shell; holds the selected platform and the auth key per platform
 ├── worker.ts                  # Cloudflare Worker: static assets, SPA fallback, /api/nuvio proxy
-├── components/                # UI. Configuration.vue (largest) runs the build and load services
+├── components/                # UI. Configuration.vue runs the build and load services; its steps
+│                              #   (DebridServicesStep, CustomAddonsStep, CustomizeAddonsStep) and modals
+│                              #   (PasswordModal, EditManifestModal) are separate components
 ├── services/
 │   ├── buildPresetService.ts  # builds the addon list from public/preset.json and the user's choices
 │   ├── loadPresetService.ts   # writes the addons to the account (and Nuvio collections/settings)
