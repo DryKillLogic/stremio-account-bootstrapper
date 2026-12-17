@@ -5,7 +5,7 @@ import Notifications from './Notifications.vue';
 import {
   addNotification,
   notifications
-} from '../composables/useNotifications.js';
+} from '../composables/useNotifications';
 
 afterEach(() => {
   notifications.value.length = 0;
