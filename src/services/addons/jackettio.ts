@@ -1,4 +1,4 @@
-import _ from 'lodash';
+import { without } from 'lodash-es';
 import { updateAddonTransportUrl } from '../../utils/transportUrl';
 import type { AddonConfigContext, PresetConfig } from './types';
 import { configurePerService } from './perService';
@@ -28,7 +28,7 @@ export async function configureJackettio(
         debridApiKey: debrid.key,
         debridId: debrid.service,
         hideUncached: cached,
-        qualities: no4k ? _.without(data.qualities || [], 2160) : data.qualities
+        qualities: no4k ? without(data.qualities || [], 2160) : data.qualities
       }))
   );
 }

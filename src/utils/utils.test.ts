@@ -28,6 +28,17 @@ describe('renderTemplate', () => {
 describe('transport URLs', () => {
   const data = { service: 'torbox', apiKey: 'k', list: [1, 2] };
 
+  it('reads URL-safe base64 and non-ASCII text', () => {
+    // This text encodes to base64 with a '/' and a '+' (the URL-safe alphabet's '_' and '-').
+    const text = { n: '', k: 'ÿþ?>0' };
+    const standard = encodeDataFromTransportUrl(text);
+    const urlSafe = standard.replace(/\+/g, '-').replace(/\//g, '_');
+    expect(
+      getDataTransportUrl(`https://addon.example/${urlSafe}/manifest.json`).data
+    ).toEqual(text);
+    expect(standard).toMatch(/[+/]/);
+  });
+
   it('decodes what it encodes, as base64 and as a URI component', () => {
     for (const base64 of [true, false]) {
       const encoded = base64

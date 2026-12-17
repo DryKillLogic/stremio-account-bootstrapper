@@ -21,11 +21,10 @@
   "dependencies": {
     "@heroicons/vue": "^2.2.0",
     "@tailwindcss/vite": "^4.1.13",
-    "buffer": "^6.0.3",
     "daisyui": "^5.1.13",
     "date-fns": "^4.1.0",
     "floating-vue": "^5.2.2",
-    "lodash": "^4.17.21",
+    "lodash-es": "^4.18.1",
     "tailwindcss": "^4.1.13",
     "vue": "^3.5.21",
     "vue-i18n": "^11.1.11",
@@ -34,7 +33,7 @@
   "devDependencies": {
     "@commitlint/cli": "^20.4.2",
     "@commitlint/config-conventional": "^20.4.2",
-    "@types/lodash": "^4.17.20",
+    "@types/lodash-es": "^4.17.12",
     "@types/node": "^24.5.2",
     "@vitejs/plugin-vue": "^6.0.1",
     "@vue/tsconfig": "^0.8.1",

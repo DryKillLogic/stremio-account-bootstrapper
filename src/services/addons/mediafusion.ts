@@ -1,4 +1,4 @@
-import _ from 'lodash';
+import { cloneDeep, pull } from 'lodash-es';
 import { getAddonConfig as getMediaFusionConfig } from '../../api/mediafusionApi';
 import { convertToBytes } from '../../utils/sizeConverters';
 import { debridServicesInfo } from '../../utils/debrid';
@@ -38,12 +38,12 @@ export async function configureMediaFusion(
 
   const prepareConfig = (config: any) => {
     if (language !== 'en') {
-      _.pull(config.language_sorting, getLanguageName(language));
+      pull(config.language_sorting, getLanguageName(language));
       config.language_sorting.unshift(getLanguageName(language));
     }
 
     if (no4k) {
-      _.pull(config.selected_resolutions, '4k', '2160p', '1440p');
+      pull(config.selected_resolutions, '4k', '2160p', '1440p');
     }
 
     if (size) {
@@ -51,7 +51,7 @@ export async function configureMediaFusion(
     }
   };
 
-  const config = _.cloneDeep(mediaFusionConfig);
+  const config = cloneDeep(mediaFusionConfig);
   prepareConfig(config);
 
   if (debridEntries.length > 0) {

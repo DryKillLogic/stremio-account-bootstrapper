@@ -13,7 +13,7 @@ import {
   getBridName,
   type BridAddon
 } from './brid';
-import { merge } from 'lodash';
+import { merge } from 'lodash-es';
 import { applyTemplateConditionals } from '../../utils/templateConditionals';
 import { REGION_ADDONS } from './regions';
 

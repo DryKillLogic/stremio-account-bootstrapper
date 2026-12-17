@@ -1,4 +1,4 @@
-import _ from 'lodash';
+import { cloneDeep } from 'lodash-es';
 import { debridServicesInfo } from '../../utils/debrid';
 import type { AddonEntry, DebridEntry, PresetConfig } from './types';
 
@@ -38,7 +38,7 @@ export async function configurePerService(
 
   const copies: PresetConfig = {};
   for (const debrid of debridEntries) {
-    const addon = _.cloneDeep(base);
+    const addon = cloneDeep(base);
     if (await configureOne(addon, debrid))
       copies[`${key}_${debrid.service}`] = addon;
   }

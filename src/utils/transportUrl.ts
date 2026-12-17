@@ -1,4 +1,3 @@
-import { Buffer } from 'buffer';
 import type { AddonEntry, PresetConfig } from '../types/addon';
 
 interface TransportUrl {
@@ -7,11 +6,18 @@ interface TransportUrl {
   manifest: string;
 }
 
-const decodeDataFromTransportUrl = (data: string): unknown =>
-  JSON.parse(Buffer.from(data, 'base64').toString('utf-8'));
+/** Reads base64 or URL-safe base64 (as some configurators write it) as UTF-8 JSON. */
+const decodeDataFromTransportUrl = (data: string): unknown => {
+  const binary = atob(data.replace(/-/g, '+').replace(/_/g, '/'));
+  const bytes = Uint8Array.from(binary, (char) => char.charCodeAt(0));
+  return JSON.parse(new TextDecoder().decode(bytes));
+};
 
-export const encodeDataFromTransportUrl = (data: unknown): string =>
-  Buffer.from(JSON.stringify(data)).toString('base64');
+/** Writes data as UTF-8 JSON in standard base64. */
+export const encodeDataFromTransportUrl = (data: unknown): string => {
+  const bytes = new TextEncoder().encode(JSON.stringify(data));
+  return btoa(String.fromCharCode(...bytes));
+};
 
 export const getDataTransportUrl = (
   url: string,

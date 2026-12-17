@@ -1,4 +1,4 @@
-import _ from 'lodash';
+import { cloneDeep } from 'lodash-es';
 import { updateAddonTransportUrl } from '../../utils/transportUrl';
 import type { AddonConfigContext, PresetConfig, AddonEntry } from './types';
 import { configurePerService } from './perService';
@@ -15,7 +15,7 @@ export async function configureMeteor(
   const languageCode = language.slice(0, 2) || 'en';
 
   const prepareConfig = (data: any) => {
-    const clonedData = _.cloneDeep(data);
+    const clonedData = cloneDeep(data);
 
     clonedData.languages = {
       preferred: [languageCode, 'multi'],

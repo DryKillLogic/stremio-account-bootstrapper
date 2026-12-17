@@ -1,4 +1,4 @@
-import _ from 'lodash';
+import { merge, pick } from 'lodash-es';
 import { getRequest } from '../utils/http';
 import { debridServicesInfo, isValidApiKey } from '../utils/debrid';
 import { isValidManifestUrl } from '../utils/url.ts';
@@ -110,7 +110,7 @@ export async function buildPresetService(params: BuildPresetServiceParams) {
   const presetData = (
     language === 'en'
       ? data.languages.en
-      : _.merge({}, data.languages.en, data.languages[language])
+      : merge({}, data.languages.en, data.languages[language])
   ) as PresetConfig;
 
   // Region-specific addons
@@ -140,7 +140,7 @@ export async function buildPresetService(params: BuildPresetServiceParams) {
   }
 
   // Preset config
-  const presetConfig: PresetConfig = _.pick(presetData, presetKeys);
+  const presetConfig: PresetConfig = pick(presetData, presetKeys);
 
   // Custom addons
   if (customAddons.length > 0) {
@@ -180,7 +180,7 @@ export async function buildPresetService(params: BuildPresetServiceParams) {
   // Extras
   if (extras.length > 0) {
     extras.forEach((extra) => {
-      _.merge(presetConfig, { [extra]: data.extras[extra] });
+      merge(presetConfig, { [extra]: data.extras[extra] });
     });
   }
 
