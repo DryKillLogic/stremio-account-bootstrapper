@@ -23,11 +23,15 @@ export async function configurePeerflix(
     return;
   }
 
-  await configurePerService(presetConfig, 'peerflix', debridEntries, (addon, debrid) =>
-    render(
-      addon,
-      `%7Cdebridoptions=nocatalog${cached ? ',nodownloadlinks' : ''}%7C${debrid.service}=${debrid.key}`,
-      ',size-desc'
-    )
+  await configurePerService(
+    presetConfig,
+    'peerflix',
+    debridEntries,
+    (addon, debrid) =>
+      render(
+        addon,
+        `%7Cdebridoptions=nocatalog${cached ? ',nodownloadlinks' : ''}%7C${debrid.service}=${debrid.key}`,
+        ',size-desc'
+      )
   );
 }

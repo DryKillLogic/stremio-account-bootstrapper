@@ -31,14 +31,16 @@ export async function configurePerService(
   };
 
   if (debridEntries.length === 1) {
-    if (!(await configureOne(base, debridEntries[0]!))) delete presetConfig[key];
+    if (!(await configureOne(base, debridEntries[0]!)))
+      delete presetConfig[key];
     return;
   }
 
   const copies: PresetConfig = {};
   for (const debrid of debridEntries) {
     const addon = _.cloneDeep(base);
-    if (await configureOne(addon, debrid)) copies[`${key}_${debrid.service}`] = addon;
+    if (await configureOne(addon, debrid))
+      copies[`${key}_${debrid.service}`] = addon;
   }
   replaceEntry(presetConfig, key, copies);
 }

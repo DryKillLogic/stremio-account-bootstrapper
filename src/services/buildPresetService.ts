@@ -156,7 +156,9 @@ export async function buildPresetService(params: BuildPresetServiceParams) {
           );
           continue;
         }
-        const addonData = (await getRequest(addon)) as AddonManifest | undefined;
+        const addonData = (await getRequest(addon)) as
+          | AddonManifest
+          | undefined;
         if (addonData) {
           presetConfig[`customAddon${idx}`] = {
             transportUrl: addon,

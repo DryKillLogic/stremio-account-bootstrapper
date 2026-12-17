@@ -25,10 +25,14 @@ export async function configureTorrentio(
     return;
   }
 
-  await configurePerService(presetConfig, variantName, debridEntries, (addon, debrid) =>
-    render(
-      addon,
-      `|sort=qualitysize|debridoptions=${cached ? 'nodownloadlinks,' : ''}nocatalog|${debrid.service}=${debrid.key}`
-    )
+  await configurePerService(
+    presetConfig,
+    variantName,
+    debridEntries,
+    (addon, debrid) =>
+      render(
+        addon,
+        `|sort=qualitysize|debridoptions=${cached ? 'nodownloadlinks,' : ''}nocatalog|${debrid.service}=${debrid.key}`
+      )
   );
 }

@@ -32,7 +32,11 @@ export async function configureMeteor(
     return clonedData;
   };
 
-  const configure = (addon: AddonEntry, debridService: string, debridApiKey: string) =>
+  const configure = (
+    addon: AddonEntry,
+    debridService: string,
+    debridApiKey: string
+  ) =>
     updateAddonTransportUrl(addon, (data: any) => {
       const clonedData = prepareConfig(data);
       clonedData.debridApiKey = debridApiKey;
@@ -45,7 +49,10 @@ export async function configureMeteor(
     return;
   }
 
-  await configurePerService(presetConfig, 'meteor', debridEntries, (addon, debrid) =>
-    configure(addon, debrid.service, debrid.key)
+  await configurePerService(
+    presetConfig,
+    'meteor',
+    debridEntries,
+    (addon, debrid) => configure(addon, debrid.service, debrid.key)
   );
 }

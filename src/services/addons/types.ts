@@ -1,7 +1,11 @@
 import { debridServicesInfo } from '../../utils/debrid';
 import type { AddonEntry, PresetConfig } from '../../types/addon';
 
-export type { AddonEntry, AddonManifest, PresetConfig } from '../../types/addon';
+export type {
+  AddonEntry,
+  AddonManifest,
+  PresetConfig
+} from '../../types/addon';
 
 export interface DebridEntry {
   service: keyof typeof debridServicesInfo;

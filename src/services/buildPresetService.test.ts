@@ -286,7 +286,9 @@ describe('buildPresetService', () => {
     ['25', 25]
   ])('Meteor gets the size limit %j as %j GB', async (maxSize, expected) => {
     const result = await build({ maxSize });
-    const meteor = getDataTransportUrl(result.presetConfig.meteor!.transportUrl);
+    const meteor = getDataTransportUrl(
+      result.presetConfig.meteor!.transportUrl
+    );
     expect((meteor.data as any).maxSize).toBe(expected);
   });
 

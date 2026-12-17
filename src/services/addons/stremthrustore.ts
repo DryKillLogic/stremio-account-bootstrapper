@@ -17,38 +17,47 @@ export async function configureStremThruStore(
   const single = debridEntries.length === 1;
   const errors: string[] = [];
 
-  await configurePerService(presetConfig, 'stremthrustore', debridEntries, async (addon, debrid) => {
-    updateAddonTransportUrl(addon, (data: any) => ({
-      ...data,
-      store_name: debrid.service,
-      store_token: debrid.key
-    }));
+  await configurePerService(
+    presetConfig,
+    'stremthrustore',
+    debridEntries,
+    async (addon, debrid) => {
+      updateAddonTransportUrl(addon, (data: any) => ({
+        ...data,
+        store_name: debrid.service,
+        store_token: debrid.key
+      }));
 
-    let manifest;
-    try {
-      manifest = await getAddonConfig(addon.transportUrl);
-    } catch (error) {
-      const message = error instanceof Error ? error.message : String(error);
-      if (single) {
-        throw new Error(`StremThru Store configuration failed for ${debrid.service}: ${message}`);
+      let manifest;
+      try {
+        manifest = await getAddonConfig(addon.transportUrl);
+      } catch (error) {
+        const message = error instanceof Error ? error.message : String(error);
+        if (single) {
+          throw new Error(
+            `StremThru Store configuration failed for ${debrid.service}: ${message}`
+          );
+        }
+        errors.push(`${debrid.service}: ${message}`);
+        return false;
       }
-      errors.push(`${debrid.service}: ${message}`);
-      return false;
-    }
 
-    if (!manifest) {
-      const message = `No manifest data returned for ${debrid.service}`;
-      if (single) {
-        throw new Error(`StremThru Store: ${message}`);
+      if (!manifest) {
+        const message = `No manifest data returned for ${debrid.service}`;
+        if (single) {
+          throw new Error(`StremThru Store: ${message}`);
+        }
+        errors.push(message);
+        return false;
       }
-      errors.push(message);
-      return false;
-    }
 
-    addon.manifest = manifest;
-  });
+      addon.manifest = manifest;
+    }
+  );
 
   if (errors.length > 0 && errors.length === debridEntries.length) {
-    throw new Error(`StremThru Store: All configurations failed - ${errors.join('; ')}`);
+    throw new Error(
+      `StremThru Store: All configurations failed - ${errors.join('; ')}`
+    );
   }
 }

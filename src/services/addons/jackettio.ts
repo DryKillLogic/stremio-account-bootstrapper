@@ -17,14 +17,18 @@ export async function configureJackettio(
     return;
   }
 
-  await configurePerService(presetConfig, 'jackettio', debridEntries, (addon, debrid) =>
-    updateAddonTransportUrl(addon, (data: any) => ({
-      ...data,
-      debridEntries: [debrid],
-      debridApiKey: debrid.key,
-      debridId: debrid.service,
-      hideUncached: cached,
-      qualities: no4k ? _.without(data.qualities || [], 2160) : data.qualities
-    }))
+  await configurePerService(
+    presetConfig,
+    'jackettio',
+    debridEntries,
+    (addon, debrid) =>
+      updateAddonTransportUrl(addon, (data: any) => ({
+        ...data,
+        debridEntries: [debrid],
+        debridApiKey: debrid.key,
+        debridId: debrid.service,
+        hideUncached: cached,
+        qualities: no4k ? _.without(data.qualities || [], 2160) : data.qualities
+      }))
   );
 }

@@ -125,7 +125,9 @@ describe('generatePassword', () => {
     // 250 is past the last whole multiple of the 70-character charset, so it is
     // redrawn; the next byte, 0, is the first character.
     const bytes = [250, 0];
-    vi.spyOn(crypto, 'getRandomValues').mockImplementation(((array: Uint8Array) => {
+    vi.spyOn(crypto, 'getRandomValues').mockImplementation(((
+      array: Uint8Array
+    ) => {
       array[0] = bytes.shift()!;
       return array;
     }) as typeof crypto.getRandomValues);
