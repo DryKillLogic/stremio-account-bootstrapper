@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [2.29.0](https://github.com/DryKillLogic/stremio-account-bootstrapper/compare/v2.28.2...v2.29.0) (2026-12-17)
+
+### Features
+
+- updated TamTaro's template to v3.2.13 ([a4a3352](https://github.com/DryKillLogic/stremio-account-bootstrapper/commit/a4a33525231e395fe2c619ea3a979d39b22de6fb))
+
 ### [2.28.2](https://github.com/DryKillLogic/stremio-account-bootstrapper/compare/v2.28.1...v2.28.2) (2026-12-17)
 
 ### Bug Fixes
